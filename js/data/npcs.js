@@ -13,7 +13,7 @@ import { GROUND_Y } from "../constants.js";
 export const NPCS = [
   {
     name: "Luigi",
-    x: 600,
+    x: 1040,
     requiresItems: [],
     rewardItem: "pocket-knife",
     cat: "Animal",
@@ -37,7 +37,7 @@ export const NPCS = [
 
   {
     name: "Jasmine",
-    x: 1040,
+    x: 600,
     requiresItems: ["brass-key"],
     rewardItem: "bait-recipe",
     lockedDialogue: "I need a spare Brass Key to open it. Farmer Joe found an old one in his field. Could you ask him, sweetie?",

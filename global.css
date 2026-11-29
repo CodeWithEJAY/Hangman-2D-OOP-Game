@@ -754,8 +754,7 @@ button:focus-visible {
     body {
         background: #12151c;
     }
-}
-.boss-battle-layout {
+}.boss-battle-layout {
     width: min(100%, 430px);
 }
 
@@ -1014,24 +1013,32 @@ button:focus-visible {
     grid-column: 3;
     grid-row: 1;
     position: relative;
-    height: 165px;
+    height: 185px;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: visible;
     isolation: isolate;
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        rgba(255, 209, 102, .10),
+        rgba(83, 75, 125, .08) 43%,
+        transparent 72%
+    );
 }
 
 .boss-fight-layout .boss-side-art .boss-sprite {
     position: relative;
     z-index: 1;
-    width: 130px;
-    height: 169px;
+    width: 158px;
+    height: 205px;
     max-width: none;
     image-rendering: pixelated;
-    filter: drop-shadow(4px 5px 0 #171326);
-    animation: bossIdle 1.8s ease-in-out infinite;
+    filter:
+        drop-shadow(5px 7px 0 #171326)
+        drop-shadow(0 0 5px rgba(255, 209, 102, .25));
+    animation: boss-king-hover 3.4s ease-in-out infinite;
 }
 
 #bossCharacter {
@@ -1050,19 +1057,39 @@ button:focus-visible {
     position: absolute;
     top: 46%;
     left: 50%;
-    z-index: 3;
-    width: 90px;
-    height: 90px;
+    z-index: 0;
+    width: 148px;
+    height: 148px;
+    border: 1px solid rgba(255, 209, 102, .48);
     border-radius: 50%;
     background: radial-gradient(
         circle,
-        rgba(255, 248, 224, .8) 0%,
-        rgba(255, 105, 74, .45) 23%,
-        rgba(232, 67, 95, .2) 45%,
-        transparent 72%
+        transparent 48%,
+        rgba(255, 209, 102, .04) 53%,
+        transparent 58%
     );
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.3);
+    box-shadow:
+        0 0 0 5px rgba(255, 209, 102, .035),
+        inset 0 0 18px rgba(255, 209, 102, .08),
+        0 0 18px rgba(255, 209, 102, .1);
+    opacity: .9;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.boss-side-art::after {
+    content: "";
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    z-index: 0;
+    width: 166px;
+    height: 166px;
+    border: 2px dashed rgba(255, 209, 102, .3);
+    border-radius: 50%;
+    box-shadow: inset 0 0 12px rgba(255, 209, 102, .05);
+    transform: translate(-50%, -50%);
+    animation: boss-regal-ring 32s linear infinite;
     pointer-events: none;
 }
 
@@ -1191,6 +1218,32 @@ button:focus-visible {
 
     50% {
         transform: translateY(-5px);
+    }
+}
+
+@keyframes boss-king-hover {
+    0%, 100% {
+        transform: translateY(0);
+        filter:
+            drop-shadow(5px 7px 0 #171326)
+            drop-shadow(0 0 5px rgba(255, 209, 102, .2));
+    }
+
+    50% {
+        transform: translateY(-7px);
+        filter:
+            drop-shadow(5px 9px 0 #171326)
+            drop-shadow(0 0 8px rgba(255, 209, 102, .3));
+    }
+}
+
+@keyframes boss-regal-ring {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
     }
 }
 
@@ -1416,12 +1469,18 @@ button:focus-visible {
     .boss-fight-layout .boss-side-art {
         grid-column: 2;
         grid-row: 1;
-        height: 110px;
+        height: 125px;
     }
 
     .boss-fight-layout .boss-side-art .boss-sprite {
-        width: 105px;
-        height: 137px;
+        width: 125px;
+        height: 163px;
+    }
+
+    .boss-side-art::before,
+    .boss-side-art::after {
+        width: 112px;
+        height: 112px;
     }
 
     .boss-fight-layout .word-area {
@@ -1461,9 +1520,19 @@ button:focus-visible {
         font-size: 9px;
     }
 
+    .boss-fight-layout .boss-side-art {
+        height: 112px;
+    }
+
     .boss-fight-layout .boss-side-art .boss-sprite {
-        width: 95px;
-        height: 124px;
+        width: 112px;
+        height: 146px;
+    }
+
+    .boss-side-art::before,
+    .boss-side-art::after {
+        width: 100px;
+        height: 100px;
     }
 
     .boss-fight-layout #gameArt .gallows {
@@ -1473,8 +1542,10 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .boss-sprite {
-        animation: none;
+    .boss-sprite,
+    .boss-fight-layout .boss-side-art .boss-sprite,
+    .boss-side-art::after {
+        animation: none !important;
     }
 
     #bossCharacter.boss-hit {
@@ -1485,4 +1556,4 @@ button:focus-visible {
     .boss-side-art.boss-hit-flash::before {
         animation-duration: .2s;
     }
-}
+} 
