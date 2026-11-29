@@ -270,7 +270,7 @@ export const PLAYER = {
   h: "cap",
   c: "#ff6f7d"
 };
-export const drawPlayer = player => {
+export const drawPlayer = (player, talking = false) => {
   if (!player) {
     drawPlayer.lastX = null;
     drawPlayer.lastMoveAt = 0;
@@ -301,7 +301,7 @@ export const drawPlayer = player => {
     3,
     moving,
     "neutral",
-    false,
+    talking,
     false,
     true
   );

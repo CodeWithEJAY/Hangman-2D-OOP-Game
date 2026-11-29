@@ -7,8 +7,6 @@ import {
   downloadLeaderboard
 } from "./systems/leaderboard.js";
 
-
-
 import {
   GROUND_Y,
   INITIAL_HEARTS,
@@ -1647,7 +1645,39 @@ const say = (element, message) => {
 
   updateInstruction();
 };
+const PLAYER_DIALOGUE_LINES = [
+  "I should keep moving.",
+  "I wonder what happened here.",
+  "This place is stranger than I expected.",
+  "I hope I'm getting closer to finding a way out.",
+  "Better stay alert. I don't know what's waiting ahead.",
+  "I should check my belongings before moving on."
+];
 
+
+const openPlayerDialogue = () => {
+  if (
+    game.mode !== "play" ||
+    !game.player ||
+    dialogue.npc ||
+    dialogue.typing ||
+    dialogue.bossIntroActive ||
+    isIntroDialogueActive() ||
+    inventoryExpanded
+  ) return;
+
+  const line = PLAYER_DIALOGUE_LINES[
+    Math.floor(Math.random() * PLAYER_DIALOGUE_LINES.length)
+  ];
+
+  openDialogue(
+    {
+      name: "HANK",
+      x: game.player.x
+    },
+    [line]
+  );
+};
 const openDialogue = (npc, messages, afterSequence = "close") => {
   const element = getElement("dlg");
   if (!element) return;
@@ -2683,19 +2713,18 @@ const startOpeningSequence = () => {
 
       openingTransitionTimers = [];
 
-   
-openDialogue(
-    { name: "HANK" },
-  [
-    "Huh...? Where am I? This isn't the path I was following...",
-    "I was making my way through the woods when I noticed a faint light between the trees.",
-    "And I followed it and now I'm suddenly here",
-    "Strange... I could've sworn there was nothing but dense forest in this direction.",
-    "Funny... I've heard of places that seem to appear out of nowhere. Never really believed those stories, though.",
-    "Well, I'm lost now. Guess I'd better ask someone for directions."
-],
-    "close"
-);
+      openDialogue(
+        { name: "HANK" },
+        [
+          "Huh...? Where am I? This isn't the path I was following...",
+          "I was walking through the woods when I spotted a faint light.",
+          "I followed it... and somehow ended up here.",
+          "I don't remember seeing a town anywhere around here.",
+          "Strange. I've heard stories about places that appear out of nowhere, but I never believed them.",
+          "Well, I'm lost now. Guess I'd better find someone who can point me in the right direction."
+        ],
+        "close"
+      );
 
       document.body.dataset.introDialogueReady = "true";
     }, 2400)
@@ -2846,7 +2875,7 @@ const endGame = (victory, showResultAfterDialogue = false) => {
           }
         ],
         {
-          duration: 850,
+          duration: 1500,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "forwards"
         }
@@ -3538,9 +3567,12 @@ const renderGame = time => {
     dialogue.npc === BOSS && dialogue.typing
   );
 
-  if (game.player) {
-    drawPlayer(game.player);
-  }
+if (game.player) {
+  drawPlayer(
+    game.player,
+    dialogue.typing && dialogue.npc?.name === "HANK"
+  );
+}
 
   drawFX();
 };
@@ -3568,8 +3600,6 @@ const connectEvents = () => {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.code !== "KeyB" || event.repeat) return;
-
     if (
       event.ctrlKey ||
       event.altKey ||
@@ -3584,18 +3614,56 @@ const connectEvents = () => {
       ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName)
     ) return;
 
+    const isHankSpeaking = dialogue.npc?.name === "HANK";
+
     if (
-      game.mode !== "play" ||
-      dialogue.npc ||
-      dialogue.bossIntroActive ||
-      isIntroDialogueActive()
-    ) return;
+      isHankSpeaking &&
+      (
+        event.code === "KeyT" ||
+        event.code === "Escape"
+      )
+    ) {
+      if (event.repeat) return;
 
-    event.preventDefault();
-    event.stopPropagation();
+      event.preventDefault();
+      event.stopImmediatePropagation();
 
-    inventoryExpanded = !inventoryExpanded;
-    renderInventoryHUD();
+      closeDialogue();
+      return;
+    }
+
+    if (event.code === "KeyT" && !event.repeat) {
+      if (
+        game.mode !== "play" ||
+        dialogue.npc ||
+        dialogue.typing ||
+        dialogue.bossIntroActive ||
+        isIntroDialogueActive() ||
+        inventoryExpanded
+      ) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      openPlayerDialogue();
+      return;
+    }
+
+    if (event.code === "KeyB" && !event.repeat) {
+      if (
+        game.mode !== "play" ||
+        dialogue.npc ||
+        dialogue.bossIntroActive ||
+        isIntroDialogueActive()
+      ) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      inventoryExpanded = !inventoryExpanded;
+      renderInventoryHUD();
+      return;
+    }
   }, true);
 
   document.addEventListener("click", event => {
