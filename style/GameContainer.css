@@ -1,22 +1,26 @@
 /* this for game container */
 .game-console {
+    box-sizing: border-box;
     width: min(900px, 100%);
+    margin-inline: auto;
     padding: 16px;
-
     background: linear-gradient(#4a4f57, #32363c);
     border-radius: 36px;
     box-shadow:
         0 14px 0 #20232a,
         0 0 0 4px #5b616b inset;
 }
+
 .game-screen {
     position: relative;
+    width: 100%;
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #9ccaf9;
     border-radius: 24px;
     box-shadow: 0 0 0 6px #1d2026;
 }
+
 .game-canvas {
     position: absolute;
     inset: 0;
@@ -24,6 +28,7 @@
     height: 100%;
     image-rendering: pixelated;
 }
+
 .scanline-overlay {
     position: absolute;
     inset: 0;
@@ -34,7 +39,8 @@
         transparent 1px 3px
     );
 }
-.screen-view { /* this is used for displaying a panel and not */
+
+.screen-view {
     position: absolute;
     inset: 0;
     z-index: 4;
@@ -48,12 +54,56 @@
     background: rgba(150, 200, 250, .55);
     text-align: center;
 }
+
 .screen-view.active {
     display: flex;
     animation: fade-in .25s steps(4);
 }
+
 @keyframes fade-in {
     from {
         opacity: 0;
+    }
+}
+
+.game-console:fullscreen {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: min(1100px, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding: 16px;
+    border-radius: 0;
+    background: #20232a;
+    box-shadow: none;
+}
+
+.game-console:fullscreen .game-screen {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.game-screen:fullscreen {
+    width: min(1100px, 100vw, calc(100dvh * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+@media (max-width: 600px) {
+    .game-console {
+        width: 100%;
+        padding: 8px;
+        border-radius: 20px;
+    }
+
+    .game-screen {
+        border-radius: 12px;
     }
 }

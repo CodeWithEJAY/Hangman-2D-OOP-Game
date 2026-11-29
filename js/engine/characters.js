@@ -25,7 +25,6 @@ const getRobotProgress = (npc, now) => {
 
   return Math.max(0, Math.min(1, elapsed / 950));
 };
-
 export function drawCharacter(
   x,
   y,
@@ -36,7 +35,8 @@ export function drawCharacter(
   moving = false,
   expression = "neutral",
   talking = false,
-  robotMode = false
+  robotMode = false,
+  adventurerMode = false
 ) {
   ctx.save();
   ctx.translate(Math.round(x), Math.round(y));
@@ -56,12 +56,31 @@ export function drawCharacter(
   const metalHighlight = "#b8c4d6";
   const robotRed = "#ff405d";
 
+  const leatherDark = "#593b32";
+  const leather = "#8b5940";
+  const leatherMid = "#b77a4b";
+  const leatherLight = "#d5a46a";
+
   const hasBeard = palette.a === "beard";
   const hasMoustache = palette.a === "stache";
 
   const legColor = robotMode ? metalMid : palette.p;
   const shirtColor = robotMode ? metalMid : palette.t;
   const faceColor = robotMode ? metalLight : palette.s;
+
+  if (adventurerMode && !robotMode) {
+    u(-9, -15, 4, 9, leatherDark);
+    u(-10, -13, 2, 6, leather);
+    u(-8, -16, 3, 2, leatherLight);
+    u(-9, -7, 4, 1, leatherDark);
+
+    u(-10, -19, 2, 7, "#dec99b");
+    u(-10, -19, 2, 1, leatherDark);
+    u(-10, -13, 2, 1, leatherDark);
+    u(-9, -17, 1, 3, "#fff0c8");
+
+    u(-8, -11, 1, 4, leatherMid);
+  }
 
   u(-3 + step, -5 - leftLift, 3, 5, legColor);
   u(1 - step, -5 - rightLift, 3, 5, legColor);
@@ -79,6 +98,15 @@ export function drawCharacter(
   u(4, -12, 2, 6, shirtColor);
   u(-6, -6, 2, 1, palette.s);
   u(4, -6, 2, 1, palette.s);
+
+  if (adventurerMode && !robotMode) {
+    u(-3, -12, 1, 1, leatherDark);
+    u(-2, -11, 1, 1, leatherMid);
+    u(-1, -10, 1, 1, leatherMid);
+    u(0, -9, 1, 1, leatherMid);
+    u(1, -8, 1, 1, leatherMid);
+    u(2, -7, 1, 1, leatherDark);
+  }
 
   u(-4, -19, 8, 7, faceColor);
 
@@ -242,8 +270,7 @@ export const PLAYER = {
   h: "cap",
   c: "#ff6f7d"
 };
-
-export const drawPlayer = player => {
+export const drawPlayer = (player, talking = false) => {
   if (!player) {
     drawPlayer.lastX = null;
     drawPlayer.lastMoveAt = 0;
@@ -272,10 +299,13 @@ export const drawPlayer = player => {
     player.facing || 1,
     now / 1000,
     3,
-    moving
+    moving,
+    "neutral",
+    talking,
+    false,
+    true
   );
 };
-
 const drawNPCIdleAction = (npc, x, y, time, facing) => {
   if (npc.state === 2) return;
 

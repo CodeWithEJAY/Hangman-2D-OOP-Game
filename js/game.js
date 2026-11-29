@@ -7,8 +7,6 @@ import {
   downloadLeaderboard
 } from "./systems/leaderboard.js";
 
-
-
 import {
   GROUND_Y,
   INITIAL_HEARTS,
@@ -136,32 +134,95 @@ cameraPanTarget: null
 };
 
 let studioLaunchInProgress = false;
+const launchStudio = async () => {
+  const studioOverlay = document.getElementById("studioIntroOverlay");
+  const presentationOverlay = document.getElementById("studioPresentationOverlay");
 
-const launchStudio = () => {
-  if (studioLaunchInProgress) return;
-
-  const overlay = getElement("studioIntroOverlay");
-
-  if (!overlay) {
-    console.error("Studio intro overlay not found.");
+  if (
+    !studioOverlay ||
+    !presentationOverlay ||
+    studioOverlay.dataset.launching === "true"
+  ) {
     return;
   }
 
-  studioLaunchInProgress = true;
+  studioOverlay.dataset.launching = "true";
 
-  startMenuMusic();
+  const waitForAnimation = (element, animationName) => {
+    return new Promise(resolve => {
+      const handleAnimationEnd = event => {
+        if (
+          event.target !== element ||
+          event.animationName !== animationName
+        ) {
+          return;
+        }
 
-  overlay.classList.add("is-closing");
+        element.removeEventListener(
+          "animationend",
+          handleAnimationEnd
+        );
 
-  window.setTimeout(() => {
-    overlay.hidden = true;
-    overlay.classList.remove("is-closing");
+        resolve();
+      };
 
-    showMenu(false);
+      element.addEventListener(
+        "animationend",
+        handleAnimationEnd
+      );
+    });
+  };
 
-    studioLaunchInProgress = false;
-  }, 700);
-};  
+  presentationOverlay.hidden = false;
+  presentationOverlay.setAttribute("aria-hidden", "false");
+
+  presentationOverlay.classList.remove("is-closing");
+  presentationOverlay.classList.remove("is-entering");
+
+  void presentationOverlay.offsetWidth;
+
+  const presentationEntering = waitForAnimation(
+    presentationOverlay,
+    "studio-presentation-fade-in"
+  );
+
+  presentationOverlay.classList.add("is-entering");
+
+  await presentationEntering;
+
+  const studioClosing = waitForAnimation(
+    studioOverlay,
+    "studio-intro-fade-out"
+  );
+
+  studioOverlay.classList.add("is-closing");
+
+  await studioClosing;
+
+  studioOverlay.hidden = true;
+  studioOverlay.classList.remove("is-closing");
+
+  await new Promise(resolve => {
+    window.setTimeout(resolve, 1800);
+  });
+
+  presentationOverlay.classList.remove("is-entering");
+
+  void presentationOverlay.offsetWidth;
+
+  const presentationClosing = waitForAnimation(
+    presentationOverlay,
+    "studio-presentation-fade-out"
+  );
+
+  presentationOverlay.classList.add("is-closing");
+
+  await presentationClosing;
+
+  presentationOverlay.hidden = true;
+  presentationOverlay.setAttribute("aria-hidden", "true");
+  presentationOverlay.classList.remove("is-closing");
+};
 
 const bindStudioIntro = () => {
   const overlay = getElement("studioIntroOverlay");
@@ -308,11 +369,11 @@ const getQuestDialogue = (npc, hasSeenIntro = false) => {
   }
 
   if (npc.failed) {
-    return ["Hank's back on the rope! Try a fresh word?"];
+    return ["You could always try again! Try a fresh word?"];
   }
 
   if (npc.round) {
-    return ["Ready to get back to Hank?"];
+    return ["Ready to get back to solving?"];
   }
 
   if (!npc.requiresItems?.length) {
@@ -460,6 +521,12 @@ const renderInventoryHUD = () => {
 
   const inventory = game.inventory || [];
 
+  const starterGear = {
+    name: "Broken Map",
+    icon: "🗺️",
+    description: "A worn out map."
+  };
+
   hud.hidden = game.mode !== "play";
 
   if (hud.hidden) {
@@ -527,7 +594,7 @@ const renderInventoryHUD = () => {
   title.textContent = "ITEM BAG";
 
   const subtitle = document.createElement("span");
-  subtitle.textContent = "COLLECTED ITEMS";
+  subtitle.textContent = "TRAVEL SUPPLIES & COLLECTED ITEMS";
 
   titleGroup.append(title, subtitle);
   heading.append(bagIcon, titleGroup);
@@ -542,6 +609,28 @@ const renderInventoryHUD = () => {
 
   const divider = document.createElement("div");
   divider.className = "bag-modal-divider";
+
+  const gearLabel = document.createElement("div");
+  gearLabel.className = "bag-modal-section-label";
+  gearLabel.textContent = "MY GEAR";
+
+  const gearGrid = document.createElement("div");
+  gearGrid.className = "bag-modal-grid bag-modal-starter-gear";
+
+  const gearSlot = document.createElement("div");
+  gearSlot.className = "bag-modal-slot is-filled is-starter-gear";
+  gearSlot.title = starterGear.description;
+
+  const gearIcon = document.createElement("span");
+  gearIcon.className = "bag-modal-slot-icon";
+  gearIcon.textContent = starterGear.icon;
+
+  const gearName = document.createElement("span");
+  gearName.className = "bag-modal-slot-name";
+  gearName.textContent = starterGear.name;
+
+  gearSlot.append(gearIcon, gearName);
+  gearGrid.appendChild(gearSlot);
 
   const sectionLabel = document.createElement("div");
   sectionLabel.className = "bag-modal-section-label";
@@ -588,15 +677,24 @@ const renderInventoryHUD = () => {
 
   const itemCount = document.createElement("span");
   itemCount.textContent = items.length === 0
-    ? "NO ITEMS COLLECTED"
-    : `${items.length} ITEMS COLLECTED`;
+    ? "NO KEY ITEMS COLLECTED"
+    : `${items.length} KEY ITEMS COLLECTED`;
 
   const closeHint = document.createElement("span");
   closeHint.textContent = "ESC TO CLOSE";
 
   footer.append(itemCount, closeHint);
 
-  modal.append(header, divider, sectionLabel, grid, footer);
+  modal.append(
+    header,
+    divider,
+    gearLabel,
+    gearGrid,
+    sectionLabel,
+    grid,
+    footer
+  );
+
   overlay.appendChild(modal);
 
   const closeBag = () => {
@@ -843,14 +941,204 @@ const bossRoundWon = () => {
   }, 1200);
 };
 
+const bossAttackAnimation = () => {
+  const bossArt = document.querySelector(
+    ".boss-fight-layout .boss-side-art"
+  );
+
+  if (!bossArt) return;
+
+  const bossCharacter =
+    bossArt.querySelector("#bossCharacter") ||
+    bossArt.querySelector(".boss-sprite, svg");
+
+  if (!bossCharacter) return;
+
+  bossArt.querySelector(".boss-attack-effect")?.remove();
+
+  bossCharacter.animate(
+    [
+      {
+        transform: "translateX(0) scale(1) rotate(0deg)",
+        filter: "brightness(1)"
+      },
+      {
+        transform: "translateX(8px) scale(.94) rotate(5deg)",
+        filter: "brightness(1.25)",
+        offset: .17
+      },
+      {
+        transform: "translateX(-32px) scale(1.13) rotate(-9deg)",
+        filter: "brightness(1.8) drop-shadow(0 0 14px #ff354f)",
+        offset: .43
+      },
+      {
+        transform: "translateX(-25px) scale(1.1) rotate(-6deg)",
+        filter: "brightness(1.6) drop-shadow(0 0 12px #ff694a)",
+        offset: .58
+      },
+      {
+        transform: "translateX(7px) scale(.96) rotate(4deg)",
+        filter: "brightness(1.3)",
+        offset: .78
+      },
+      {
+        transform: "translateX(0) scale(1) rotate(0deg)",
+        filter: "brightness(1)"
+      }
+    ],
+    {
+      duration: 700,
+      easing: "cubic-bezier(.2, .8, .3, 1)",
+      fill: "none"
+    }
+  );
+
+  const effect = document.createElement("div");
+  effect.className = "boss-attack-effect";
+
+  Object.assign(effect.style, {
+    position: "absolute",
+    top: "0",
+    left: "-105px",
+    width: "170px",
+    height: "100%",
+    zIndex: "8",
+    overflow: "visible",
+    pointerEvents: "none"
+  });
+
+  const slash = document.createElement("div");
+
+  Object.assign(slash.style, {
+    position: "absolute",
+    top: "43%",
+    left: "0",
+    width: "155px",
+    height: "17px",
+    background: "linear-gradient(90deg, transparent, #e8435f 22%, #fff5d6 55%, #ff694a 85%, transparent)",
+    clipPath: "polygon(0 50%, 18% 0, 100% 36%, 100% 64%, 18% 100%)",
+    filter: "drop-shadow(0 0 5px #ff354f)",
+    transformOrigin: "right center",
+    opacity: "0"
+  });
+
+  const secondSlash = document.createElement("div");
+
+  Object.assign(secondSlash.style, {
+    position: "absolute",
+    top: "52%",
+    left: "15px",
+    width: "120px",
+    height: "6px",
+    background: "linear-gradient(90deg, transparent, #ff8a70, #fff5d6, transparent)",
+    clipPath: "polygon(0 50%, 100% 0, 85% 100%)",
+    transformOrigin: "right center",
+    opacity: "0"
+  });
+
+  const burst = document.createElement("div");
+
+  Object.assign(burst.style, {
+    position: "absolute",
+    top: "45%",
+    left: "45px",
+    width: "35px",
+    height: "35px",
+    borderRadius: "50%",
+    background: "radial-gradient(circle, #fff5d6 0%, #ff694a 25%, #e8435f 48%, transparent 75%)",
+    opacity: "0"
+  });
+
+  effect.append(slash, secondSlash, burst);
+  bossArt.appendChild(effect);
+
+  slash.animate(
+    [
+      {
+        opacity: 0,
+        transform: "translateX(35px) scaleX(.1) rotate(-10deg)"
+      },
+      {
+        opacity: 1,
+        transform: "translateX(-12px) scaleX(1.1) rotate(-10deg)",
+        offset: .45
+      },
+      {
+        opacity: 0,
+        transform: "translateX(-45px) scaleX(.7) rotate(-10deg)"
+      }
+    ],
+    {
+      duration: 440,
+      easing: "cubic-bezier(.2, .7, .3, 1)",
+      fill: "forwards"
+    }
+  );
+
+  secondSlash.animate(
+    [
+      {
+        opacity: 0,
+        transform: "translateX(25px) scaleX(.1) rotate(12deg)"
+      },
+      {
+        opacity: .9,
+        transform: "translateX(-20px) scaleX(1) rotate(12deg)",
+        offset: .5
+      },
+      {
+        opacity: 0,
+        transform: "translateX(-55px) scaleX(.5) rotate(12deg)"
+      }
+    ],
+    {
+      duration: 390,
+      delay: 65,
+      easing: "ease-out",
+      fill: "forwards"
+    }
+  );
+
+  burst.animate(
+    [
+      {
+        opacity: 0,
+        transform: "scale(.2)"
+      },
+      {
+        opacity: 1,
+        transform: "scale(1.5)",
+        offset: .35
+      },
+      {
+        opacity: 0,
+        transform: "scale(2.5)"
+      }
+    ],
+    {
+      duration: 430,
+      easing: "ease-out",
+      fill: "forwards"
+    }
+  );
+
+  window.setTimeout(() => {
+    effect.remove();
+  }, 650);
+};
+
 const bossTimeout = () => {
   clearInterval(game.boss.timer);
   game.boss.timer = null;
 
   game.hearts = Math.max(0, game.hearts - 1);
+
   playBossAttackSound();
+  bossAttackAnimation();
 
   showToast("THE HANGMAN KING ATTACKS! -1 HEART");
+
   updateHUD();
 
   const art = getElement("gameArt");
@@ -1176,12 +1464,60 @@ const showToast = message => {
     toast.style.display = "none";
   }, 2200);
 };
+let machineGlitchTimer = null;
 
+const playMachineGlitch = (textElement, message) => {
+  window.clearInterval(machineGlitchTimer);
+
+  const symbols = [
+    "#", "%", "&", "?", "!", "/", "\\",
+    "=", "+", "*", "░", "▒", "▓", "█",
+    "∆", "§", "¤", "0", "1", "7", "9"
+  ];
+
+  let frame = 0;
+  const totalFrames = 12;
+
+  textElement.classList.remove("npc-machine-glitch");
+  void textElement.offsetWidth;
+  textElement.classList.add("npc-machine-glitch");
+
+  machineGlitchTimer = window.setInterval(() => {
+    frame++;
+
+    const corruption = 0.78 * (1 - frame / totalFrames);
+
+    const corruptedText = [...message].map(character => {
+      if (
+        !/[a-z0-9]/i.test(character) ||
+        Math.random() > corruption
+      ) {
+        return character;
+      }
+
+      return symbols[Math.floor(Math.random() * symbols.length)];
+    }).join("");
+
+    textElement.textContent = corruptedText;
+
+    if (frame >= totalFrames) {
+      window.clearInterval(machineGlitchTimer);
+      machineGlitchTimer = null;
+
+      textElement.textContent = message;
+      textElement.classList.remove("npc-machine-glitch");
+    }
+  }, 55);
+};
 /* ---------- DIALOGUE ---------- */
 const say = (element, message) => {
   if (!element) return;
 
   window.clearInterval(dialogue.typingTimer);
+  window.clearInterval(machineGlitchTimer);
+
+  machineGlitchTimer = null;
+
   window.clearTimeout(dialogue.victoryResultTimer);
 
   dialogue.victoryResultAnimation?.cancel();
@@ -1201,6 +1537,9 @@ const say = (element, message) => {
     isVictoryDialogue &&
     dialogue.messageIndex === dialogue.messages.length - 1;
 
+  const isMachineDialogue =
+    Boolean(dialogue.isDoneDialogue) && !isBoss;
+
   if (isVictoryDialogue) {
     document.body.dataset.bossVictoryTyping = "true";
 
@@ -1212,6 +1551,7 @@ const say = (element, message) => {
   }
 
   dialogue.typing = true;
+  textElement.classList.remove("npc-machine-glitch");
   textElement.textContent = "";
 
   const updateInstruction = () => {
@@ -1251,10 +1591,15 @@ const say = (element, message) => {
 
     dialogue.typingTimer = null;
     dialogue.typing = false;
+
     textElement.textContent = message;
 
     if (isVictoryDialogue) {
       document.body.dataset.bossVictoryTyping = "false";
+    }
+
+    if (isMachineDialogue) {
+      playMachineGlitch(textElement, message);
     }
 
     updateInstruction();
@@ -1300,7 +1645,39 @@ const say = (element, message) => {
 
   updateInstruction();
 };
+const PLAYER_DIALOGUE_LINES = [
+  "I should keep moving.",
+  "I wonder what happened here.",
+  "This place is stranger than I expected.",
+  "I hope I'm getting closer to finding a way out.",
+  "Better stay alert. I don't know what's waiting ahead.",
+  "I should check my belongings before moving on."
+];
 
+
+const openPlayerDialogue = () => {
+  if (
+    game.mode !== "play" ||
+    !game.player ||
+    dialogue.npc ||
+    dialogue.typing ||
+    dialogue.bossIntroActive ||
+    isIntroDialogueActive() ||
+    inventoryExpanded
+  ) return;
+
+  const line = PLAYER_DIALOGUE_LINES[
+    Math.floor(Math.random() * PLAYER_DIALOGUE_LINES.length)
+  ];
+
+  openDialogue(
+    {
+      name: "HANK",
+      x: game.player.x
+    },
+    [line]
+  );
+};
 const openDialogue = (npc, messages, afterSequence = "close") => {
   const element = getElement("dlg");
   if (!element) return;
@@ -1310,9 +1687,18 @@ const openDialogue = (npc, messages, afterSequence = "close") => {
 
   dialogue.npc = npc;
 
+  const dialogueLines = Array.isArray(messages) ? messages : [messages];
+
+  dialogue.isDoneDialogue =
+    npc !== BOSS &&
+    dialogueLines.some(line =>
+      line === npc.done ||
+      line === npc.lockedDialogue
+    );
+
   dialogue.messages = splitDialoguePages(
     element,
-    Array.isArray(messages) ? messages : [messages],
+    dialogueLines,
     2
   );
 
@@ -1327,6 +1713,7 @@ const openDialogue = (npc, messages, afterSequence = "close") => {
 
   say(element, dialogue.messages[0]);
 };
+
 const advanceNPCDialogue = () => {
   if (!dialogue.npc || dialogue.npc === BOSS) return;
 
@@ -2329,10 +2716,12 @@ const startOpeningSequence = () => {
       openDialogue(
         { name: "HANK" },
         [
-        "I've been on the road for a long time. Seen plenty of towns and strange places along the way.",
-        "But that light in the woods caught my eye. Figured I'd take a closer look.",
-        "Then it flashed... and the woods were gone. Now there's a town here I don't recognize.",
-        "Someone around here might know what happened. Guess there's only one way to find out."
+          "Huh...? Where am I? This isn't the path I was following...",
+          "I was walking through the woods when I spotted a faint light.",
+          "I followed it... and somehow ended up here.",
+          "I don't remember seeing a town anywhere around here.",
+          "Strange. I've heard stories about places that appear out of nowhere, but I never believed them.",
+          "Well, I'm lost now. Guess I'd better find someone who can point me in the right direction."
         ],
         "close"
       );
@@ -2486,7 +2875,7 @@ const endGame = (victory, showResultAfterDialogue = false) => {
           }
         ],
         {
-          duration: 850,
+          duration: 1500,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           fill: "forwards"
         }
@@ -3045,43 +3434,53 @@ const handleAction = action => {
   }
 };
 /* ---------- UPDATE AND DRAW ---------- */
-
 const updateGame = deltaTime => {
-  if (game.mode !== "play" || !game.player) return;
-if (
-  game.boss.revealCutsceneActive ||
-  dialogue.bossIntroActive ||
-  (dialogue.npc && dialogue.typing)
-) {
-  updateFX(deltaTime);
-  return;
-}
-  if (dialogue.bossIntroActive) {
+  const activeGameplay =
+    game.mode === "play" ||
+    game.mode === "quest" ||
+    game.mode === "boss";
+
+  if (!activeGameplay || !game.player) return;
+
+  const isRoundTransition =
+    (game.mode === "quest" || game.mode === "boss") &&
+    Round.s &&
+    Round.over();
+
+  if (
+    dialogue.npc ||
+    dialogue.bossIntroActive ||
+    isIntroDialogueActive() ||
+    game.boss.revealCutsceneActive ||
+    isRoundTransition ||
+    resultOverlay
+  ) {
     updateFX(deltaTime);
     return;
   }
 
   game.elapsedTime += deltaTime / 1000;
 
-  updatePlayer(
-    game.player,
-    inputState,
-    deltaTime,
-    game.coinPickups,
-    () => {
-      game.candies++;
-      playCoinSound();
-      updateHUD();
-    }
-  );
+  if (game.mode === "play") {
+    updatePlayer(
+      game.player,
+      inputState,
+      deltaTime,
+      game.coinPickups,
+      () => {
+        game.candies++;
+        playCoinSound();
+        updateHUD();
+      }
+    );
 
-  updateCamera(game.player);
-  updateDialogueDistance();
+    updateCamera(game.player);
+    updateDialogueDistance();
+  }
+
   updateFX(deltaTime);
-
   updateHUD();
 };
-
 const renderGame = time => {
   const initialBossScreenX = BOSS.x - camera.x;
 
@@ -3168,9 +3567,12 @@ const renderGame = time => {
     dialogue.npc === BOSS && dialogue.typing
   );
 
-  if (game.player) {
-    drawPlayer(game.player);
-  }
+if (game.player) {
+  drawPlayer(
+    game.player,
+    dialogue.typing && dialogue.npc?.name === "HANK"
+  );
+}
 
   drawFX();
 };
@@ -3197,6 +3599,73 @@ const connectEvents = () => {
     handleGuess(event.detail.letter);
   });
 
+  document.addEventListener("keydown", event => {
+    if (
+      event.ctrlKey ||
+      event.altKey ||
+      event.metaKey ||
+      event.defaultPrevented
+    ) return;
+
+    const target = event.target;
+
+    if (
+      target?.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName)
+    ) return;
+
+    const isHankSpeaking = dialogue.npc?.name === "HANK";
+
+    if (
+      isHankSpeaking &&
+      (
+        event.code === "KeyT" ||
+        event.code === "Escape"
+      )
+    ) {
+      if (event.repeat) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      closeDialogue();
+      return;
+    }
+
+    if (event.code === "KeyT" && !event.repeat) {
+      if (
+        game.mode !== "play" ||
+        dialogue.npc ||
+        dialogue.typing ||
+        dialogue.bossIntroActive ||
+        isIntroDialogueActive() ||
+        inventoryExpanded
+      ) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      openPlayerDialogue();
+      return;
+    }
+
+    if (event.code === "KeyB" && !event.repeat) {
+      if (
+        game.mode !== "play" ||
+        dialogue.npc ||
+        dialogue.bossIntroActive ||
+        isIntroDialogueActive()
+      ) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      inventoryExpanded = !inventoryExpanded;
+      renderInventoryHUD();
+      return;
+    }
+  }, true);
+
   document.addEventListener("click", event => {
     const studioButton = event.target.closest(
       "#studioIntroOverlay .studio-intro-launch"
@@ -3221,6 +3690,7 @@ const connectEvents = () => {
     hintButton.addEventListener("click", useHint);
   }
 };
+
 export const initializeGame = () => {
   game.boss.hp = BOSS.maxHP;
   game.boss.maxHP = BOSS.maxHP;
