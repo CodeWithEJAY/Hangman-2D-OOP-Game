@@ -1563,45 +1563,113 @@ let machineGlitchTimer = null;
 const playMachineGlitch = (textElement, message) => {
   window.clearInterval(machineGlitchTimer);
 
-  const symbols = [
-    "#", "%", "&", "?", "!", "/", "\\",
-    "=", "+", "*", "░", "▒", "▓", "█",
-    "∆", "§", "¤", "0", "1", "7", "9"
-  ];
+  const words = [...message.matchAll(/\b[a-z]{4,}\b/gi)];
+
+  if (!words.length) {
+    textElement.textContent = message;
+    return;
+  }
+
+  const shuffledWords = [...words].sort(() => Math.random() - 0.5);
+  const glitchCount = Math.min(
+    words.length,
+    Math.max(2, Math.ceil(words.length * 0.3)),
+    3
+  );
+
+  const selectedWords = new Set(
+    shuffledWords.slice(0, glitchCount).map(word => word.index)
+  );
+
+  const symbols = ["#", "%", "/", "=", "+", "░", "∆", "§", "▓"];
+
+  const glitchElements = [];
+  const fragment = document.createDocumentFragment();
+
+  let lastIndex = 0;
+
+  words.forEach(word => {
+    const start = word.index;
+    const end = start + word[0].length;
+
+    if (!selectedWords.has(start)) return;
+
+    fragment.appendChild(
+      document.createTextNode(message.slice(lastIndex, start))
+    );
+
+    const glitchWord = document.createElement("span");
+    glitchWord.className = "npc-machine-glitch-word";
+    glitchWord.textContent = word[0];
+
+    glitchElements.push({
+      element: glitchWord,
+      original: word[0]
+    });
+
+    fragment.appendChild(glitchWord);
+    lastIndex = end;
+  });
+
+  fragment.appendChild(
+    document.createTextNode(message.slice(lastIndex))
+  );
+
+  textElement.replaceChildren(fragment);
 
   let frame = 0;
-  const totalFrames = 12;
+  const totalFrames = 9;
 
-  textElement.classList.remove("npc-machine-glitch");
-  void textElement.offsetWidth;
-  textElement.classList.add("npc-machine-glitch");
+  const applyGlitch = () => {
+    glitchElements.forEach(({ element, original }) => {
+      const characters = [...original];
+
+      const changedCount = Math.random() > 0.6 ? 2 : 1;
+      const positions = new Set();
+
+      while (positions.size < changedCount) {
+        positions.add(
+          Math.floor(Math.random() * characters.length)
+        );
+      }
+
+      positions.forEach(position => {
+        characters[position] =
+          symbols[Math.floor(Math.random() * symbols.length)];
+      });
+
+      element.textContent = characters.join("");
+      element.classList.add("is-active");
+    });
+  };
+
+  applyGlitch();
 
   machineGlitchTimer = window.setInterval(() => {
     frame++;
-
-    const corruption = 0.78 * (1 - frame / totalFrames);
-
-    const corruptedText = [...message].map(character => {
-      if (
-        !/[a-z0-9]/i.test(character) ||
-        Math.random() > corruption
-      ) {
-        return character;
-      }
-
-      return symbols[Math.floor(Math.random() * symbols.length)];
-    }).join("");
-
-    textElement.textContent = corruptedText;
 
     if (frame >= totalFrames) {
       window.clearInterval(machineGlitchTimer);
       machineGlitchTimer = null;
 
+      glitchElements.forEach(({ element, original }) => {
+        element.textContent = original;
+        element.classList.remove("is-active");
+      });
+
       textElement.textContent = message;
-      textElement.classList.remove("npc-machine-glitch");
+      return;
     }
-  }, 55);
+
+    if (frame % 3 === 0) {
+      glitchElements.forEach(({ element, original }) => {
+        element.textContent = original;
+        element.classList.remove("is-active");
+      });
+    } else {
+      applyGlitch();
+    }
+  }, 85);
 };
 /* ---------- DIALOGUE ---------- */
 const say = (element, message) => {
@@ -2487,9 +2555,7 @@ const completeQuest = () => {
   if (allQuestsDone) {
     window.setTimeout(() => {
       if (game.boss.unlocked && !game.boss.defeated) {
-        showToast(
-          "SOMEONE MYSTERIOUS APPEARED! GO TO THE END OF THE MAP!"
-        );
+        showBossUnlockedToast();
       }
     }, 2300);
   }
@@ -4091,6 +4157,52 @@ const bossDamageAnimation = () => {
     impact.remove();
   }, 550);
 };
+
+const showBossUnlockedToast = () => {
+  clearItemAcquiredToast();
+
+  const toast = document.createElement("div");
+  toast.className = "location-reveal-toast item-reveal-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+
+  const eyebrow = document.createElement("span");
+  eyebrow.className = "location-reveal-eyebrow";
+  eyebrow.textContent = "NEW OBJECTIVE";
+
+  const icon = document.createElement("div");
+  icon.className = "item-reveal-icon";
+  icon.textContent = "?";
+
+  const title = document.createElement("div");
+  title.className = "location-reveal-title";
+  title.textContent = "A FIGURE APPEARED";
+
+  toast.append(eyebrow, icon, title);
+  document.body.appendChild(toast);
+
+  activeItemAcquiredToast = toast;
+
+  requestAnimationFrame(() => {
+    toast.classList.add("is-visible");
+  });
+
+  itemAcquiredHideTimer = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+    toast.classList.add("is-leaving");
+
+    itemAcquiredRemoveTimer = window.setTimeout(() => {
+      toast.remove();
+
+      if (activeItemAcquiredToast === toast) {
+        activeItemAcquiredToast = null;
+      }
+
+      itemAcquiredHideTimer = null;
+      itemAcquiredRemoveTimer = null;
+    }, 500);
+  }, 3000);
+};
 // this is for testing the game i did not go for other file 
 //since this is the main js file that is getting fetched hassle 
 
@@ -4135,7 +4247,6 @@ window.testBossFight = testStartBossFight;
 
 
 
-
 export function testCompleteAllQuests() {
   if (!game.player) {
     console.warn("Start a new game before running this test.");
@@ -4144,6 +4255,9 @@ export function testCompleteAllQuests() {
 
   closeDialogue(true);
   clearQuestResult();
+  clearItemAcquiredToast();
+
+  pendingQuestRewardReveal = null;
 
   clearInterval(game.boss.timer);
   game.boss.timer = null;
@@ -4183,11 +4297,12 @@ export function testCompleteAllQuests() {
   showScreen(null);
   updateHUD();
 
-  showToast("ALL NPC QUESTS COMPLETED! THE HANGMAN KING IS UNLOCKED!");
+  if (game.boss.unlocked) {
+    showBossUnlockedToast();
+  }
 
   console.log("Quest test completed:", getQuestProgress());
 }
-
 window.testCompleteAllQuests = testCompleteAllQuests;
 
 

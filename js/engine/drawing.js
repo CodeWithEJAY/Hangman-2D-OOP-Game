@@ -85,11 +85,11 @@ const rc = (x, y, w, h, color) => {
 
 const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
   const dayColors = [
-    "#a9d3ff",
-    "#9ccaf9",
-    "#8fc0f4",
-    "#84b6ef",
-    "#79acea"
+    "#91a8bb",
+    "#8ba2b7",
+    "#859cb2",
+    "#7e95aa",
+    "#778da2"
   ];
 
   const sunsetColors = [
@@ -101,11 +101,11 @@ const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
   ];
 
   const sunriseColors = [
-    "#eab0bc",
-    "#e9a4b5",
-    "#d28da9",
-    "#a27caa",
-    "#77749e"
+    "#c79b9d",
+    "#b88d99",
+    "#a27e91",
+    "#82718b",
+    "#687087"
   ];
 
   const nightColors = [
@@ -138,11 +138,9 @@ const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
     rc(0, i * 76, W, 76, finalColor);
   });
 
-  const twilight = Math.max(sunset, sunrise);
-
-  if (twilight > 0.01) {
+  if (sunset > 0.01) {
     ctx.save();
-    ctx.globalAlpha = twilight;
+    ctx.globalAlpha = sunset;
     ctx.fillStyle = "#ffd18c";
     ctx.beginPath();
     ctx.arc(W - 115, 205, 21, 0, Math.PI * 2);
@@ -150,19 +148,50 @@ const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
     ctx.restore();
   }
 
-  ctx.save();
-  ctx.globalAlpha = 1 - night * 0.8;
+  if (sunrise > 0.01) {
+    ctx.save();
+    ctx.globalAlpha = sunrise * 0.58;
+    ctx.fillStyle = "#d7b4ad";
+    ctx.beginPath();
+    ctx.arc(W - 115, 205, 17, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
 
-  const cloudColor = blendColor(
+  ctx.save();
+
+  ctx.globalAlpha =
+    (1 - night * 0.8) *
+    (1 - sunrise * 0.28);
+
+  let cloudColor = blendColor(
     "#f1f7ff",
     "#efb2aa",
-    twilight
+    sunset
   );
 
-  const cloudShade = blendColor(
+  cloudColor = blendColor(
+    cloudColor,
+    "#bca2b0",
+    sunrise
+  );
+
+  let cloudShade = blendColor(
     "#cfe3fb",
     "#d58a9b",
-    twilight
+    sunset
+  );
+
+  cloudShade = blendColor(
+    cloudShade,
+    "#95849e",
+    sunrise
+  );
+
+  const cloudHighlight = blendColor(
+    "#ffffff",
+    "#c9b3bd",
+    sunrise
   );
 
   for (let i = 0; i < 7; i++) {
@@ -179,8 +208,8 @@ const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
     rc(x, y, 90, 16, cloudColor);
     rc(x + 16, y - 12, 44, 14, cloudColor);
     rc(x + 8, y + 16, 70, 6, cloudShade);
-    rc(x + 22, y - 9, 12, 3, "#ffffff");
-    rc(x + 48, y + 2, 18, 3, "#ffffff");
+    rc(x + 22, y - 9, 12, 3, cloudHighlight);
+    rc(x + 48, y + 2, 18, 3, cloudHighlight);
   }
 
   ctx.restore();
