@@ -105,45 +105,75 @@
                  MAIN MENU
             -->
 
-            <section id="menu" class="screen-view active">
-                <div class="menu-header">
-                    <div class="menu-badge">★ 1 PLAYER ★</div>
-                    <div class="game-title">Hangman</div>
+           <section id="menu" class="screen-view active">
+    <div class="menu-scenery" aria-hidden="true">
+        <div class="studio-presentation-cloud-layer">
+            <span class="studio-presentation-cloud cloud-one"></span>
+            <span class="studio-presentation-cloud cloud-two"></span>
+            <span class="studio-presentation-cloud cloud-three"></span>
+            <span class="studio-presentation-cloud cloud-four"></span>
+        </div>
+    </div>
 
-                    <div class="menu-tagline">
-                        HANK’S LAST STAND · TOWN QUEST
-                    </div>
-                </div>
+    <div class="menu-content">
+        <header class="menu-header">
+            <div class="menu-badge">★ 1 PLAYER ★</div>
 
-                <div class="menu-character-area">
-                    <div class="character-art">
-                        <div id="menuArt"></div>
-                    </div>
-                </div>
+            <h1 class="game-title">
+                <span>HANK'S</span>
+                <span class="menu-title-accent">LAST STAND</span>
+            </h1>
+
+            <div class="menu-tagline">
+                HANK'S LAST STAND · TOWN QUEST
+            </div>
+        </header>
+
+        <main class="menu-main">
+            <nav class="menu-navigation" aria-label="Main menu">
+                <div class="menu-navigation-label">MAIN MENU</div>
 
                 <div class="menu-buttons">
-                    <button class="menu-primary-button" data-act="start" id="startBtn">
-                        START GAME
+                    <button
+                        class="menu-primary-button"
+                        data-act="start"
+                        id="startBtn"
+                        type="button"
+                    >
+                        <span class="menu-button-cursor">▶</span>
+                        <span>START GAME</span>
                     </button>
 
-                    <button type="button" data-act="leaderboard">LEADERBOARD</button>
-
-                    <!-- <button
-                        class="menu-secondary-button"
-                        data-act="settings"
+                    <button
+                        class="menu-leaderboard-button"
+                        data-act="leaderboard"
+                        type="button"
                     >
-                        SETTINGS
-                    </button> -->
+                        <span class="menu-button-cursor">▶</span>
+                        <span>LEADERBOARD</span>
+                    </button>
 
-                    <!-- <div class="menu-best-score">
-                        BEST SCORE <b id="bestTxt">000000</b>
-                    </div> -->
-
-                    <div class="menu-footer">
-                        Press <kbd>Enter</kbd> to begin
-                    </div>
+                    <button
+                        class="menu-controls-button"
+                        data-act="controls"
+                        type="button"
+                    >
+                        <span class="menu-button-cursor">▶</span>
+                        <span>CONTROLS</span>
+                    </button>
                 </div>
-            </section>
+
+                <div class="menu-footer">
+                    PRESS <kbd>START</kbd> TO BEGIN
+                </div>
+            </nav>
+        </main>
+
+        <footer class="menu-credits">
+            <span class="menu-credit-text">© 2026 BSCS Student</span>
+        </footer>
+    </div>
+</section>
 
             <!-- ==============================
                  SETTINGS
@@ -692,10 +722,10 @@
             <div class="credits-section">
                 <span>THE ADVENTURE</span>
                 <h2>ONE UNEXPECTED JOURNEY</h2>
-                <p>What began as a simple stop along the road</p>
-                <p>became a journey Hank would never forget.</p>
-                <p>Eight villagers. Countless challenges.</p>
-                <p>And a truth hidden beneath it all.</p>
+                <p>What began as merely a project for a subject</p>
+                <p>became a learning journey for us developers.</p>
+                <p>Eight villagers. But infinite problems with coding.</p>
+                <p>And a dozen of coffee.</p>
                 <div class="credits-divider"></div>
             </div>
 
@@ -734,9 +764,9 @@
             <div class="credits-section">
                 <span>WITH GRATITUDE</span>
                 <h2>SPECIAL THANKS</h2>
-                <p>To everyone who helped bring this game to life.</p>
-                <p>To those who played, tested, and supported us.</p>
-                <p>This adventure wouldn't be the same without you.</p>
+                <p>To everyone who helped develop this game - my groupmates.</p>
+                <p>To those who design, tested, and played the game.</p>
+                <p>This game wouldn't be the same without you.</p>
                 <div class="credits-divider"></div>
             </div>
 
