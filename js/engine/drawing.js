@@ -84,13 +84,13 @@ const rc = (x, y, w, h, color) => {
 };
 
 const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
-  const dayColors = [
-    "#91a8bb",
-    "#8ba2b7",
-    "#859cb2",
-    "#7e95aa",
-    "#778da2"
-  ];
+ const dayColors = [
+    "#8ebbd8",
+    "#96c1db",
+    "#a1c7dc",
+    "#adcedd",
+    "#b8ced8"
+];
 
   const sunsetColors = [
     "#f8b18d",
@@ -241,6 +241,38 @@ const drawSky = (time, night = 0, sunset = 0, sunrise = 0) => {
     ctx.restore();
   }
 };
+const drawForestLightRays = (time, night = 0) => {
+    ctx.save();
+
+    const light = 1 - night;
+    const sway = Math.sin(time * 0.4) * 8;
+
+    if (light > 0.05) {
+        const rays = [
+            [145 + sway, 0, 205 + sway, 245],
+            [390 - sway, 0, 455 - sway, 285],
+            [685 + sway, 0, 755 + sway, 235]
+        ];
+
+        rays.forEach(([x1, y1, x2, y2]) => {
+            const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+
+            gradient.addColorStop(0, `rgba(225, 239, 177, ${0.15 * light})`);
+            gradient.addColorStop(1, "rgba(225, 239, 177, 0)");
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x1 + 55, y1);
+            ctx.lineTo(x2 + 65, y2);
+            ctx.lineTo(x2 - 30, y2);
+            ctx.closePath();
+            ctx.fill();
+        });
+    }
+
+    ctx.restore();
+};
 
 const drawBirds = (time, night = 0) => {
   if (night >= 0.95) return;
@@ -359,35 +391,42 @@ const drawBuildings = (night = 0, sunset = 0, sunrise = 0) => {
 const TREE_PLACEMENTS = [
   { x: 20, scale: 0.92, type: 2 },
   { x: 450, scale: 0.92, type: 2 },
-  { x: 820, scale: 1.05, type: 1 },
+  { x: 820, scale: 1.02, type: 1 },
   { x: 1280, scale: 0.88, type: 2 },
   { x: 1800, scale: 1.08, type: 0 },
-  { x: 2050, scale: 0.85, type: 1 },
-  { x: 2500, scale: 1.02, type: 2 },
+  { x: 2500, scale: 0.98, type: 2 },
   { x: 3170, scale: 1.08, type: 0 },
   { x: 3830, scale: 0.92, type: 1 },
-  { x: 4480, scale: 1.05, type: 2 }
+  { x: 4480, scale: 1.02, type: 2 }
 ];
+
 const BUSH_PLACEMENTS = [
-  { x: 50, scale: 0.78, type: 0 },
-  { x: 10, scale: 0.78, type: 1 },
-  { x: 420, scale: 0.78, type: 1 },
-  { x: 480, scale: 0.90, type: 0 },
-  { x: 790, scale: 0.90, type: 1 },
-  { x: 870, scale: 0.72, type: 0 },
-  { x: 1235, scale: 0.80, type: 0 },
-  { x: 1310, scale: 1.12, type: 1 },
-  { x: 1760, scale: 1.05, type: 1 },
-  { x: 1840, scale: 0.70, type: 0 },
-  { x: 2010, scale: 0.72, type: 0 },
-  { x: 2090, scale: 0.80, type: 1 },
-  { x: 2460, scale: 0.85, type: 1 },
-  { x: 2550, scale: 1.05, type: 0 },
-  { x: 3130, scale: 0.90, type: 0 },
-  { x: 3220, scale: 0.78, type: 1 },
-  { x: 3790, scale: 0.75, type: 1 },
-  { x: 3880, scale: 1.00, type: 0 },
-  { x: 4440, scale: 0.82, type: 0 }
+  { x: -2, scale: 0.68, type: 0 },
+  { x: 55, scale: 0.78, type: 1 },
+
+  { x: 428, scale: 0.72, type: 1 },
+  { x: 485, scale: 0.82, type: 0 },
+
+  { x: 770, scale: 0.72, type: 1 },
+  { x: 875, scale: 0.82, type: 0 },
+
+  { x: 1235, scale: 0.68, type: 0 },
+  { x: 1335, scale: 0.80, type: 1 },
+
+  { x: 1750, scale: 0.78, type: 1 },
+  { x: 1860, scale: 0.68, type: 0 },
+
+  { x: 2450, scale: 0.72, type: 0 },
+  { x: 2555, scale: 0.82, type: 1 },
+
+  { x: 3120, scale: 0.78, type: 1 },
+  { x: 3225, scale: 0.70, type: 0 },
+
+  { x: 3780, scale: 0.68, type: 0 },
+  { x: 3885, scale: 0.80, type: 1 },
+
+  { x: 4430, scale: 0.75, type: 1 },
+  { x: 4535, scale: 0.68, type: 0 }
 ];
 
 const FLOWER_PATCHES = [
@@ -403,6 +442,14 @@ const FLOWER_PATCHES = [
   { x: 4960, count: 2, color: 0 }
 ];
 
+const STREETLIGHT_PLACEMENTS = [
+  680,
+  1600,
+  2350,
+  3050,
+  3650,
+  4300
+];
   const drawTrees = (night = 0) => {
     const trunk = blendColor("#7a4a2b", "#57404a", night);
     const trunkHighlight = blendColor("#a76a3c", "#765568", night);
@@ -651,19 +698,16 @@ const drawStreetLights = (
     sunrise * 0.65
   );
 
-  const firstLamp = Math.floor((camera.x - 300) / 620);
-
   const pole = blendColor("#665b5a", "#39394e", night);
   const poleHighlight = blendColor("#a28a76", "#62546a", night);
   const frame = blendColor("#514b55", "#33334a", night);
 
-  for (let i = firstLamp; i < firstLamp + 4; i++) {
-    if (i === 0) continue;
+  STREETLIGHT_PLACEMENTS.forEach((worldX, i) => {
+    if (Math.abs(worldX - BOSS.x) < 240) return;
 
-    const worldX = i * 620 + 300;
     const sx = px(worldX);
 
-    if (sx < -35 || sx > W + 35) continue;
+    if (sx < -35 || sx > W + 35) return;
 
     const top = GY - 82;
 
@@ -682,6 +726,7 @@ const drawStreetLights = (
 
     if (lightLevel > 0.02) {
       ctx.save();
+
       ctx.globalAlpha = lightLevel * 0.10;
 
       rc(sx - 13, top - 11, 33, 30, "#ffd88a");
@@ -692,6 +737,7 @@ const drawStreetLights = (
 
     rc(sx, top + 10, 5, 72, pole);
     rc(sx + 1, top + 11, 2, 68, poleHighlight);
+
     rc(sx - 5, GY - 3, 15, 4, frame);
     rc(sx - 3, top + 7, 11, 4, frame);
     rc(sx + 5, top + 1, 5, 8, frame);
@@ -711,12 +757,16 @@ const drawStreetLights = (
 
     if (lightLevel > 0.04) {
       ctx.save();
+
       ctx.globalAlpha = lightLevel;
+
       rc(sx + 19, top - 5, 3, 3, "#fff2b5");
+
       ctx.restore();
     }
-  }
+  });
 };
+
 const drawBreezeGrass = (time, night = 0) => {
   const dark = blendColor("#46983d", "#315441", night);
   const mid = blendColor("#62b94b", "#477b52", night);
@@ -796,21 +846,26 @@ const drawFloatingPollen = (
 
   ctx.restore();
 };
-
 const drawDriftingLeaves = (
   time,
   night = 0,
   twilight = 0
 ) => {
   const leafColor = blendColor(
-    "#d69b55",
-    "#9b6b79",
+    "#3f8f43",
+    "#315b43",
     night
   );
 
   const leafHighlight = blendColor(
-    "#f4c36e",
-    "#c18a8d",
+    "#8be05a",
+    "#72996a",
+    night
+  );
+
+  const leafShadow = blendColor(
+    "#286b39",
+    "#24483c",
     night
   );
 
@@ -844,17 +899,18 @@ const drawDriftingLeaves = (
     ctx.translate(Math.round(x), Math.round(y));
     ctx.rotate(rotation);
 
-    rc(-4, -2, 8, 4, leafColor);
-    rc(-2, -4, 4, 2, leafHighlight);
-    rc(-1, -1, 4, 2, leafHighlight);
-    rc(-1, -1, 2, 5, leafColor);
+    rc(-5, -1, 8, 4, leafColor);
+    rc(-2, -3, 5, 2, leafHighlight);
+    rc(-5, 0, 3, 2, leafShadow);
+    rc(2, -2, 3, 3, leafHighlight);
+    rc(-1, 0, 3, 2, leafHighlight);
+    rc(1, 1, 2, 2, leafColor);
 
     ctx.restore();
   }
 
   ctx.restore();
 };
-
 const drawFireflies = (
   time,
   night = 0,
@@ -1874,7 +1930,6 @@ const drawTownBanner = (night = 0) => {
   rc(x + 158, y - 128, 3, 8, woodLight);
 };
 
-
 const drawNPCDecorations = (
   night = 0,
   time = 0,
@@ -1916,76 +1971,8 @@ const drawNPCDecorations = (
     rc(x + 14, GY - 19, 4, 13, woodDark);
   };
 
-  const drawPawPrint = (worldX, yOffset = 0) => {
-    const x = place(worldX);
-    const color = blendColor("#956c52", "#66536a", night);
-
-    rc(x + 2, GY - 8 + yOffset, 4, 4, color);
-    rc(x - 1, GY - 13 + yOffset, 3, 3, color);
-    rc(x + 3, GY - 15 + yOffset, 3, 3, color);
-    rc(x + 7, GY - 13 + yOffset, 3, 3, color);
-    rc(x + 10, GY - 9 + yOffset, 3, 3, color);
-  };
-
-  const drawPotion = (worldX, color) => {
-    const x = place(worldX);
-    const liquid = blendColor(color, "#51496d", night * 0.35);
-
-    rc(x + 3, GY - 24, 7, 3, woodDark);
-    rc(x + 4, GY - 22, 5, 5, "#c5b89d");
-    rc(x + 2, GY - 17, 9, 11, stone);
-    rc(x + 4, GY - 15, 5, 8, liquid);
-    rc(x + 4, GY - 20, 5, 3, cream);
-    rc(x + 6, GY - 14, 2, 3, "#fff0cf");
-  };
-
-  const drawCrystal = (worldX, height, color, phase = 0) => {
-    const x = place(worldX);
-    const pulse = 0.55 + Math.sin(time * 2 + phase) * 0.2;
-
-    const crystalColor = blendColor(
-      color,
-      "#55516d",
-      night * 0.3
-    );
-
-    ctx.save();
-    ctx.globalAlpha = 0.13 + pulse * 0.11;
-
-    const glow = ctx.createRadialGradient(
-      x + 7,
-      GY - height / 2,
-      2,
-      x + 7,
-      GY - height / 2,
-      height * 0.65
-    );
-
-    glow.addColorStop(0, color);
-    glow.addColorStop(1, "rgba(100, 80, 180, 0)");
-
-    ctx.fillStyle = glow;
-    ctx.fillRect(
-      x - height / 2,
-      GY - height,
-      height * 1.5,
-      height
-    );
-
-    ctx.restore();
-
-    rc(x + 5, GY - height, 7, height, crystalColor);
-    rc(x + 2, GY - height + 9, 4, height - 14, crystalColor);
-    rc(x + 5, GY - height, 7, 9, color);
-    rc(x + 8, GY - height + 5, 4, height - 12, color);
-    rc(x + 5, GY - height + 10, 2, 5, "#e8dafa");
-  };
-
   const drawLuigiDetails = () => {
-    drawPawPrint(530);
-    drawPawPrint(550, -5);
-
-    const x = place(515);
+    const x = place(560);
 
     rc(x, GY - 7, 21, 7, stone);
     rc(x + 3, GY - 11, 15, 5, stoneLight);
@@ -1996,22 +1983,39 @@ const drawNPCDecorations = (
   const drawBirdPerch = () => {
     const x = place(970);
 
-    rc(x + 17, GY - 54, 5, 54, woodDark);
-    rc(x + 19, GY - 51, 2, 49, woodLight);
+    const post = blendColor("#855b3d", "#5d4b60", night);
+    const postLight = blendColor("#b17b4e", "#796681", night);
 
-    rc(x - 2, GY - 49, 44, 4, woodDark);
-    rc(x + 1, GY - 48, 38, 2, woodLight);
+    const birdBody = blendColor("#668da3", "#505d78", night);
+    const birdLight = blendColor("#91b4c2", "#777b96", night);
+    const birdWing = blendColor("#496c83", "#414760", night);
 
-    rc(x + 24, GY - 55, 17, 7, wood);
-    rc(x + 26, GY - 59, 12, 5, woodLight);
+    rc(x + 17, GY - 48, 7, 48, woodDark);
+    rc(x + 19, GY - 46, 3, 44, postLight);
 
-    rc(x + 6, GY - 41, 12, 9, "#e3b85c");
-    rc(x + 8, GY - 39, 8, 5, "#f8d57f");
+    rc(x + 20, GY - 43, 27, 4, woodDark);
+    rc(x + 23, GY - 42, 22, 2, post);
 
-    rc(x + 5, GY - 53, 8, 8, "#6e9cce");
-    rc(x + 6, GY - 57, 6, 5, "#7fc8ff");
-    rc(x + 12, GY - 52, 4, 3, "#ffd166");
-    rc(x + 8, GY - 51, 2, 2, "#fff");
+    rc(x + 25, GY - 47, 5, 5, wood);
+    rc(x + 29, GY - 51, 5, 6, woodDark);
+    rc(x + 32, GY - 54, 5, 5, postLight);
+
+    rc(x + 5, GY - 5, 31, 5, woodDark);
+    rc(x + 9, GY - 7, 23, 3, woodLight);
+
+    rc(x + 24, GY - 56, 11, 7, birdBody);
+    rc(x + 31, GY - 62, 7, 7, birdLight);
+    rc(x + 35, GY - 58, 5, 2, gold);
+
+    rc(x + 25, GY - 55, 6, 4, birdWing);
+    rc(x + 19, GY - 54, 6, 4, birdBody);
+    rc(x + 30, GY - 60, 2, 2, "#fff0cf");
+
+    rc(x + 27, GY - 49, 2, 4, woodDark);
+    rc(x + 33, GY - 49, 2, 4, woodDark);
+
+    rc(x + 25, GY - 46, 5, 2, gold);
+    rc(x + 32, GY - 46, 5, 2, gold);
   };
 
   const drawCandyStand = () => {
@@ -2083,23 +2087,32 @@ const drawNPCDecorations = (
   const drawRobotWorkbench = () => {
     const x = place(2805);
 
-    rc(x, GY - 27, 66, 6, woodDark);
-    rc(x + 3, GY - 25, 60, 3, woodLight);
+    const metal = blendColor("#8796a9", "#5b5d78", night);
+    const metalLight = blendColor("#c0cbd2", "#89859c", night);
+    const brass = blendColor("#c69b51", "#937b64", night);
 
-    rc(x + 5, GY - 21, 6, 21, wood);
-    rc(x + 55, GY - 21, 6, 21, wood);
+    rc(x + 2, GY - 5, 66, 5, woodDark);
 
-    rc(x + 12, GY - 40, 18, 12, stone);
-    rc(x + 14, GY - 38, 14, 8, stoneLight);
-    rc(x + 17, GY - 35, 3, 3, "#5fe0b0");
-    rc(x + 23, GY - 35, 3, 3, "#7fc8ff");
+    rc(x + 5, GY - 23, 6, 23, woodDark);
+    rc(x + 55, GY - 23, 6, 23, woodDark);
 
-    rc(x + 37, GY - 39, 17, 11, wood);
-    rc(x + 39, GY - 37, 13, 7, "#bdc9d9");
-    rc(x + 42, GY - 35, 7, 3, "#667b98");
+    rc(x + 7, GY - 27, 52, 5, woodDark);
+    rc(x + 9, GY - 28, 48, 2, woodLight);
 
-    rc(x + 4, GY - 31, 5, 4, "#ffd166");
-    rc(x + 60, GY - 35, 8, 3, "#7fc8ff");
+    rc(x + 17, GY - 40, 14, 12, metal);
+    rc(x + 20, GY - 38, 8, 8, metalLight);
+    rc(x + 22, GY - 36, 4, 4, woodDark);
+    rc(x + 23, GY - 35, 2, 2, brass);
+
+    rc(x + 39, GY - 36, 12, 8, woodDark);
+    rc(x + 41, GY - 34, 8, 5, metalLight);
+    rc(x + 43, GY - 33, 4, 3, brass);
+
+    rc(x + 32, GY - 31, 9, 3, brass);
+    rc(x + 34, GY - 33, 5, 3, woodDark);
+
+    rc(x + 14, GY - 27, 4, 2, metalLight);
+    rc(x + 50, GY - 27, 4, 2, metalLight);
   };
 
   const drawGear = worldX => {
@@ -2137,103 +2150,61 @@ const drawNPCDecorations = (
     rc(x + 68, GY - 11, 4, 2, "#b9e8f7");
   };
 
- const drawWizardDecor = () => {
-  const x = place(4055);
+  const drawWizardDecor = () => {
+    const x = place(4055);
 
-  const purple = blendColor("#a78acb", "#6b6389", night);
-  const purpleLight = blendColor("#d1b5ed", "#9183aa", night);
-  const blue = blendColor("#7fc8df", "#527c9a", night);
+    const herbGreen = blendColor("#65964b", "#496b52", night);
+    const herbLight = blendColor("#91bd65", "#718b6c", night);
 
-  const mushroom = blendColor("#b28bd5", "#77658d", night);
+    const glass = blendColor("#9db9b2", "#647a83", night);
+    const amber = blendColor("#c68b4e", "#896e66", night);
 
-  const tableY = GY - 27;
+    const tableY = GY - 27;
 
-  rc(x + 5, tableY, 68, 4, wood);
-  rc(x + 8, tableY + 3, 4, 24, woodDark);
-  rc(x + 65, tableY + 3, 4, 24, woodDark);
-  rc(x + 9, tableY + 4, 2, 21, woodLight);
-  rc(x + 66, tableY + 4, 2, 21, woodLight);
+    rc(x + 5, tableY, 72, 5, woodDark);
+    rc(x + 8, tableY - 2, 66, 3, woodLight);
 
-  rc(x + 14, GY - 31, 48, 4, purple);
-  rc(x + 17, GY - 32, 41, 2, purpleLight);
+    rc(x + 11, tableY + 4, 5, 23, wood);
+    rc(x + 66, tableY + 4, 5, 23, wood);
 
-  rc(x + 18, GY - 37, 17, 6, woodDark);
-  rc(x + 20, GY - 36, 13, 4, cream);
-  rc(x + 22, GY - 36, 8, 2, purple);
+    const drawJar = (jarX, color) => {
+      rc(jarX + 2, GY - 41, 9, 3, woodDark);
+      rc(jarX + 3, GY - 38, 7, 11, glass);
+      rc(jarX + 5, GY - 35, 4, 7, color);
+      rc(jarX + 4, GY - 37, 2, 3, cream);
+      rc(jarX + 2, GY - 27, 9, 2, woodLight);
+    };
 
-  rc(x + 42, GY - 40, 13, 9, woodLight);
-  rc(x + 44, GY - 38, 9, 5, "#8f76b6");
-  rc(x + 46, GY - 37, 5, 2, "#e9d7f5");
+    drawJar(x + 20, amber);
+    drawJar(x + 36, herbGreen);
+    drawJar(x + 52, "#9d9eaa");
 
-  rc(x + 8, GY - 43, 4, 12, woodDark);
-  rc(x + 5, GY - 45, 10, 3, woodLight);
+    rc(x + 32, GY - 32, 13, 5, stone);
+    rc(x + 34, GY - 34, 9, 3, stoneLight);
+    rc(x + 37, GY - 39, 3, 7, woodLight);
+    rc(x + 39, GY - 41, 3, 3, woodDark);
 
-  rc(x + 6, GY - 51, 3, 7, green);
-  rc(x + 10, GY - 54, 3, 10, greenLight);
-  rc(x + 13, GY - 49, 3, 6, green);
+    const drawHerbPot = (potX, potColor) => {
+      rc(potX + 3, GY - 14, 14, 13, woodDark);
+      rc(potX + 5, GY - 12, 10, 9, potColor);
+      rc(potX + 4, GY - 15, 12, 3, woodLight);
 
-  rc(x + 6, GY - 55, 3, 3, "#d0a8e5");
-  rc(x + 10, GY - 58, 3, 3, "#d0a8e5");
+      rc(potX + 9, GY - 22, 2, 8, herbGreen);
+      rc(potX + 5, GY - 21, 6, 3, herbLight);
+      rc(potX + 12, GY - 25, 6, 4, herbGreen);
+      rc(potX + 7, GY - 27, 5, 4, herbLight);
+    };
 
-  const drawHerbPot = (potX, color) => {
-    rc(potX + 3, GY - 13, 14, 12, woodDark);
-    rc(potX + 5, GY - 12, 10, 9, color);
-    rc(potX + 4, GY - 14, 12, 3, woodLight);
+    drawHerbPot(x - 2, "#a77955");
+    drawHerbPot(x + 78, "#8b765b");
 
-    rc(potX + 9, GY - 22, 2, 9, green);
-    rc(potX + 5, GY - 21, 5, 3, greenLight);
-    rc(potX + 11, GY - 25, 6, 4, green);
-    rc(potX + 7, GY - 27, 4, 4, greenLight);
+    rc(x + 82, GY - 43, 4, 13, woodDark);
+    rc(x + 78, GY - 39, 4, 9, herbGreen);
+    rc(x + 83, GY - 35, 4, 7, herbLight);
+    rc(x + 87, GY - 39, 3, 9, herbGreen);
+
+    rc(x + 79, GY - 28, 11, 3, wood);
   };
-
-  drawHerbPot(4070, "#b47b68");
-  drawHerbPot(4130, "#8d78a9");
-
-  const drawMushroom = (mushX, size, color) => {
-    const mushroomX = place(mushX);
-
-    rc(mushroomX + 4, GY - size, 5, size - 3, cream);
-    rc(mushroomX, GY - size - 4, 13, 5, color);
-    rc(mushroomX + 2, GY - size - 7, 8, 4, color);
-
-    rc(mushroomX + 3, GY - size - 3, 2, 2, "#fff0cf");
-    rc(mushroomX + 9, GY - size - 5, 2, 2, "#fff0cf");
-  };
-
-  drawMushroom(4140, 15, mushroom);
-  drawMushroom(4160, 11, blue);
-  drawMushroom(4120, 9, "#cf9bc7");
-
-  rc(x + 83, GY - 5, 3, 5, green);
-  rc(x + 79, GY - 12, 7, 8, purple);
-  rc(x + 77, GY - 14, 11, 4, purpleLight);
-  rc(x + 81, GY - 18, 4, 5, "#e9d7f5");
-
-  const sparklePositions = [
-    [4095, GY - 76],
-    [4120, GY - 91],
-    [4150, GY - 68],
-    [4108, GY - 62]
-  ];
-
-  sparklePositions.forEach(([worldX, y], index) => {
-    const sparkleX = place(worldX);
-    const pulse = Math.sin(time * 2.2 + index * 1.7);
-    const size = pulse > 0.25 ? 3 : 2;
-
-    ctx.save();
-    ctx.globalAlpha = 0.55 + (pulse + 1) * 0.18;
-
-    rc(sparkleX, y, size, size, "#fff0cf");
-
-    if (size === 3) {
-      rc(sparkleX - 2, y + 1, 2, 1, purpleLight);
-      rc(sparkleX + 3, y + 1, 2, 1, purpleLight);
-    }
-
-    ctx.restore();
-  });
-};
 
   const drawPumpkin = worldX => {
     const x = place(worldX);
@@ -2433,7 +2404,7 @@ const drawNPCDecorations = (
   drawFarmerDecor();
 
   drawBossRuins();
-};
+};  
 
 
 export const drawEnvironment = ({
@@ -2469,6 +2440,7 @@ export const drawEnvironment = ({
     cycle.sunset,
     cycle.sunrise
   );
+  drawForestLightRays(time, currentNight);
 
   drawBirds(time, birdDarkness);
 
