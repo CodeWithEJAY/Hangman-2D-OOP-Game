@@ -312,7 +312,6 @@
 }
 
 /* SECOND PRESENTATION OVERLAY */
-
 /* SECOND PRESENTATION OVERLAY */
 
 #studioPresentationOverlay {
@@ -326,19 +325,19 @@
     width: 100%;
     height: 100%;
     isolation: isolate;
-    color: #f7f3e8;
-    background:
-        radial-gradient(
-            ellipse at 50% 42%,
-            rgba(47, 111, 235, 0.23),
-            transparent 48%
-        ),
-        linear-gradient(
-            180deg,
-            #293b70 0%,
-            #141f3e 52%,
-            #080e20 100%
-        );
+    background: linear-gradient(
+        180deg,
+        #8ebbd8 0%,
+        #8ebbd8 20%,
+        #96c1db 20%,
+        #96c1db 40%,
+        #a1c7dc 40%,
+        #a1c7dc 60%,
+        #adcedd 60%,
+        #adcedd 80%,
+        #b8ced8 80%,
+        #b8ced8 100%
+    );
     opacity: 1;
     visibility: visible;
     pointer-events: none;
@@ -354,44 +353,39 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.5;
-    background-image:
-        radial-gradient(circle, #ffffff 1px, transparent 1.5px),
-        radial-gradient(circle, #ffd166 1px, transparent 1.5px);
-    background-size: 73px 83px, 113px 127px;
-    background-position: 15px 20px, 50px 40px;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 35%,
+            rgba(255, 255, 255, 0.04) 70%,
+            rgba(73, 105, 125, 0.08)
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.08),
+            transparent 35%,
+            transparent 65%,
+            rgba(255, 255, 255, 0.08)
+        );
 }
 
 #studioPresentationOverlay::after {
     content: "";
     position: absolute;
-    z-index: 0;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 19%;
-    pointer-events: none;
-    background: #080e20;
-    clip-path: polygon(
-        0 40%, 8% 40%, 8% 20%, 14% 20%, 14% 48%,
-        21% 48%, 21% 28%, 28% 28%, 28% 10%, 35% 10%,
-        35% 45%, 43% 45%, 43% 25%, 50% 25%,
-        50% 45%, 58% 45%, 58% 15%, 66% 15%,
-        66% 38%, 74% 38%, 74% 22%, 82% 22%,
-        82% 48%, 90% 48%, 90% 28%, 100% 28%,
-        100% 100%, 0 100%
+    inset: 0;
+    z-index: 6;
+    background: linear-gradient(
+        90deg,
+        rgba(73, 105, 125, 0.10),
+        transparent 20%,
+        transparent 80%,
+        rgba(73, 105, 125, 0.10)
     );
+    pointer-events: none;
 }
 
-/* Remove the old blue-sky scenery */
-
-#studioPresentationOverlay .studio-presentation-cloud-layer,
-#studioPresentationOverlay .studio-presentation-horizon,
-#studioPresentationOverlay .studio-presentation-ground {
-    display: none !important;
-}
-
-/* Transition animations */
+/* Transitions */
 
 #studioPresentationOverlay.is-entering {
     animation: studio-presentation-fade-in 650ms ease forwards;
@@ -422,11 +416,236 @@
     }
 }
 
-/* Presentation content */
+/* Clouds */
+
+.studio-presentation-cloud-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.studio-presentation-cloud {
+    position: absolute;
+    display: block;
+    width: 86px;
+    height: 20px;
+    background: #f1f7ff;
+    image-rendering: pixelated;
+    opacity: 0.92;
+    box-shadow:
+        -22px 8px 0 -2px #f1f7ff,
+        -10px -10px 0 -2px #f1f7ff,
+        10px -12px 0 0 #f1f7ff,
+        28px -4px 0 -2px #f1f7ff,
+        42px 8px 0 -4px #cfe3fb,
+        -36px 14px 0 -6px #cfe3fb;
+}
+
+.studio-presentation-cloud::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    bottom: -10px;
+    width: 62px;
+    height: 8px;
+    background: #cfe3fb;
+    opacity: 0.6;
+}
+
+.studio-presentation-cloud.cloud-one {
+    top: 17%;
+    left: 9%;
+    transform: scale(1.1);
+    animation: studio-cloud-drift 38s linear infinite;
+}
+
+.studio-presentation-cloud.cloud-two {
+    top: 29%;
+    left: 67%;
+    transform: scale(0.78);
+    opacity: 0.78;
+    animation: studio-cloud-drift 46s linear infinite reverse;
+}
+
+.studio-presentation-cloud.cloud-three {
+    top: 11%;
+    left: 43%;
+    transform: scale(0.62);
+    opacity: 0.7;
+    animation: studio-cloud-drift 52s linear infinite;
+}
+
+.studio-presentation-cloud.cloud-four {
+    top: 39%;
+    left: 84%;
+    transform: scale(0.9);
+    opacity: 0.75;
+    animation: studio-cloud-drift 42s linear infinite reverse;
+}
+
+@keyframes studio-cloud-drift {
+    from {
+        margin-left: -20px;
+    }
+
+    to {
+        margin-left: 70px;
+    }
+}
+
+/* Distant scenery layer */
+
+.studio-presentation-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16%;
+    z-index: 2;
+    height: 27%;
+    pointer-events: none;
+}
+
+/* Remove buildings and trees */
+
+.studio-presentation-building,
+.studio-presentation-tree {
+    display: none !important;
+}
+
+/* Bushes */
+
+.studio-presentation-bush {
+    position: absolute;
+    bottom: 0;
+    display: block;
+    width: 100px;
+    height: 43px;
+    background: #328638;
+    clip-path: polygon(
+        0 100%,
+        0 65%,
+        12% 65%,
+        12% 40%,
+        29% 40%,
+        29% 16%,
+        49% 16%,
+        49% 35%,
+        68% 35%,
+        68% 6%,
+        88% 6%,
+        88% 51%,
+        100% 51%,
+        100% 100%
+    );
+    box-shadow: inset 0 -10px 0 #236e2d;
+}
+
+.studio-presentation-bush.bush-one {
+    left: 2%;
+    transform: scale(1.25);
+    transform-origin: bottom left;
+}
+
+.studio-presentation-bush.bush-two {
+    left: 29%;
+    transform: scale(0.95);
+    transform-origin: bottom left;
+}
+
+.studio-presentation-bush.bush-three {
+    right: 27%;
+    transform: scale(1.1);
+    transform-origin: bottom right;
+}
+
+.studio-presentation-bush.bush-four {
+    right: 2%;
+    transform: scale(1.3);
+    transform-origin: bottom right;
+}
+
+/* Foreground ground */
+
+.studio-presentation-ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    height: 17%;
+    background: #a2593c;
+    border-top: 9px solid #69c441;
+    box-shadow: inset 0 12px 0 #8be05a;
+    pointer-events: none;
+}
+
+.studio-presentation-ground::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    height: 9px;
+    background: repeating-linear-gradient(
+        90deg,
+        #8be05a 0 22px,
+        #69c441 22px 44px,
+        #79d64c 44px 60px
+    );
+}
+
+.studio-presentation-ground::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 48%;
+    height: 7px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 38px,
+        rgba(85, 42, 34, 0.2) 38px 57px,
+        transparent 57px 90px
+    );
+}
+
+.studio-presentation-grass {
+    position: absolute;
+    top: -16px;
+    width: 13px;
+    height: 13px;
+    background: #8be05a;
+    box-shadow:
+        12px 4px 0 #69c441,
+        24px 0 0 #8be05a;
+}
+
+.studio-presentation-grass.grass-one {
+    left: 12%;
+}
+
+.studio-presentation-grass.grass-two {
+    left: 38%;
+    transform: scale(0.8);
+}
+
+.studio-presentation-grass.grass-three {
+    right: 35%;
+    transform: scale(1.1);
+}
+
+.studio-presentation-grass.grass-four {
+    right: 9%;
+    transform: scale(0.9);
+}
+
+/* Presentation text */
 
 .studio-presentation-content {
     position: relative;
-    z-index: 2;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -434,17 +653,18 @@
     width: min(90%, 760px);
     margin-top: -2%;
     text-align: center;
-    animation: studio-presentation-enter 900ms ease both;
+    animation: studio-presentation-content-float 5s ease-in-out infinite;
 }
 
 .studio-presentation-eyebrow {
     display: block;
     margin-bottom: 22px;
-    color: #91a4cb;
-    font-family: "Instrument Sans", sans-serif;
+    color: #435d85;
+    font-family: "Silkscreen", "Pixelify Sans", sans-serif;
     font-size: clamp(9px, 1.15vw, 13px);
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 0.2em;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.45);
 }
 
 .studio-presentation-title {
@@ -453,64 +673,69 @@
     align-items: center;
     color: #f7f3e8;
     font-family: "Pixelify Sans", sans-serif;
-    font-size: clamp(42px, 7.5vw, 76px);
-    font-weight: 700;
-    line-height: 0.88;
-    letter-spacing: 2px;
-    text-shadow: 3px 3px 0 #080e20;
+    font-size: clamp(54px, 9.5vw, 112px);
+    font-weight: 800;
+    line-height: 0.78;
+    letter-spacing: -0.055em;
+    text-shadow:
+        0 5px 0 #435d85,
+        0 9px 0 rgba(47, 76, 115, 0.45),
+        4px 8px 0 rgba(47, 76, 115, 0.18);
 }
 
 .studio-presentation-title span {
     display: block;
-    white-space: nowrap;
 }
 
 .studio-presentation-title-accent {
-    margin-top: 11px;
+    margin-top: 13px;
     color: #ffd166;
-    text-shadow: 3px 3px 0 #080e20;
+    text-shadow:
+        0 5px 0 #a66c42,
+        0 9px 0 rgba(91, 66, 70, 0.28),
+        4px 8px 0 rgba(91, 66, 70, 0.15);
 }
 
 .studio-presentation-divider {
     display: block;
-    width: 55px;
-    height: 4px;
-    margin-top: 28px;
+    width: 104px;
+    height: 6px;
+    margin-top: 31px;
     margin-bottom: 17px;
     background: #5ec8f2;
-    box-shadow: 7px 0 0 #5ec8f2;
+    box-shadow:
+        6px 5px 0 rgba(47, 111, 235, 0.24),
+        -6px -5px 0 rgba(255, 255, 255, 0.3);
 }
 
 .studio-presentation-caption {
     display: block;
-    color: #91a4cb;
-    font-family: "Instrument Sans", sans-serif;
-    font-size: clamp(8px, 1.1vw, 11px);
+    color: #435d85;
+    font-family: "Silkscreen", "Pixelify Sans", sans-serif;
+    font-size: clamp(8px, 1.1vw, 12px);
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 0.18em;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .studio-presentation-footer {
     display: block;
-    margin-top: 65px;
-    color: #647da9;
-    font-family: "Instrument Sans", sans-serif;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
+    margin-top: 75px;
+    color: rgba(46, 74, 112, 0.72);
+    font-family: "Silkscreen", "Pixelify Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-/* Content entrance */
-
-@keyframes studio-presentation-enter {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
+@keyframes studio-presentation-content-float {
+    0%,
+    100% {
+        transform: translateY(0);
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    50% {
+        transform: translateY(-5px);
     }
 }
 
@@ -524,49 +749,78 @@
 
     .studio-presentation-eyebrow {
         margin-bottom: 20px;
-        letter-spacing: 2px;
+        letter-spacing: 0.13em;
     }
 
     .studio-presentation-title {
-        font-size: clamp(42px, 10vw, 65px);
+        font-size: clamp(48px, 12vw, 76px);
     }
 
     .studio-presentation-title-accent {
-        margin-top: 9px;
+        margin-top: 11px;
     }
 
     .studio-presentation-divider {
-        width: 48px;
-        margin-top: 25px;
+        width: 82px;
+        height: 5px;
+        margin-top: 26px;
         margin-bottom: 15px;
     }
 
     .studio-presentation-footer {
-        margin-top: 55px;
-        font-size: 7px;
+        margin-top: 65px;
+        font-size: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .studio-presentation-eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .studio-presentation-title {
+        font-size: clamp(42px, 11vw, 62px);
+    }
+
+    .studio-presentation-caption {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .studio-presentation-footer {
+        margin-top: 48px;
     }
 }
 
 @media (max-width: 420px) {
     .studio-presentation-eyebrow {
         font-size: 8px;
-        letter-spacing: 1.5px;
+        letter-spacing: 0.1em;
     }
 
     .studio-presentation-title {
-        font-size: clamp(36px, 10.5vw, 48px);
-        line-height: 0.9;
+        font-size: clamp(42px, 12.5vw, 58px);
+        line-height: 0.85;
+    }
+
+    .studio-presentation-title-accent {
+        margin-top: 9px;
     }
 
     .studio-presentation-caption {
         font-size: 8px;
-        letter-spacing: 1.5px;
+        letter-spacing: 0.1em;
     }
 
     .studio-presentation-footer {
-        margin-top: 48px;
+        margin-top: 55px;
         font-size: 7px;
-        letter-spacing: 1.5px;
+    }
+
+    .studio-presentation-cloud.cloud-three,
+    .studio-presentation-cloud.cloud-four {
+        display: none;
     }
 }
 
@@ -576,7 +830,8 @@
         animation-duration: 200ms;
     }
 
-    .studio-presentation-content {
+    .studio-presentation-content,
+    .studio-presentation-cloud {
         animation: none;
     }
 }

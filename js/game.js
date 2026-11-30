@@ -139,6 +139,7 @@ cameraPanTarget: null
 
 
 let studioLaunchInProgress = false;
+
 const launchStudio = async () => {
   const studioOverlay = document.getElementById("studioIntroOverlay");
   const presentationOverlay = document.getElementById("studioPresentationOverlay");
@@ -146,89 +147,132 @@ const launchStudio = async () => {
   if (
     !studioOverlay ||
     !presentationOverlay ||
+    studioLaunchInProgress ||
     studioOverlay.dataset.launching === "true"
   ) {
     return;
   }
 
+  studioLaunchInProgress = true;
   studioOverlay.dataset.launching = "true";
 
-  const waitForAnimation = (element, animationName) => {
+  const delay = duration => {
     return new Promise(resolve => {
-      const handleAnimationEnd = event => {
-        if (
-          event.target !== element ||
-          event.animationName !== animationName
-        ) {
-          return;
-        }
+      window.setTimeout(resolve, duration);
+    });
+  };
+
+  const waitForAnimation = (
+    element,
+    animationName,
+    fallbackDuration = 1000
+  ) => {
+    return new Promise(resolve => {
+      let completed = false;
+
+      const finish = () => {
+        if (completed) return;
+
+        completed = true;
 
         element.removeEventListener(
           "animationend",
           handleAnimationEnd
         );
 
+        window.clearTimeout(timeoutId);
         resolve();
+      };
+
+      const handleAnimationEnd = event => {
+        if (
+          event.target === element &&
+          event.animationName === animationName
+        ) {
+          finish();
+        }
       };
 
       element.addEventListener(
         "animationend",
         handleAnimationEnd
       );
+
+      const timeoutId = window.setTimeout(
+        finish,
+        fallbackDuration
+      );
     });
   };
 
-  presentationOverlay.hidden = false;
-  presentationOverlay.setAttribute("aria-hidden", "false");
+  try {
+    if (
+      !document.fullscreenElement &&
+      document.documentElement.requestFullscreen
+    ) {
+      const fullscreenRequest =
+        document.documentElement.requestFullscreen({
+          navigationUI: "hide"
+        });
 
-  presentationOverlay.classList.remove("is-closing");
-  presentationOverlay.classList.remove("is-entering");
+      fullscreenRequest.catch(() => {});
+    }
 
-  void presentationOverlay.offsetWidth;
+    await delay(2000);
 
-  const presentationEntering = waitForAnimation(
-    presentationOverlay,
-    "studio-presentation-fade-in"
-  );
+    presentationOverlay.hidden = false;
+    presentationOverlay.setAttribute("aria-hidden", "false");
 
-  presentationOverlay.classList.add("is-entering");
+    presentationOverlay.classList.remove("is-closing");
+    presentationOverlay.classList.remove("is-entering");
 
-  await presentationEntering;
+    void presentationOverlay.offsetWidth;
 
-  const studioClosing = waitForAnimation(
-    studioOverlay,
-    "studio-intro-fade-out"
-  );
+    const presentationEntering = waitForAnimation(
+      presentationOverlay,
+      "studio-presentation-fade-in"
+    );
 
-  studioOverlay.classList.add("is-closing");
+    presentationOverlay.classList.add("is-entering");
 
-  await studioClosing;
+    await presentationEntering;
 
-  studioOverlay.hidden = true;
-  studioOverlay.classList.remove("is-closing");
+    const studioClosing = waitForAnimation(
+      studioOverlay,
+      "studio-intro-fade-out"
+    );
 
-  await new Promise(resolve => {
-    window.setTimeout(resolve, 1800);
-  });
+    studioOverlay.classList.add("is-closing");
 
-  presentationOverlay.classList.remove("is-entering");
+    await studioClosing;
 
-  void presentationOverlay.offsetWidth;
+    studioOverlay.hidden = true;
+    studioOverlay.classList.remove("is-closing");
 
-  const presentationClosing = waitForAnimation(
-    presentationOverlay,
-    "studio-presentation-fade-out"
-  );
+    await delay(3500);
 
-  presentationOverlay.classList.add("is-closing");
+    presentationOverlay.classList.remove("is-entering");
 
-  await presentationClosing;
+    void presentationOverlay.offsetWidth;
 
-  presentationOverlay.hidden = true;
-  presentationOverlay.setAttribute("aria-hidden", "true");
-  presentationOverlay.classList.remove("is-closing");
+    const presentationClosing = waitForAnimation(
+      presentationOverlay,
+      "studio-presentation-fade-out"
+    );
+
+    presentationOverlay.classList.add("is-closing");
+
+    await presentationClosing;
+
+    presentationOverlay.hidden = true;
+    presentationOverlay.setAttribute("aria-hidden", "true");
+    presentationOverlay.classList.remove("is-closing");
+
+  } finally {
+    studioLaunchInProgress = false;
+    studioOverlay.dataset.launching = "false";
+  }
 };
-
 const bindStudioIntro = () => {
   const overlay = getElement("studioIntroOverlay");
 
