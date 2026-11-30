@@ -1,24 +1,40 @@
 /* this for game container */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
 .game-console {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
     box-sizing: border-box;
-    width: min(900px, 100%);
-    margin-inline: auto;
-    padding: 16px;
-    background: linear-gradient(#4a4f57, #32363c);
-    border-radius: 36px;
-    box-shadow:
-        0 14px 0 #20232a,
-        0 0 0 4px #5b616b inset;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #20232a;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .game-screen {
     position: relative;
-    width: 100%;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    width: min(100vw, calc(100dvh * 16 / 9));
+    height: min(100dvh, calc(100vw * 9 / 16));
     aspect-ratio: 16 / 9;
     overflow: hidden;
     background: #9ccaf9;
-    border-radius: 24px;
-    box-shadow: 0 0 0 6px #1d2026;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .game-canvas {
@@ -66,31 +82,29 @@
     }
 }
 
+#menu.screen-view {
+    min-height: 0;
+}
+
+/* Fullscreen mode */
+
 .game-console:fullscreen {
     display: grid;
     place-items: center;
-    box-sizing: border-box;
-    width: min(1100px, 100vw);
+    width: 100vw;
     height: 100vh;
     height: 100dvh;
     max-width: none;
     margin: 0;
-    padding: 16px;
+    padding: 0;
     border-radius: 0;
     background: #20232a;
     box-shadow: none;
 }
 
 .game-console:fullscreen .game-screen {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.game-screen:fullscreen {
-    width: min(1100px, 100vw, calc(100dvh * 16 / 9));
-    height: auto;
+    width: min(100vw, calc(100dvh * 16 / 9));
+    height: min(100dvh, calc(100vw * 9 / 16));
     aspect-ratio: 16 / 9;
     border-radius: 0;
     box-shadow: none;
@@ -98,12 +112,14 @@
 
 @media (max-width: 600px) {
     .game-console {
-        width: 100%;
-        padding: 8px;
-        border-radius: 20px;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        padding: 0;
+        border-radius: 0;
     }
 
     .game-screen {
-        border-radius: 12px;
+        border-radius: 0;
     }
 }

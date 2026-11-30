@@ -130,298 +130,22 @@ button:focus-visible {
 
 /* PAUSE SCREEN */
 
-#pause.screen-view {
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    box-sizing: border-box;
-    background: rgba(8, 14, 32, 0.76);
-}
-
-/* PAUSE PANEL */
-
-#pause .pause-panel {
-    position: relative;
-    box-sizing: border-box;
-    width: min(390px, 94%);
-    padding: 15px 19px 12px;
-    overflow: hidden;
-    border: 4px solid var(--brown);
-    border-radius: 8px;
-    background: #f9c95b;
-    color: var(--brown);
-    box-shadow:
-        inset 0 0 0 4px #fbd878,
-        0 7px 0 #7a3d1e,
-        0 16px 45px rgba(0, 0, 0, 0.35);
-    animation: pause-enter 0.3s steps(5, end);
-}
-
-
-#pause.screen-view.active {
-    display: flex;
-}
-
-#pause.screen-view[hidden] {
-    display: none !important;
-}
-
-#pause .pause-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0 -8px 20px;
-    padding: 6px 10px;
-    border: 3px solid #fff7;
-    background: #e8434f;
-    color: #fff3c0;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-#pause .pause-header-status {
-    color: #ffe09a;
-}
-
-/* TITLE */
-
-#pause .pause-heading {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    padding: 5px 0 15px;
-}
-
-#pause .pause-icon {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 54px;
-    height: 54px;
-    margin: 0;
-    border: 3px solid var(--brown);
-    border-radius: 5px;
-    background: #f6bd45;
-    box-shadow: 0 4px 0 #7a3d1e;
-}
-
-#pause .pause-icon span {
-    width: 8px;
-    height: 24px;
-    border: 2px solid var(--brown);
-    border-radius: 2px;
-    background: #e8434f;
-}
-
-#pause .pause-heading-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-#pause .pause-heading h2 {
-    margin: 0;
-    color: var(--brown);
-    font-size: clamp(29px, 6vw, 36px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 3px;
-    text-shadow: 2px 2px 0 #fbe19a;
-}
-
-#pause .pause-heading-copy p {
-    margin: 0;
-    color: #80502f;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-/* DIVIDER */
-
-#pause .pause-divider {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 8px 0 15px;
-    color: #98683f;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    white-space: nowrap;
-}
-
-#pause .pause-divider span:first-child,
-#pause .pause-divider span:last-child {
-    height: 2px;
-    flex: 1;
-    background: rgba(122, 61, 30, 0.2);
-}
-
-/* MENU ACTIONS */
-
-#pause .pause-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-#pause .pause-actions button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 62px;
-    padding: 9px 12px;
-    border: 3px solid var(--brown);
-    border-radius: 4px;
-    color: var(--brown);
-    font: inherit;
-    text-align: left;
-    box-shadow: 0 4px 0 var(--brown);
-    cursor: pointer;
-    transition:
-        transform 0.15s ease,
-        background 0.15s ease,
-        box-shadow 0.15s ease;
-}
-
-#pause .pause-resume {
-    background: #fbd23c;
-}
-
-#pause .pause-resume:hover {
-    background: #ffe27a;
-}
-
-#pause .pause-quit {
-    background: #cfe3fb;
-}
-
-#pause .pause-quit:hover {
-    background: #e2f0ff;
-}
-
-#pause .pause-action-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-    margin-right: 12px;
-    border: 2px solid var(--brown);
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.3);
-    font-size: 13px;
-    font-weight: 900;
-}
-
-#pause .pause-action-copy {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
-}
-
-#pause .pause-action-copy strong {
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-#pause .pause-action-copy small {
-    color: #80502f;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-}
-
-#pause .pause-action-arrow {
-    margin-left: 8px;
-    font-size: 25px;
-    font-weight: 900;
-}
-
-#pause .pause-actions button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--brown);
-}
-
-#pause .pause-actions button:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--brown);
-}
-
-/* FOOTER */
-
-#pause .pause-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-top: 19px;
-    padding-top: 12px;
-    border-top: 2px solid rgba(122, 61, 30, 0.2);
-    color: #80502f;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-#pause .pause-footer kbd {
-    padding: 3px 7px;
-    border: 2px solid var(--brown);
-    border-radius: 3px;
-    background: #fff0bd;
-    color: var(--brown);
-    font: inherit;
-    font-weight: 900;
-    box-shadow: 0 2px 0 var(--brown);
-}
-
-/* FOCUS AND ANIMATION */
-
-#pause button:focus-visible,
-.pause-button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 4px;
-}
-
-@keyframes pause-enter {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* RESPONSIVE */
-
-/* PAUSE BUTTON */
-
 .pause-button {
     position: absolute;
-    top: 36px;
-    right: 12px;
+    top: max(36px, 4cqw);
+    right: max(12px, 1.33cqw);
     z-index: 3;
     display: none;
-    width: 36px;
-    height: 36px;
+    width: max(36px, 4cqw);
+    height: max(36px, 4cqw);
     padding: 0;
-    border: 3px solid var(--brown);
-    border-radius: 5px;
+    border: max(2px, 0.33cqw) solid var(--brown);
+    border-radius: max(5px, 0.56cqw);
     background: #f9c95b;
     color: var(--brown);
-    font-size: 14px;
+    font-size: max(14px, 1.56cqw);
     font-weight: 900;
-    box-shadow: 0 4px 0 #7a3d1e;
+    box-shadow: 0 max(4px, 0.44cqw) 0 #7a3d1e;
     cursor: pointer;
     transition: 0.15s ease;
 }
@@ -431,69 +155,69 @@ button:focus-visible {
 }
 
 .pause-button:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #7a3d1e;
+    transform: translateY(max(2px, 0.22cqw));
+    box-shadow: 0 max(2px, 0.22cqw) 0 #7a3d1e;
 }
 
-/* PAUSE SCREEN */
-
 #pause.screen-view {
-    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: max(20px, 2.22cqw);
     box-sizing: border-box;
     background: rgba(8, 14, 32, 0.76);
 }
 
-/* PAUSE PANEL */
+#pause.screen-view.active {
+    display: flex;
+}
 
+#pause.screen-view[hidden] {
+    display: none !important;
+}
 
 #pause .pause-panel {
     position: relative;
     box-sizing: border-box;
-    width: min(390px, 94%);
-    padding: 19px 19px 14px;
-    overflow: hidden;
-    border: 4px solid var(--brown);
-    border-radius: 8px;
+    width: min(max(390px, 43.33cqw), 94%);
+    max-height: 96%;
+    padding: max(19px, 2.11cqw) max(19px, 2.11cqw) max(14px, 1.56cqw);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: max(3px, 0.44cqw) solid var(--brown);
+    border-radius: max(6px, 0.89cqw);
     background: #f9c95b;
     color: var(--brown);
     box-shadow:
-        inset 0 0 0 4px #fbd878,
-        0 7px 0 #7a3d1e,
-        0 16px 45px rgba(0, 0, 0, 0.35);
+        inset 0 0 0 max(3px, 0.44cqw) #fbd878,
+        0 max(7px, 0.78cqw) 0 #7a3d1e,
+        0 max(16px, 1.78cqw) max(45px, 5cqw) rgba(0, 0, 0, 0.35);
     animation: pause-enter 0.3s steps(5, end);
 }
-
-/* HEADER */
 
 #pause .pause-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0 -8px 20px;
-    padding: 6px 10px;
-    border: 3px solid rgba(255, 255, 255, 0.45);
+    margin: 0 min(-8px, -0.89cqw) max(20px, 2.22cqw);
+    padding: max(6px, 0.67cqw) max(10px, 1.11cqw);
+    border: max(2px, 0.33cqw) solid rgba(255, 255, 255, 0.45);
     background: #e8434f;
     color: #fff3c0;
-    font-size: 9px;
+    font-size: max(9px, 1cqw);
     font-weight: 900;
-    letter-spacing: 1.5px;
+    letter-spacing: max(1.5px, 0.17cqw);
 }
 
 #pause .pause-header-status {
     color: #ffe09a;
 }
 
-/* TITLE */
-
 #pause .pause-heading {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    padding: 5px 0 15px;
+    gap: max(16px, 1.78cqw);
+    padding: max(5px, 0.56cqw) 0 max(15px, 1.67cqw);
     background: transparent;
 }
 
@@ -502,21 +226,21 @@ button:focus-visible {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    width: 54px;
-    height: 54px;
+    gap: max(6px, 0.67cqw);
+    width: max(54px, 6cqw);
+    height: max(54px, 6cqw);
     margin: 0;
-    border: 3px solid var(--brown);
-    border-radius: 5px;
+    border: max(2px, 0.33cqw) solid var(--brown);
+    border-radius: max(5px, 0.56cqw);
     background: #f6bd45;
-    box-shadow: 0 4px 0 #7a3d1e;
+    box-shadow: 0 max(4px, 0.44cqw) 0 #7a3d1e;
 }
 
 #pause .pause-icon span {
-    width: 8px;
-    height: 24px;
-    border: 2px solid var(--brown);
-    border-radius: 2px;
+    width: max(8px, 0.89cqw);
+    height: max(24px, 2.67cqw);
+    border: max(1px, 0.22cqw) solid var(--brown);
+    border-radius: max(2px, 0.22cqw);
     background: #e8434f;
 }
 
@@ -524,15 +248,15 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
+    gap: max(5px, 0.56cqw);
     background: transparent;
 }
 
 #pause .pause-eyebrow {
     color: #96633b;
-    font-size: 8px;
+    font-size: max(8px, 0.89cqw);
     font-weight: 900;
-    letter-spacing: 2px;
+    letter-spacing: max(2px, 0.22cqw);
 }
 
 #pause .pause-heading h2 {
@@ -541,54 +265,50 @@ button:focus-visible {
     border: none;
     background: transparent !important;
     color: var(--brown);
-    font-size: clamp(29px, 6vw, 36px);
+    font-size: max(29px, 4cqw);
     font-weight: 900;
     line-height: 1;
-    letter-spacing: 3px;
-    text-shadow: 2px 2px 0 #fbe19a;
+    letter-spacing: max(3px, 0.33cqw);
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) 0 #fbe19a;
 }
-
-/* DIVIDER */
 
 #pause .pause-divider {
     display: flex;
     align-items: center;
-    gap: 9px;
-    margin: 8px 0 15px;
+    gap: max(9px, 1cqw);
+    margin: max(8px, 0.89cqw) 0 max(15px, 1.67cqw);
     color: #98683f;
-    font-size: 8px;
+    font-size: max(8px, 0.89cqw);
     font-weight: 900;
-    letter-spacing: 1.5px;
+    letter-spacing: max(1.5px, 0.17cqw);
     white-space: nowrap;
 }
 
 #pause .pause-divider span:first-child,
 #pause .pause-divider span:last-child {
-    height: 2px;
+    height: max(2px, 0.22cqw);
     flex: 1;
     background: rgba(122, 61, 30, 0.2);
 }
 
-/* MENU ACTIONS */
-
 #pause .pause-actions {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: max(10px, 1.11cqw);
 }
 
 #pause .pause-actions button {
     display: flex;
     align-items: center;
     width: 100%;
-    min-height: 62px;
-    padding: 9px 12px;
-    border: 3px solid var(--brown);
-    border-radius: 4px;
+    min-height: max(62px, 6.89cqw);
+    padding: max(9px, 1cqw) max(12px, 1.33cqw);
+    border: max(2px, 0.33cqw) solid var(--brown);
+    border-radius: max(3px, 0.33cqw);
     color: var(--brown);
     font: inherit;
     text-align: left;
-    box-shadow: 0 4px 0 var(--brown);
+    box-shadow: 0 max(4px, 0.44cqw) 0 var(--brown);
     cursor: pointer;
     transition:
         transform 0.15s ease,
@@ -612,94 +332,6 @@ button:focus-visible {
     background: #e2f0ff;
 }
 
-#pause .pause-action-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-    margin-right: 12px;
-    border: 2px solid var(--brown);
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.3);
-    font-size: 13px;
-    font-weight: 900;
-}
-
-#pause .pause-action-copy {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
-}
-
-#pause .pause-action-copy strong {
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-#pause .pause-action-copy small {
-    color: #80502f;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-}
-
-#pause .pause-action-arrow {
-    margin-left: 8px;
-    font-size: 25px;
-    font-weight: 900;
-}
-
-#pause .pause-actions button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 var(--brown);
-}
-
-#pause .pause-actions button:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 var(--brown);
-}
-
-/* FOOTER */
-
-#pause .pause-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-top: 19px;
-    padding-top: 12px;
-    border-top: 2px solid rgba(122, 61, 30, 0.2);
-    color: #80502f;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-#pause .pause-footer kbd {
-    padding: 3px 7px;
-    border: 2px solid var(--brown);
-    border-radius: 3px;
-    background: #fff0bd;
-    color: var(--brown);
-    font: inherit;
-    font-weight: 900;
-    box-shadow: 0 2px 0 var(--brown);
-}
-
-/* FOCUS AND ANIMATION */
-
-#pause button:focus-visible,
-.pause-button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 4px;
-}
-
-/* PAUSE CONTROLS BUTTON */
-
 #pause .pause-controls-toggle {
     background: #d8e8f7;
 }
@@ -708,26 +340,93 @@ button:focus-visible {
     background: #edf5ff;
 }
 
+#pause .pause-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max(35px, 3.89cqw);
+    height: max(35px, 3.89cqw);
+    flex-shrink: 0;
+    margin-right: max(12px, 1.33cqw);
+    border: max(1px, 0.22cqw) solid var(--brown);
+    border-radius: max(3px, 0.33cqw);
+    background: rgba(255, 255, 255, 0.3);
+    font-size: max(13px, 1.44cqw);
+    font-weight: 900;
+}
+
 #pause .pause-controls-toggle .pause-action-icon {
     background: #bcd5ee;
 }
 
-/* CONTROLS PANEL */
+#pause .pause-action-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: max(4px, 0.44cqw);
+}
 
-#pause .pause-panel {
-    max-height: calc(100vh - 32px);
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #a87950 #f9c95b;
+#pause .pause-action-copy strong {
+    font-size: max(11px, 1.22cqw);
+    font-weight: 900;
+    letter-spacing: max(1.5px, 0.17cqw);
+}
+
+#pause .pause-action-copy small {
+    color: #80502f;
+    font-size: max(9px, 1cqw);
+    font-weight: 600;
+    letter-spacing: max(0.2px, 0.02cqw);
+}
+
+#pause .pause-action-arrow {
+    margin-left: max(8px, 0.89cqw);
+    font-size: max(25px, 2.78cqw);
+    font-weight: 900;
+}
+
+#pause .pause-actions button:hover {
+    transform: translateY(min(-2px, -0.22cqw));
+    box-shadow: 0 max(6px, 0.67cqw) 0 var(--brown);
+}
+
+#pause .pause-actions button:active {
+    transform: translateY(max(2px, 0.22cqw));
+    box-shadow: 0 max(2px, 0.22cqw) 0 var(--brown);
+}
+
+#pause .pause-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: max(7px, 0.78cqw);
+    margin-top: max(19px, 2.11cqw);
+    padding-top: max(12px, 1.33cqw);
+    border-top: max(1px, 0.22cqw) solid rgba(122, 61, 30, 0.2);
+    color: #80502f;
+    font-size: max(9px, 1cqw);
+    font-weight: 900;
+    letter-spacing: max(1px, 0.11cqw);
+}
+
+#pause .pause-footer kbd {
+    padding: max(3px, 0.33cqw) max(7px, 0.78cqw);
+    border: max(1px, 0.22cqw) solid var(--brown);
+    border-radius: max(3px, 0.33cqw);
+    background: #fff0bd;
+    color: var(--brown);
+    font: inherit;
+    font-weight: 900;
+    box-shadow: 0 max(2px, 0.22cqw) 0 var(--brown);
 }
 
 #pause .pause-controls {
-    margin-top: 14px;
-    padding: 12px;
-    border: 3px solid var(--brown);
-    border-radius: 4px;
+    margin-top: max(14px, 1.56cqw);
+    padding: max(12px, 1.33cqw);
+    border: max(2px, 0.33cqw) solid var(--brown);
+    border-radius: max(4px, 0.44cqw);
     background: #fff0bd;
-    box-shadow: inset 0 0 0 2px #fff8dc;
+    box-shadow: inset 0 0 0 max(2px, 0.22cqw) #fff8dc;
     animation: pause-controls-enter 0.2s ease-out;
 }
 
@@ -739,217 +438,35 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 9px;
-    border-bottom: 2px solid rgba(122, 61, 30, 0.2);
+    padding-bottom: max(9px, 1cqw);
+    border-bottom: max(1px, 0.22cqw) solid rgba(122, 61, 30, 0.2);
     color: #80502f;
-    font-size: 9px;
+    font-size: max(9px, 1cqw);
     font-weight: 900;
-    letter-spacing: 1.3px;
+    letter-spacing: max(1.3px, 0.14cqw);
 }
 
 #pause .pause-controls-heading span:last-child {
     color: #a87950;
-    font-size: 8px;
+    font-size: max(8px, 0.89cqw);
 }
 
 #pause .pause-control-list {
     display: flex;
     flex-direction: column;
-}
-
-#pause .pause-control-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 37px;
-    gap: 10px;
-    border-bottom: 1px solid rgba(122, 61, 30, 0.13);
-}
-
-#pause .pause-control-row:last-child {
-    border-bottom: none;
-}
-
-#pause .pause-control-name {
-    color: var(--brown);
-    font-size: 9px;
-    font-weight: 900;
-    text-align: start;
-    letter-spacing: 0.7px;
-}
-
-#pause .pause-control-keys {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-}
-
-#pause .pause-control-keys kbd {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 25px;
-    min-height: 23px;
-    padding: 3px 6px;
-    box-sizing: border-box;
-    border: 2px solid #24396f;
-    border-radius: 3px;
-    background: #ffffff;
-    color: #24396f;
-    box-shadow: 0 2px 0 #9a9bb1;
-    font-family: inherit;
-    font-size: 9px;
-    font-weight: 900;
-}
-
-#pause .pause-controls-note {
-    margin-top: 9px;
-    padding-top: 8px;
-    border-top: 2px solid rgba(122, 61, 30, 0.13);
-    color: #906944;
-    font-size: 8px;
-    font-weight: 600;
-    text-align: center;
-}
-
-/* CONTROLS MODAL OVERLAY */
-
-#pause .pause-controls-modal {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    box-sizing: border-box;
-    background: rgba(8, 14, 32, 0.82);
-    animation: controls-overlay-enter 0.18s ease-out;
-}
-
-#pause .pause-controls-modal[hidden] {
-    display: none !important;
-}
-
-/* CONTROLS CARD */
-
-#pause .pause-controls-card {
-    position: relative;
-    width: min(410px, 100%);
-    max-height: calc(100% - 16px);
-    box-sizing: border-box;
-    padding: 18px;
-    overflow-y: auto;
-    border: 4px solid var(--brown);
-    border-radius: 7px;
-    background: #f9c95b;
-    color: var(--brown);
-    box-shadow:
-        inset 0 0 0 3px #fbd878,
-        0 7px 0 #7a3d1e,
-        0 18px 50px rgba(0, 0, 0, 0.35);
-    animation: controls-card-enter 0.22s steps(5, end);
-}
-
-/* MODAL HEADER */
-
-#pause .pause-controls-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 14px;
-}
-
-#pause .pause-controls-eyebrow {
-    display: block;
-    margin-bottom: 5px;
-    color: #98683f;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-#pause .pause-controls-header h2 {
-    margin: 0;
-    padding: 0;
-    border: none;
-    background: transparent !important;
-    color: var(--brown);
-    font-size: clamp(23px, 5vw, 30px);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 2px;
-    text-shadow: 2px 2px 0 #fbe19a;
-}
-
-#pause .pause-controls-close {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border: 3px solid var(--brown);
-    border-radius: 4px;
-    background: #e8434f;
-    color: #fff3c0;
-    font-family: inherit;
-    font-size: 24px;
-    font-weight: 900;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #7a3d1e;
-}
-
-#pause .pause-controls-close:hover {
-    background: #f45b65;
-}
-
-#pause .pause-controls-close:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #7a3d1e;
-}
-
-/* MODAL DIVIDER */
-
-#pause .pause-controls-divider {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 4px 0 12px;
-    color: #98683f;
-    font-size: 8px;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-}
-
-#pause .pause-controls-divider span:first-child,
-#pause .pause-controls-divider span:last-child {
-    height: 2px;
-    flex: 1;
-    background: rgba(122, 61, 30, 0.2);
-}
-
-/* CONTROL LIST */
-
-#pause .pause-control-list {
-    display: flex;
-    flex-direction: column;
-    padding: 5px 12px;
-    border: 3px solid #24396f;
-    border-radius: 4px;
+    padding: max(5px, 0.56cqw) max(12px, 1.33cqw);
+    border: max(2px, 0.33cqw) solid #24396f;
+    border-radius: max(4px, 0.44cqw);
     background: #fff8e8;
-    box-shadow: inset 0 0 0 2px #f0dfbf;
+    box-shadow: inset 0 0 0 max(2px, 0.22cqw) #f0dfbf;
 }
 
 #pause .pause-control-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 54px;
-    gap: 12px;
+    min-height: max(54px, 6cqw);
+    gap: max(10px, 1.11cqw);
     border-bottom: 1px solid rgba(122, 61, 30, 0.16);
 }
 
@@ -961,21 +478,22 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    gap: max(4px, 0.44cqw);
     text-align: left;
-    gap: 4px;
 }
 
-
+#pause .pause-control-name,
 #pause .pause-control-info strong {
     color: var(--brown);
-    font-size: 10px;
+    font-size: max(10px, 1.11cqw);
     font-weight: 900;
-    letter-spacing: 1px;
+    text-align: start;
+    letter-spacing: max(0.7px, 0.08cqw);
 }
 
 #pause .pause-control-info small {
     color: #936b4d;
-    font-size: 9px;
+    font-size: max(9px, 1cqw);
     font-weight: 600;
 }
 
@@ -983,63 +501,171 @@ button:focus-visible {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 5px;
+    justify-content: flex-end;
+    gap: max(4px, 0.44cqw);
 }
 
 #pause .pause-control-keys kbd {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 30px;
-    min-height: 29px;
-    padding: 4px 7px;
+    min-width: max(30px, 3.33cqw);
+    min-height: max(29px, 3.22cqw);
+    padding: max(4px, 0.44cqw) max(7px, 0.78cqw);
     box-sizing: border-box;
-    border: 2px solid #24396f;
-    border-radius: 3px;
-    background: #ffffff;
+    border: max(1px, 0.22cqw) solid #24396f;
+    border-radius: max(3px, 0.33cqw);
+    background: #fff;
     color: #24396f;
-    box-shadow: 0 3px 0 #aab3c8;
+    box-shadow: 0 max(3px, 0.33cqw) 0 #aab3c8;
     font-family: inherit;
-    font-size: 10px;
+    font-size: max(10px, 1.11cqw);
     font-weight: 900;
 }
 
-/* MODAL FOOTER */
-
-#pause .pause-controls-footer {
-    margin-top: 13px;
-    padding-top: 11px;
-    border-top: 2px solid rgba(122, 61, 30, 0.2);
-    color: #80502f;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: 1.3px;
+#pause .pause-controls-note {
+    margin-top: max(9px, 1cqw);
+    padding-top: max(8px, 0.89cqw);
+    border-top: max(1px, 0.22cqw) solid rgba(122, 61, 30, 0.13);
+    color: #906944;
+    font-size: max(8px, 0.89cqw);
+    font-weight: 600;
     text-align: center;
 }
-#pause .pause-controls-modal,
-#pause .pause-controls-modal * {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+
+#pause .pause-controls-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(18px, 2cqw);
+    box-sizing: border-box;
+    background: rgba(8, 14, 32, 0.82);
+    animation: controls-overlay-enter 0.18s ease-out;
 }
 
-#pause .pause-controls-modal::-webkit-scrollbar,
-#pause .pause-controls-modal *::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
-}   
-#pause .pause-panel::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
+#pause .pause-controls-modal[hidden] {
+    display: none !important;
 }
 
-/* HIDE ALL PAUSE SCREEN SCROLLBARS */
+#pause .pause-controls-card {
+    position: relative;
+    width: min(max(410px, 45.56cqw), 100%);
+    max-height: calc(100% - max(16px, 1.78cqw));
+    box-sizing: border-box;
+    padding: max(18px, 2cqw);
+    overflow-y: auto;
+    border: max(3px, 0.44cqw) solid var(--brown);
+    border-radius: max(6px, 0.78cqw);
+    background: #f9c95b;
+    color: var(--brown);
+    box-shadow:
+        inset 0 0 0 max(3px, 0.33cqw) #fbd878,
+        0 max(7px, 0.78cqw) 0 #7a3d1e,
+        0 max(18px, 2cqw) max(50px, 5.56cqw) rgba(0, 0, 0, 0.35);
+    animation: controls-card-enter 0.22s steps(5, end);
+}
+
+#pause .pause-controls-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: max(12px, 1.33cqw);
+    padding-bottom: max(14px, 1.56cqw);
+}
+
+#pause .pause-controls-eyebrow {
+    display: block;
+    margin-bottom: max(5px, 0.56cqw);
+    color: #98683f;
+    font-size: max(8px, 0.89cqw);
+    font-weight: 900;
+    letter-spacing: max(2px, 0.22cqw);
+}
+
+#pause .pause-controls-header h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent !important;
+    color: var(--brown);
+    font-size: max(23px, 3.33cqw);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: max(2px, 0.22cqw);
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) 0 #fbe19a;
+}
+
+#pause .pause-controls-close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: max(34px, 3.78cqw);
+    height: max(34px, 3.78cqw);
+    border: max(2px, 0.33cqw) solid var(--brown);
+    border-radius: max(4px, 0.44cqw);
+    background: #e8434f;
+    color: #fff3c0;
+    font-family: inherit;
+    font-size: max(24px, 2.67cqw);
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 max(3px, 0.33cqw) 0 #7a3d1e;
+}
+
+#pause .pause-controls-close:hover {
+    background: #f45b65;
+}
+
+#pause .pause-controls-close:active {
+    transform: translateY(max(2px, 0.22cqw));
+    box-shadow: 0 max(1px, 0.11cqw) 0 #7a3d1e;
+}
+
+#pause .pause-controls-divider {
+    display: flex;
+    align-items: center;
+    gap: max(9px, 1cqw);
+    margin: max(4px, 0.44cqw) 0 max(12px, 1.33cqw);
+    color: #98683f;
+    font-size: max(8px, 0.89cqw);
+    font-weight: 900;
+    letter-spacing: max(1.5px, 0.17cqw);
+}
+
+#pause .pause-controls-divider span:first-child,
+#pause .pause-controls-divider span:last-child {
+    height: max(2px, 0.22cqw);
+    flex: 1;
+    background: rgba(122, 61, 30, 0.2);
+}
+
+#pause .pause-controls-footer {
+    margin-top: max(13px, 1.44cqw);
+    padding-top: max(11px, 1.22cqw);
+    border-top: max(1px, 0.22cqw) solid rgba(122, 61, 30, 0.2);
+    color: #80502f;
+    font-size: max(9px, 1cqw);
+    font-weight: 900;
+    letter-spacing: max(1.3px, 0.14cqw);
+    text-align: center;
+}
+
+#pause button:focus-visible,
+.pause-button:focus-visible {
+    outline: max(3px, 0.33cqw) solid #fff;
+    outline-offset: max(4px, 0.44cqw);
+}
 
 #pause,
 #pause *,
 #pause .pause-panel,
-#pause .pause-controls-card {
+#pause .pause-controls-card,
+#pause .pause-controls-modal {
     scrollbar-width: none !important;
     scrollbar-color: transparent transparent !important;
     -ms-overflow-style: none !important;
@@ -1051,7 +677,30 @@ button:focus-visible {
     width: 0 !important;
     height: 0 !important;
 }
-/* ANIMATIONS */
+
+@keyframes pause-enter {
+    from {
+        opacity: 0;
+        transform: translateY(max(12px, 1.33cqw)) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pause-controls-enter {
+    from {
+        opacity: 0;
+        transform: translateY(min(-5px, -0.56cqw));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 @keyframes controls-overlay-enter {
     from {
@@ -1066,7 +715,7 @@ button:focus-visible {
 @keyframes controls-card-enter {
     from {
         opacity: 0;
-        transform: translateY(10px) scale(0.97);
+        transform: translateY(max(10px, 1.11cqw)) scale(0.97);
     }
 
     to {
@@ -1075,126 +724,67 @@ button:focus-visible {
     }
 }
 
-/* RESPONSIVE */
+@container (max-width: 380px) {
+    #pause .pause-panel {
+        padding: max(12px, 1.33cqw) max(13px, 1.44cqw) max(11px, 1.22cqw);
+    }
 
-@media (max-width: 380px) {
+    #pause .pause-header {
+        margin-bottom: max(15px, 1.67cqw);
+    }
+
+    #pause .pause-heading {
+        gap: max(11px, 1.22cqw);
+    }
+
+    #pause .pause-icon {
+        width: max(46px, 5.11cqw);
+        height: max(46px, 5.11cqw);
+    }
+
+    #pause .pause-heading h2 {
+        font-size: max(29px, 3.22cqw);
+    }
+
+    #pause .pause-actions button {
+        min-height: max(57px, 6.33cqw);
+    }
+
     #pause .pause-controls-card {
-        padding: 13px;
+        padding: max(13px, 1.44cqw);
     }
 
     #pause .pause-control-list {
-        padding: 4px 8px;
+        padding: max(4px, 0.44cqw) max(8px, 0.89cqw);
     }
 
     #pause .pause-control-row {
-        min-height: 49px;
+        min-height: max(34px, 3.78cqw);
     }
 
     #pause .pause-control-info small {
-        font-size: 8px;
+        font-size: max(8px, 0.89cqw);
+    }
+
+    #pause .pause-controls {
+        padding: max(9px, 1cqw);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    #pause .pause-controls,
     #pause .pause-controls-modal,
     #pause .pause-controls-card {
         animation: none;
     }
 }
-
-@keyframes pause-controls-enter {
-    from {
-        opacity: 0;
-        transform: translateY(-5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 380px) {
-    #pause .pause-controls {
-        padding: 9px;
-    }
-
-    #pause .pause-control-row {
-        min-height: 34px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #pause .pause-controls {
-        animation: none;
-    }
-}
-
-@keyframes pause-enter {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 380px) {
-    #pause .pause-panel {
-        padding: 12px 13px 11px;
-    }
-
-    #pause .pause-header {
-        margin-bottom: 15px;
-    }
-
-    #pause .pause-heading {
-        gap: 11px;
-    }
-
-    #pause .pause-icon {
-        width: 46px;
-        height: 46px;
-    }
-
-    #pause .pause-heading h2 {
-        font-size: 29px;
-    }
-
-    #pause .pause-actions button {
-        min-height: 57px;
-    }
-}
-
-
-
-
-@media (pointer: coarse) {
-    .touch-controls {
-        display: flex;
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .hangman-swing {
-        animation: none !important;
-    }
-}
-@media (prefers-color-scheme: dark) {
-    body {
-        background: #12151c;
-    }
-}.boss-battle-layout {
-    width: min(100%, 430px);
+.boss-battle-layout {
+    width: min(100%, max(430px, 47.78cqw));
 }
 
 #gameArt.boss-mode-art {
     width: 100%;
-    min-width: 260px;
+    min-width: max(260px, 28.89cqw);
 }
 
 .boss-battle-scene {
@@ -1202,18 +792,18 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
 }
 
 .boss-battle-header {
-    width: min(100%, 340px);
+    width: min(100%, max(340px, 37.78cqw));
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: max(5px, 0.56cqw);
     color: #fff;
-    font-size: 13px;
+    font-size: max(13px, 1.44cqw);
     text-align: center;
-    text-shadow: 2px 2px #171326;
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) #171326;
 }
 
 .boss-battle-header::before {
@@ -1224,14 +814,14 @@ button:focus-visible {
 .boss-health-track {
     position: relative;
     width: 100%;
-    height: 16px;
+    height: max(16px, 1.78cqw);
     padding: 0;
     box-sizing: border-box;
     overflow: hidden;
     background: #30233b;
-    border: 3px solid #171326;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px #684050;
+    border: max(2px, 0.33cqw) solid #171326;
+    border-radius: max(3px, 0.33cqw);
+    box-shadow: 0 0 0 max(1px, 0.11cqw) #684050;
 }
 
 #bossHPFill {
@@ -1244,8 +834,8 @@ button:focus-visible {
         #e8435f 65%,
         #ff8a70
     );
-    box-shadow: 0 0 8px rgba(255, 70, 105, .4);
-    transition: width .4s steps(6, end);
+    box-shadow: 0 0 max(8px, 0.89cqw) rgba(255, 70, 105, 0.4);
+    transition: width 0.4s steps(6, end);
 }
 
 #bossHPFill::after {
@@ -1254,25 +844,25 @@ button:focus-visible {
     inset: 0;
     background: repeating-linear-gradient(
         90deg,
-        transparent 0 17px,
-        rgba(23, 19, 38, .35) 17px 19px
+        transparent 0 max(17px, 1.89cqw),
+        rgba(23, 19, 38, 0.35) max(17px, 1.89cqw) max(19px, 2.11cqw)
     );
 }
 
 .boss-combatants {
     position: relative;
-    min-height: 190px;
+    min-height: max(190px, 21.11cqw);
     width: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 12px;
+    gap: max(12px, 1.33cqw);
 }
 
 .boss-character {
     position: relative;
-    width: 150px;
-    height: 190px;
+    width: max(150px, 16.67cqw);
+    height: max(190px, 21.11cqw);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1284,39 +874,39 @@ button:focus-visible {
     height: 100%;
     overflow: visible;
     image-rendering: pixelated;
-    filter: drop-shadow(4px 5px 0 #171326);
+    filter: drop-shadow(max(4px, 0.44cqw) max(5px, 0.56cqw) 0 #171326);
     animation: bossIdle 1.8s ease-in-out infinite;
 }
 
 .boss-hank {
-    width: 95px;
-    height: 105px;
+    width: max(95px, 10.56cqw);
+    height: max(105px, 11.67cqw);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .boss-hank .gallows {
-    width: 100px;
-    height: 100px;
+    width: max(100px, 11.11cqw);
+    height: max(100px, 11.11cqw);
 }
 
 .boss-hit-label {
     position: absolute;
-    top: 10px;
+    top: max(10px, 1.11cqw);
     left: 50%;
     z-index: 6;
     color: #ffdf68;
-    font-size: 20px;
+    font-size: max(20px, 2.22cqw);
     font-weight: 900;
     opacity: 0;
     pointer-events: none;
-    text-shadow: 2px 2px #171326;
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) #171326;
     white-space: nowrap;
 }
 
 .boss-hit-label.show {
-    animation: bossHitLabel .8s ease-out forwards;
+    animation: bossHitLabel 0.8s ease-out forwards;
 }
 
 .boss-side-panel[hidden],
@@ -1328,19 +918,19 @@ button:focus-visible {
     position: relative;
     display: grid !important;
     grid-template-columns:
-        minmax(85px, .9fr)
-        minmax(170px, 1.3fr)
-        minmax(110px, .9fr);
+        minmax(max(85px, 9.44cqw), 0.9fr)
+        minmax(max(170px, 18.89cqw), 1.3fr)
+        minmax(max(110px, 12.22cqw), 0.9fr);
     grid-template-rows: minmax(0, 1fr);
     align-items: center;
     justify-content: stretch;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
     box-sizing: border-box;
-    height: 195px;
-    max-height: 195px;
+    height: max(195px, 21.67cqw);
+    max-height: max(195px, 21.67cqw);
     min-height: 0;
     margin: 0;
-    padding: 30px 8px 5px;
+    padding: max(30px, 3.33cqw) max(8px, 0.89cqw) max(5px, 0.56cqw);
     overflow: visible;
     background: transparent;
     border: none;
@@ -1381,8 +971,8 @@ button:focus-visible {
     left: 85.5%;
     right: auto;
     transform: translateX(-50%);
-    width: min(125px, 27%);
-    height: 17px;
+    width: min(max(125px, 13.89cqw), 27%);
+    height: max(17px, 1.89cqw);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -1398,18 +988,18 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 90px;
-    min-height: 29px;
+    min-width: max(90px, 10cqw);
+    min-height: max(29px, 3.22cqw);
     margin: 0;
-    padding: 4px 10px;
-    border: 2px solid #b9873e;
-    border-radius: 3px;
+    padding: max(4px, 0.44cqw) max(10px, 1.11cqw);
+    border: max(2px, 0.22cqw) solid #b9873e;
+    border-radius: max(3px, 0.33cqw);
     background: transparent;
     color: #ffd166;
-    font-size: 12px;
+    font-size: max(12px, 1.33cqw);
     font-weight: 900;
-    letter-spacing: 1.5px;
-    text-shadow: 2px 2px #171326;
+    letter-spacing: max(1.5px, 0.17cqw);
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) #171326;
     box-shadow: none;
 }
 
@@ -1431,8 +1021,8 @@ button:focus-visible {
 }
 
 .boss-fight-layout #gameArt .gallows {
-    width: 145px;
-    height: 145px;
+    width: max(145px, 16.11cqw);
+    height: max(145px, 16.11cqw);
 }
 
 .boss-fight-layout .word-area {
@@ -1440,14 +1030,14 @@ button:focus-visible {
     grid-row: 1;
     width: 100%;
     min-width: 0;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
 }
 
 .boss-fight-layout .boss-side-art {
     grid-column: 3;
     grid-row: 1;
     position: relative;
-    height: 185px;
+    height: max(185px, 20.56cqw);
     width: 100%;
     display: flex;
     align-items: center;
@@ -1456,8 +1046,8 @@ button:focus-visible {
     isolation: isolate;
     background: radial-gradient(
         ellipse at 50% 55%,
-        rgba(255, 209, 102, .10),
-        rgba(83, 75, 125, .08) 43%,
+        rgba(255, 209, 102, 0.10),
+        rgba(83, 75, 125, 0.08) 43%,
         transparent 72%
     );
 }
@@ -1465,13 +1055,13 @@ button:focus-visible {
 .boss-fight-layout .boss-side-art .boss-sprite {
     position: relative;
     z-index: 1;
-    width: 158px;
-    height: 205px;
+    width: max(158px, 17.56cqw);
+    height: max(205px, 22.78cqw);
     max-width: none;
     image-rendering: pixelated;
     filter:
-        drop-shadow(5px 7px 0 #171326)
-        drop-shadow(0 0 5px rgba(255, 209, 102, .25));
+        drop-shadow(max(5px, 0.56cqw) max(7px, 0.78cqw) 0 #171326)
+        drop-shadow(0 0 max(5px, 0.56cqw) rgba(255, 209, 102, 0.25));
     animation: boss-king-hover 3.4s ease-in-out infinite;
 }
 
@@ -1492,21 +1082,21 @@ button:focus-visible {
     top: 46%;
     left: 50%;
     z-index: 0;
-    width: 148px;
-    height: 148px;
-    border: 1px solid rgba(255, 209, 102, .48);
+    width: max(148px, 16.44cqw);
+    height: max(148px, 16.44cqw);
+    border: max(1px, 0.11cqw) solid rgba(255, 209, 102, 0.48);
     border-radius: 50%;
     background: radial-gradient(
         circle,
         transparent 48%,
-        rgba(255, 209, 102, .04) 53%,
+        rgba(255, 209, 102, 0.04) 53%,
         transparent 58%
     );
     box-shadow:
-        0 0 0 5px rgba(255, 209, 102, .035),
-        inset 0 0 18px rgba(255, 209, 102, .08),
-        0 0 18px rgba(255, 209, 102, .1);
-    opacity: .9;
+        0 0 0 max(5px, 0.56cqw) rgba(255, 209, 102, 0.035),
+        inset 0 0 max(18px, 2cqw) rgba(255, 209, 102, 0.08),
+        0 0 max(18px, 2cqw) rgba(255, 209, 102, 0.1);
+    opacity: 0.9;
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
@@ -1517,11 +1107,11 @@ button:focus-visible {
     top: 46%;
     left: 50%;
     z-index: 0;
-    width: 166px;
-    height: 166px;
-    border: 2px dashed rgba(255, 209, 102, .3);
+    width: max(166px, 18.44cqw);
+    height: max(166px, 18.44cqw);
+    border: max(1px, 0.22cqw) dashed rgba(255, 209, 102, 0.3);
     border-radius: 50%;
-    box-shadow: inset 0 0 12px rgba(255, 209, 102, .05);
+    box-shadow: inset 0 0 max(12px, 1.33cqw) rgba(255, 209, 102, 0.05);
     transform: translate(-50%, -50%);
     animation: boss-regal-ring 32s linear infinite;
     pointer-events: none;
@@ -1544,10 +1134,10 @@ button:focus-visible {
 .boss-impact::before {
     content: "";
     position: absolute;
-    top: -25px;
-    left: -25px;
-    width: 50px;
-    height: 50px;
+    top: max(-25px, -2.78cqw);
+    left: max(-25px, -2.78cqw);
+    width: max(50px, 5.56cqw);
+    height: max(50px, 5.56cqw);
     background: #fff5d6;
     clip-path: polygon(
         50% 0%,
@@ -1567,23 +1157,23 @@ button:focus-visible {
         10% 10%,
         40% 27%
     );
-    filter: drop-shadow(0 0 4px #ff694a);
+    filter: drop-shadow(0 0 max(4px, 0.44cqw) #ff694a);
     animation: boss-impact-flash 360ms steps(3, end) both;
 }
 
 .boss-impact::after {
     content: "";
     position: absolute;
-    top: -13px;
-    left: -13px;
-    width: 26px;
-    height: 26px;
+    top: max(-13px, -1.44cqw);
+    left: max(-13px, -1.44cqw);
+    width: max(26px, 2.89cqw);
+    height: max(26px, 2.89cqw);
     box-sizing: border-box;
-    border: 3px solid #ff694a;
+    border: max(2px, 0.33cqw) solid #ff694a;
     border-radius: 50%;
     box-shadow:
-        0 0 0 2px #fff5d6,
-        0 0 10px rgba(255, 53, 79, .7);
+        0 0 0 max(2px, 0.22cqw) #fff5d6,
+        0 0 max(10px, 1.11cqw) rgba(255, 53, 79, 0.7);
     animation: boss-impact-ring 420ms ease-out both;
 }
 
@@ -1592,8 +1182,8 @@ button:focus-visible {
     top: 0;
     left: 0;
     display: block;
-    width: 19px;
-    height: 7px;
+    width: max(19px, 2.11cqw);
+    height: max(7px, 0.78cqw);
     background: #fff5d6;
     clip-path: polygon(
         0 50%,
@@ -1601,7 +1191,7 @@ button:focus-visible {
         100% 50%,
         68% 100%
     );
-    filter: drop-shadow(0 0 3px #ff694a);
+    filter: drop-shadow(0 0 max(3px, 0.33cqw) #ff694a);
     animation: boss-impact-spark 420ms ease-out both;
 }
 
@@ -1651,7 +1241,7 @@ button:focus-visible {
     }
 
     50% {
-        transform: translateY(-5px);
+        transform: translateY(max(-5px, -0.56cqw));
     }
 }
 
@@ -1659,15 +1249,15 @@ button:focus-visible {
     0%, 100% {
         transform: translateY(0);
         filter:
-            drop-shadow(5px 7px 0 #171326)
-            drop-shadow(0 0 5px rgba(255, 209, 102, .2));
+            drop-shadow(max(5px, 0.56cqw) max(7px, 0.78cqw) 0 #171326)
+            drop-shadow(0 0 max(5px, 0.56cqw) rgba(255, 209, 102, 0.2));
     }
 
     50% {
-        transform: translateY(-7px);
+        transform: translateY(min(-7px, -0.78cqw));
         filter:
-            drop-shadow(5px 9px 0 #171326)
-            drop-shadow(0 0 8px rgba(255, 209, 102, .3));
+            drop-shadow(max(5px, 0.56cqw) max(9px, 1cqw) 0 #171326)
+            drop-shadow(0 0 max(8px, 0.89cqw) rgba(255, 209, 102, 0.3));
     }
 }
 
@@ -1684,39 +1274,39 @@ button:focus-visible {
 @keyframes boss-hit-reaction {
     0% {
         transform: translate(0, 0) rotate(0) scale(1);
-        filter: drop-shadow(4px 5px 0 #171326);
+        filter: drop-shadow(max(4px, 0.44cqw) max(5px, 0.56cqw) 0 #171326);
     }
 
     12% {
-        transform: translate(-7px, 2px) rotate(-5deg) scale(.96);
-        filter: brightness(2) drop-shadow(0 0 9px #fff5d6);
+        transform: translate(min(-7px, -0.78cqw), max(2px, 0.22cqw)) rotate(-5deg) scale(0.96);
+        filter: brightness(2) drop-shadow(0 0 max(9px, 1cqw) #fff5d6);
     }
 
     30% {
-        transform: translate(8px, -2px) rotate(5deg) scale(1.04);
-        filter: brightness(1.5) drop-shadow(0 0 9px #ff694a);
+        transform: translate(max(8px, 0.89cqw), min(-2px, -0.22cqw)) rotate(5deg) scale(1.04);
+        filter: brightness(1.5) drop-shadow(0 0 max(9px, 1cqw) #ff694a);
     }
 
     48% {
-        transform: translate(-6px, 1px) rotate(-3deg) scale(1.02);
-        filter: brightness(1.8) drop-shadow(0 0 7px #ff354f);
+        transform: translate(min(-6px, -0.67cqw), max(1px, 0.11cqw)) rotate(-3deg) scale(1.02);
+        filter: brightness(1.8) drop-shadow(0 0 max(7px, 0.78cqw) #ff354f);
     }
 
     68% {
-        transform: translate(4px, 0) rotate(2deg) scale(.99);
-        filter: brightness(1.2) drop-shadow(0 0 4px #ff694a);
+        transform: translate(max(4px, 0.44cqw), 0) rotate(2deg) scale(0.99);
+        filter: brightness(1.2) drop-shadow(0 0 max(4px, 0.44cqw) #ff694a);
     }
 
     100% {
         transform: translate(0, 0) rotate(0) scale(1);
-        filter: drop-shadow(4px 5px 0 #171326);
+        filter: drop-shadow(max(4px, 0.44cqw) max(5px, 0.56cqw) 0 #171326);
     }
 }
 
 @keyframes boss-aura-flash {
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(.3);
+        transform: translate(-50%, -50%) scale(0.3);
     }
 
     25% {
@@ -1725,8 +1315,8 @@ button:focus-visible {
     }
 
     60% {
-        opacity: .65;
-        transform: translate(-50%, -50%) scale(.9);
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0.9);
     }
 
     100% {
@@ -1738,7 +1328,7 @@ button:focus-visible {
 @keyframes boss-impact-flash {
     0% {
         opacity: 0;
-        transform: scale(.15) rotate(-20deg);
+        transform: scale(0.15) rotate(-20deg);
     }
 
     25% {
@@ -1747,8 +1337,8 @@ button:focus-visible {
     }
 
     60% {
-        opacity: .9;
-        transform: scale(.85) rotate(-5deg);
+        opacity: 0.9;
+        transform: scale(0.85) rotate(-5deg);
     }
 
     100% {
@@ -1760,7 +1350,7 @@ button:focus-visible {
 @keyframes boss-impact-ring {
     0% {
         opacity: 1;
-        transform: scale(.2);
+        transform: scale(0.2);
     }
 
     100% {
@@ -1772,7 +1362,7 @@ button:focus-visible {
 @keyframes boss-impact-spark {
     0% {
         opacity: 1;
-        transform: translate(-50%, -50%) rotate(var(--hit-angle)) scaleX(.3);
+        transform: translate(-50%, -50%) rotate(var(--hit-angle)) scaleX(0.3);
     }
 
     100% {
@@ -1787,24 +1377,24 @@ button:focus-visible {
 @keyframes bossHitLabel {
     0% {
         opacity: 0;
-        transform: translate(-50%, 10px) scale(.7);
+        transform: translate(-50%, max(10px, 1.11cqw)) scale(0.7);
     }
 
     25% {
         opacity: 1;
-        transform: translate(-50%, -5px) scale(1.2);
+        transform: translate(-50%, min(-5px, -0.56cqw)) scale(1.2);
     }
 
     100% {
         opacity: 0;
-        transform: translate(-50%, -35px) scale(1);
+        transform: translate(-50%, min(-35px, -3.89cqw)) scale(1);
     }
 }
 
 #quest.boss-mode-quest {
     justify-content: flex-start;
-    gap: 6px;
-    padding: 8px 12px;
+    gap: max(6px, 0.67cqw);
+    padding: max(8px, 0.89cqw) max(12px, 1.33cqw);
     overflow: hidden;
 }
 
@@ -1818,15 +1408,15 @@ button:focus-visible {
 
 .boss-mode-quest .keyboard {
     flex: 0 0 auto;
-    gap: 4px;
+    gap: max(4px, 0.44cqw);
 }
 
 .boss-mode-quest .keyboard-row {
-    gap: 3px;
+    gap: max(3px, 0.33cqw);
 }
 
 .boss-mode-quest .word-letters {
-    gap: 3px;
+    gap: max(3px, 0.33cqw);
 }
 
 .letter-slot.hint-revealed {
@@ -1835,16 +1425,16 @@ button:focus-visible {
     background: #ffd166 !important;
     color: #16257a !important;
     border-color: #fff3c0 !important;
-    animation: bossLetterReveal .75s ease-out;
+    animation: bossLetterReveal 0.75s ease-out;
     box-shadow:
-        0 0 0 3px #ffd166,
-        0 0 18px #ffd166;
+        0 0 0 max(3px, 0.33cqw) #ffd166,
+        0 0 max(18px, 2cqw) #ffd166;
 }
 
 @keyframes bossLetterReveal {
     0% {
-        transform: scale(.5) rotate(-12deg);
-        opacity: .2;
+        transform: scale(0.5) rotate(-12deg);
+        opacity: 0.2;
         filter: brightness(2);
     }
 
@@ -1855,7 +1445,7 @@ button:focus-visible {
     }
 
     65% {
-        transform: scale(.9) rotate(-4deg);
+        transform: scale(0.9) rotate(-4deg);
     }
 
     100% {
@@ -1864,35 +1454,35 @@ button:focus-visible {
     }
 }
 
-@media (max-width: 620px) {
+@container (max-width: 620px) {
     #quest.boss-mode-quest {
-        gap: 6px;
-        padding: 8px 10px;
+        gap: max(6px, 0.67cqw);
+        padding: max(8px, 0.89cqw) max(10px, 1.11cqw);
     }
 
     .boss-fight-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: 110px auto;
+        grid-template-rows: max(110px, 12.22cqw) auto;
         height: auto;
-        max-height: 190px;
+        max-height: max(190px, 21.11cqw);
         min-height: 0;
-        gap: 5px;
-        padding: 30px 6px 4px;
+        gap: max(5px, 0.56cqw);
+        padding: max(30px, 3.33cqw) max(6px, 0.67cqw) max(4px, 0.44cqw);
     }
 
     .boss-side-info .boss-health-track {
         left: 75%;
         width: 34%;
-        max-width: 125px;
-        height: 14px;
+        max-width: max(125px, 13.89cqw);
+        height: max(14px, 1.56cqw);
     }
 
     #bossTimerText {
-        min-width: 72px;
-        min-height: 25px;
-        padding: 3px 6px;
-        font-size: 10px;
-        letter-spacing: 1px;
+        min-width: max(72px, 8cqw);
+        min-height: max(25px, 2.78cqw);
+        padding: max(3px, 0.33cqw) max(6px, 0.67cqw);
+        font-size: max(10px, 1.11cqw);
+        letter-spacing: max(1px, 0.11cqw);
     }
 
     .boss-fight-layout .character-art {
@@ -1903,18 +1493,18 @@ button:focus-visible {
     .boss-fight-layout .boss-side-art {
         grid-column: 2;
         grid-row: 1;
-        height: 125px;
+        height: max(125px, 13.89cqw);
     }
 
     .boss-fight-layout .boss-side-art .boss-sprite {
-        width: 125px;
-        height: 163px;
+        width: max(125px, 13.89cqw);
+        height: max(163px, 18.11cqw);
     }
 
     .boss-side-art::before,
     .boss-side-art::after {
-        width: 112px;
-        height: 112px;
+        width: max(112px, 12.44cqw);
+        height: max(112px, 12.44cqw);
     }
 
     .boss-fight-layout .word-area {
@@ -1923,55 +1513,55 @@ button:focus-visible {
     }
 
     .boss-fight-layout #gameArt .gallows {
-        width: 105px;
-        height: 105px;
+        width: max(105px, 11.67cqw);
+        height: max(105px, 11.67cqw);
     }
 
     .boss-mode-quest .keyboard {
-        gap: 3px;
+        gap: max(3px, 0.33cqw);
     }
 
     .boss-mode-quest .keyboard-row {
-        gap: 2px;
+        gap: max(2px, 0.22cqw);
     }
 }
 
-@media (max-width: 380px) {
+@container (max-width: 380px) {
     .boss-fight-layout {
-        grid-template-rows: 100px auto;
-        max-height: 175px;
-        padding-top: 27px;
+        grid-template-rows: max(100px, 11.11cqw) auto;
+        max-height: max(175px, 19.44cqw);
+        padding-top: max(27px, 3cqw);
     }
 
     .boss-side-info .boss-health-track {
         width: 32%;
-        height: 12px;
+        height: max(12px, 1.33cqw);
     }
 
     #bossTimerText {
-        min-width: 65px;
-        min-height: 23px;
-        font-size: 9px;
+        min-width: max(65px, 7.22cqw);
+        min-height: max(23px, 2.56cqw);
+        font-size: max(9px, 1cqw);
     }
 
     .boss-fight-layout .boss-side-art {
-        height: 112px;
+        height: max(112px, 12.44cqw);
     }
 
     .boss-fight-layout .boss-side-art .boss-sprite {
-        width: 112px;
-        height: 146px;
+        width: max(112px, 12.44cqw);
+        height: max(146px, 16.22cqw);
     }
 
     .boss-side-art::before,
     .boss-side-art::after {
-        width: 100px;
-        height: 100px;
+        width: max(100px, 11.11cqw);
+        height: max(100px, 11.11cqw);
     }
 
     .boss-fight-layout #gameArt .gallows {
-        width: 95px;
-        height: 95px;
+        width: max(95px, 10.56cqw);
+        height: max(95px, 10.56cqw);
     }
 }
 
@@ -1983,11 +1573,11 @@ button:focus-visible {
     }
 
     #bossCharacter.boss-hit {
-        animation-duration: .2s;
+        animation-duration: 0.2s;
     }
 
     .boss-impact,
     .boss-side-art.boss-hit-flash::before {
-        animation-duration: .2s;
+        animation-duration: 0.2s;
     }
-} 
+}

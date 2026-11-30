@@ -21,7 +21,6 @@ export const PLATS = [
   { x: 4900, y: 250, w: 140 },
   { x: 5150, y: 250, w: 75 }
 ];
-
 export const WORLD_INTERACTABLES = [
   {
     id: "village-signpost",
@@ -77,9 +76,9 @@ export const WORLD_INTERACTABLES = [
     x: 1250,
     range: 85,
     dialogue: [
-      "A little metal bird resting in the grass.",
-      "Its paint looks almost identical to the birds flying around the village.",
-      "Someone even remembered the little details."
+      "A little mechanical bird resting in the grass.",
+      "Its shape and colors remind me of the birds around the village.",
+      "Whoever made this must have spent quite some time watching them."
     ]
   },
   {
@@ -88,8 +87,8 @@ export const WORLD_INTERACTABLES = [
     range: 85,
     dialogue: [
       "Another mechanical bird. This one has a tiny brass key on its back.",
-      "It looks carefully made, almost like a miniature copy of a real bird.",
-      "I wonder who made all of these."
+      "It looks almost exactly like the one I saw earlier.",
+      "Even the little markings seem to be in the same places."
     ]
   },
   {
@@ -98,8 +97,8 @@ export const WORLD_INTERACTABLES = [
     range: 85,
     dialogue: [
       "Its wings are stuck in the middle of a flap.",
-      "Even though it's made of metal, it almost looks alive.",
-      "Strange how much effort someone put into making something so small."
+      "The shape, the colors, even the tiny details. They're all so familiar.",
+      "I wonder if there's a reason they're all made to look the same."
     ]
   },
   {
@@ -107,9 +106,9 @@ export const WORLD_INTERACTABLES = [
     x: 5000,
     range: 85,
     dialogue: [
-      "This little bird looks almost exactly like the others.",
-      "Even the scratches and faded paint seem familiar.",
-      "Whoever built these must have been trying very hard to remember something."
+      "Another one. I'm starting to recognize every little detail.",
+      "Even the scratches and faded paint look almost identical.",
+      "It's strange... almost as if someone had a very particular bird in mind."
     ]
   }
 ];
