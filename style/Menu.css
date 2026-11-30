@@ -1,133 +1,444 @@
 #menu {
-    justify-content: space-between;
-    gap: 0;
-    padding: clamp(10px, 3%, 22px) 12px clamp(8px, 2.4%, 16px);
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
     background: linear-gradient(
-        rgba(120, 180, 245, .55),
-        rgba(190, 225, 255, .7)
+        180deg,
+        rgba(142, 187, 216, 0.55) 0%,
+        rgba(142, 187, 216, 0.55) 20%,
+        rgba(150, 193, 219, 0.55) 20%,
+        rgba(150, 193, 219, 0.55) 40%,
+        rgba(161, 199, 220, 0.55) 40%,
+        rgba(161, 199, 220, 0.55) 60%,
+        rgba(173, 206, 221, 0.55) 60%,
+        rgba(173, 206, 221, 0.55) 80%,
+        rgba(184, 206, 216, 0.55) 80%,
+        rgba(184, 206, 216, 0.55) 100%
     );
+}
+
+#menu.screen-view.active {
+    display: flex;
+}
+
+#menu[hidden] {
+    display: none !important;
+}
+
+#menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 35%,
+            rgba(255, 255, 255, 0.04) 70%,
+            rgba(73, 105, 125, 0.08)
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.08),
+            transparent 35%,
+            transparent 65%,
+            rgba(255, 255, 255, 0.08)
+        );
+}
+
+.menu-scenery {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.menu-scenery .studio-presentation-cloud-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.menu-content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1150px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    padding: max(18px, 2.22cqw) max(20px, 3.33cqw) max(14px, 1.67cqw);
 }
 
 .menu-header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    flex-shrink: 0;
+    gap: max(7px, 0.89cqw);
+    width: 100%;
+    text-align: center;
 }
 
 .menu-badge {
-    padding: 2px 12px;
+    padding: max(3px, 0.44cqw) max(13px, 1.44cqw);
     background: var(--navy);
     color: var(--sun);
-    border: 2px solid #fff;
+    border: max(2px, 0.22cqw) solid #fff;
     border-radius: 99px;
-    font-size: clamp(.6rem, 1.7vw, .8rem);
-    letter-spacing: 3px;
+    box-shadow: 0 max(3px, 0.33cqw) 0 rgba(22, 37, 122, 0.2);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: max(10px, 1.11cqw);
+    font-weight: 900;
+    letter-spacing: max(2px, 0.33cqw);
 }
 
 #menu .game-title {
-    font-size: clamp(2.4rem, 9vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    color: #f7f3e8;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: clamp(42px, 6.8cqw, 82px);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.045em;
+    text-shadow:
+        0 max(4px, 0.56cqw) 0 #435d85,
+        0 max(8px, 0.89cqw) 0 rgba(47, 76, 115, 0.45),
+        max(4px, 0.44cqw) max(7px, 0.78cqw) 0 rgba(47, 76, 115, 0.18);
+}
+
+#menu .game-title span {
+    display: block;
+}
+
+#menu .game-title .menu-title-accent {
+    margin-top: max(9px, 1.11cqw);
+    color: #ffd166;
+    text-shadow:
+        0 max(4px, 0.56cqw) 0 #a66c42,
+        0 max(8px, 0.89cqw) 0 rgba(91, 66, 70, 0.28),
+        max(4px, 0.44cqw) max(7px, 0.78cqw) 0 rgba(91, 66, 70, 0.15);
 }
 
 .menu-tagline {
-    padding: 3px 18px;
+    margin-top: max(5px, 0.67cqw);
+    padding: max(4px, 0.56cqw) max(16px, 1.78cqw);
     background: var(--coral);
     color: #fff;
-    border: 3px solid var(--navy);
-    box-shadow: 0 4px 0 var(--navy);
-    font-size: clamp(.7rem, 2.2vw, 1.05rem);
-    font-weight: 700;
-    letter-spacing: 2px;
-    transform: rotate(-1.5deg);
+    border: max(2px, 0.33cqw) solid var(--navy);
+    box-shadow: 0 max(4px, 0.44cqw) 0 var(--navy);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: max(10px, 1.22cqw);
+    font-weight: 900;
+    letter-spacing: max(1px, 0.22cqw);
+    transform: rotate(-1deg);
 }
 
-.menu-character-area {
+.menu-main {
+    position: relative;
     display: flex;
-    flex: 1;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    gap: clamp(10px, 3vw, 28px);
     width: 100%;
     min-height: 0;
 }
 
-.menu-character-area .character-art {
-    width: clamp(110px, 22vw, 190px);
+.menu-navigation {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 310px);
 }
 
-.menu-character-area .speech-bubble {
-    max-width: 210px;
-    min-height: 3.6em;
-    font-size: clamp(.7rem, 1.9vw, .88rem);
+.menu-navigation-label {
+    margin-bottom: max(13px, 1.44cqw);
+    color: #435d85;
+    font-family: "Silkscreen", "Pixelify Sans", sans-serif;
+    font-size: max(9px, 1cqw);
+    font-weight: 700;
+    letter-spacing: max(2px, 0.28cqw);
 }
 
 .menu-buttons {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: max(10px, 1.11cqw);
+    width: 100%;
+}
+
+#menu .menu-buttons button {
+    display: flex;
     align-items: center;
-    gap: 8px;
-}
-
-.menu-primary-button {
-    padding: 8px clamp(26px, 6vw, 56px);
-    background: var(--sun);
-    border-radius: 14px;
-    font-size: clamp(1.1rem, 3.4vw, 1.7rem);
-    letter-spacing: 3px;
-    animation: pulse 1.2s steps(2) infinite;
-}
-
-.menu-primary-button:hover:not(:disabled) {
-    background: #ffe38f;
-}
-
-.menu-buttons .menu-secondary-button {
-    width: clamp(150px, 30vw, 210px);
-    padding: 5px 22px;
-    font-size: clamp(.8rem, 2.2vw, 1rem);
-    letter-spacing: 2px;
-}
-
-.menu-best-score {
-    padding: 1px 12px;
-    background: #fff;
+    gap: max(10px, 1.11cqw);
+    box-sizing: border-box;
+    width: 100%;
+    min-height: max(45px, 5cqw);
+    padding: max(9px, 1cqw) max(13px, 1.44cqw);
+    border: max(2px, 0.28cqw) solid var(--navy);
+    border-radius: max(10px, 0.44cqw);
+    background: rgba(255, 255, 255, 0.94);
     color: var(--navy);
-    border: 2px solid var(--navy);
-    border-radius: 99px;
-    font-size: clamp(.62rem, 1.7vw, .82rem);
-    letter-spacing: 2px;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: max(13px, 1.44cqw);
+    font-weight: 900;
+    letter-spacing: max(1px, 0.17cqw);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 max(4px, 0.44cqw) 0 #435d85;
+    transition:
+        transform 150ms ease,
+        background 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.menu-button-cursor {
+    display: inline-block;
+    flex-shrink: 0;
+    width: max(16px, 1.78cqw);
+    color: #e8434f;
+    opacity: 0;
+    transform: translateX(max(-7px, -0.78cqw));
+    transition:
+        opacity 150ms ease,
+        transform 150ms ease;
+}
+
+.menu-primary-button .menu-button-cursor {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#menu .menu-buttons button:hover:not(:disabled) {
+    background: #fff3c0;
+    transform: translateX(max(4px, 0.44cqw));
+    box-shadow: 0 max(6px, 0.67cqw) 0 #435d85;
+}
+
+#menu .menu-buttons button:hover .menu-button-cursor {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+#menu .menu-buttons button:active:not(:disabled) {
+    transform: translateY(max(2px, 0.22cqw));
+    box-shadow: 0 max(2px, 0.22cqw) 0 #435d85;
+}
+
+#menu .menu-buttons button:focus-visible {
+    outline: max(3px, 0.33cqw) dashed #fff;
+    outline-offset: max(4px, 0.44cqw);
 }
 
 .menu-footer {
-    color: var(--navy);
-    opacity: .8;
-    font-size: clamp(.6rem, 1.6vw, .78rem);
-    letter-spacing: 1px;
+    margin-top: max(18px, 2cqw);
+    color: #435d85;
+    font-family: "Silkscreen", "Pixelify Sans", sans-serif;
+    font-size: max(9px, 1cqw);
+    font-weight: 700;
+    letter-spacing: max(1px, 0.17cqw);
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .menu-footer kbd {
-    padding: 0 5px;
-    background: #fff;
-    border: 2px solid var(--navy);
-    border-radius: 4px;
+    padding: max(2px, 0.22cqw) max(5px, 0.56cqw);
+    border: max(1px, 0.22cqw) solid var(--navy);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--navy);
     font: inherit;
-    font-weight: 700;
+    font-weight: 900;
+    box-shadow: 0 max(2px, 0.22cqw) 0 var(--navy);
+}
+.menu-credits {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 100%;
+    padding-top: max(10px, 1.11cqw);
+    color: rgba(67, 93, 133, 0.75);
+    text-align: center;
 }
 
-.menu-legal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    margin-top: 3px;
-    color: var(--navy);
-    opacity: .58;
-    font-size: clamp(.48rem, 1.25vw, .62rem);
+.menu-credit-text {
+    font-family: "Silkscreen", "Pixelify Sans", sans-serif;
+    font-size: max(8px, 0.89cqw);
     font-weight: 600;
-    letter-spacing: .7px;
-    line-height: 1.5;
-    text-align: center;
-    user-select: none;
+    letter-spacing: max(1px, 0.11cqw);
+}
+@container (max-width: 620px) {
+    .menu-content {
+        padding: max(10px, 1.61cqw) max(14px, 2.26cqw);
+    }
+
+    .menu-header {
+        gap: max(5px, 0.81cqw);
+    }
+
+    .menu-badge {
+        font-size: max(8px, 1.29cqw);
+    }
+
+    #menu .game-title {
+        font-size: clamp(34px, 6.1cqw, 50px);
+    }
+
+    .menu-tagline {
+        font-size: max(8px, 1.29cqw);
+    }
+
+    .menu-navigation {
+        width: min(100%, 280px);
+    }
+
+    .menu-navigation-label {
+        font-size: max(7px, 1.13cqw);
+        margin-bottom: max(9px, 1.45cqw);
+    }
+
+    #menu .menu-buttons button {
+        min-height: max(36px, 5.81cqw);
+        padding: max(6px, 0.97cqw);
+        font-size: max(10px, 1.61cqw);
+    }
+
+    .menu-footer {
+        margin-top: max(13px, 2.1cqw);
+        font-size: max(7px, 1.13cqw);
+    }
+
+    .menu-credits {
+        padding-top: max(7px, 1.13cqw);
+    }
+
+    .menu-credit-label {
+        font-size: max(7px, 1.13cqw);
+    }
+
+    .menu-credits strong {
+        font-size: max(14px, 2.26cqw);
+    }
+
+    .menu-credit-detail {
+        font-size: max(7px, 1.13cqw);
+    }
+}
+
+@container (max-width: 420px) {
+    .menu-content {
+        padding: max(6px, 1.43cqw) max(3px, 0.71cqw);
+    }
+
+    .menu-header {
+        gap: max(3px, 0.71cqw);
+    }
+
+    #menu .game-title {
+        font-size: max(30px, 7.14cqw);
+    }
+
+    .menu-tagline {
+        font-size: max(7px, 1.67cqw);
+        letter-spacing: 0;
+        padding: max(3px, 0.71cqw) max(8px, 1.9cqw);
+    }
+
+    .menu-navigation {
+        width: min(100%, 250px);
+    }
+
+    .menu-navigation-label {
+        font-size: max(6px, 1.43cqw);
+    }
+
+    #menu .menu-buttons button {
+        min-height: max(32px, 7.62cqw);
+        gap: max(5px, 1.19cqw);
+        font-size: max(9px, 1.9cqw);
+        letter-spacing: 0;
+    }
+
+    .menu-button-cursor {
+        width: max(10px, 2.38cqw);
+    }
+
+    .menu-footer {
+        margin-top: max(10px, 2.38cqw);
+        font-size: max(6px, 1.43cqw);
+        letter-spacing: 0;
+    }
+
+    .menu-credits {
+        padding-top: max(6px, 1.43cqw);
+    }
+
+    .menu-credit-label {
+        font-size: max(6px, 1.43cqw);
+        letter-spacing: max(1px, 0.24cqw);
+    }
+
+    .menu-credits strong {
+        font-size: max(12px, 2.86cqw);
+    }
+
+    .menu-credit-detail {
+        font-size: max(6px, 1.43cqw);
+        letter-spacing: 0;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .menu-content {
+        padding-top: max(7px, 0.78cqw);
+        padding-bottom: max(7px, 0.78cqw);
+    }
+
+    .menu-header {
+        gap: max(4px, 0.44cqw);
+    }
+
+    #menu .game-title {
+        font-size: clamp(32px, 5cqw, 58px);
+    }
+
+    .menu-navigation-label {
+        margin-bottom: max(7px, 0.78cqw);
+    }
+
+    #menu .menu-buttons button {
+        min-height: max(34px, 3.78cqw);
+    }
+
+    .menu-footer {
+        margin-top: max(9px, 1cqw);
+    }
+
+    .menu-credits {
+        padding-top: max(5px, 0.56cqw);
+        gap: max(2px, 0.22cqw);
+    }
 }
 /* Player registration */
 .name-card,

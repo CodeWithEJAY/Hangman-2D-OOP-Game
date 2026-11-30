@@ -3946,27 +3946,64 @@ const gameLoop = time => {
 };
 /* ---------- EVENT CONNECTION ---------- */
 const connectEvents = () => {
+  let controlsReturnFocus = null;
+  let controlsOpenedFromMenu = false;
+
   const closeControlsModal = () => {
     const modal = getElement("pauseControlsModal");
-    const toggle = getElement("pauseControlsToggle");
+    const pauseScreen = getElement("pause");
 
     if (!modal || modal.hidden) return;
 
     modal.hidden = true;
 
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.focus();
+    getElement("pauseControlsToggle")?.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    getElement("menuControlsButton")?.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    if (controlsOpenedFromMenu) {
+      pauseScreen?.classList.remove(
+        "menu-controls-open",
+        "active"
+      );
+    }
+
+    const returnFocus = controlsReturnFocus;
+
+    controlsReturnFocus = null;
+    controlsOpenedFromMenu = false;
+
+    if (returnFocus?.isConnected) {
+      returnFocus.focus();
+    }
   };
 
-  const openControlsModal = () => {
+  const openControlsModal = trigger => {
     const modal = getElement("pauseControlsModal");
+    const pauseScreen = getElement("pause");
     const closeButton = getElement("pauseControlsClose");
-    const toggle = getElement("pauseControlsToggle");
 
-    if (!modal || !toggle) return;
+    if (!modal || !pauseScreen || !modal.hidden) return;
+
+    controlsReturnFocus = trigger || document.activeElement;
+    controlsOpenedFromMenu = trigger?.id === "menuControlsButton";
+
+    if (controlsOpenedFromMenu) {
+      pauseScreen.classList.add(
+        "menu-controls-open",
+        "active"
+      );
+    }
 
     modal.hidden = false;
-    toggle.setAttribute("aria-expanded", "true");
+
+    trigger?.setAttribute("aria-expanded", "true");
 
     closeButton?.focus();
   };
@@ -4026,13 +4063,25 @@ const connectEvents = () => {
   }, true);
 
   document.addEventListener("click", event => {
+    const menuControlsButton = event.target.closest(
+      "#menuControlsButton"
+    );
+
+    if (menuControlsButton) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      openControlsModal(menuControlsButton);
+      return;
+    }
+
     const controlsButton = event.target.closest(
       "#pauseControlsToggle"
     );
 
     if (controlsButton) {
       event.preventDefault();
-      openControlsModal();
+      openControlsModal(controlsButton);
       return;
     }
 
@@ -4041,6 +4090,7 @@ const connectEvents = () => {
     );
 
     if (closeButton) {
+      event.preventDefault();
       closeControlsModal();
       return;
     }
