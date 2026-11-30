@@ -1,12 +1,19 @@
+.game-screen {
+    container-type: inline-size;
+}
+
+/* GAME STAGE */
 
 .game-stage {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: clamp(12px, 2.5cqw, 24px);
     width: 100%;
 }
+
+/* QUEST SCREEN */
 
 #quest.screen-view {
     position: absolute;
@@ -16,13 +23,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: clamp(12px, 2cqw, 19px);
     width: 100%;
     height: 100%;
     min-height: 0;
     box-sizing: border-box;
     margin: 0;
-    padding: 16px;
+    padding: clamp(12px, 2.2cqw, 20px);
     overflow-x: hidden;
     overflow-y: auto;
     background: rgba(150, 200, 250, .55);
@@ -34,31 +41,33 @@
     animation: fade-in .25s steps(4);
 }
 
+/* WORD AREA */
+
 .word-area {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: clamp(8px, 1.2cqw, 12px);
 }
 
 .word-letters {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 5px;
+    gap: clamp(4px, .65cqw, 7px);
 }
 
 .letter-slot {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: clamp(24px, 5.4vw, 36px);
-    height: clamp(32px, 6.6vw, 44px);
+    width: clamp(27px, 4.6cqw, 43px);
+    height: clamp(36px, 5.5cqw, 52px);
     background: #fff;
     color: var(--royal);
     border: 3px solid var(--navy);
-    border-radius: 6px;
-    font-size: clamp(1.2rem, 3.4vw, 1.7rem);
+    border-radius: 7px;
+    font-size: clamp(1.35rem, 3.2cqw, 1.95rem);
     font-weight: 700;
     text-transform: uppercase;
 }
@@ -68,25 +77,27 @@
     color: var(--coral);
 }
 
+/* KEYBOARD */
+
 .keyboard {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: clamp(5px, .7cqw, 7px);
 }
 
 .keyboard-row {
     display: flex;
-    gap: 4px;
+    gap: clamp(4px, .55cqw, 6px);
 }
 
 .keyboard-key {
-    width: clamp(24px, 6.4vw, 38px);
-    height: clamp(30px, 6vw, 38px);
+    width: clamp(28px, 4.5cqw, 42px);
+    height: clamp(35px, 4.8cqw, 45px);
     padding: 0;
     border-radius: 7px;
-    box-shadow: 0 3px 0 var(--navy);
-    font-size: 1rem;
+    box-shadow: 0 4px 0 var(--navy);
+    font-size: clamp(.95rem, 2cqw, 1.2rem);
     text-transform: uppercase;
 }
 
@@ -103,10 +114,12 @@
     text-decoration: line-through;
 }
 
+/* HINT BUTTON */
+
 .hint-button {
-    padding: 4px 12px;
+    padding: clamp(6px, .8cqw, 8px) clamp(15px, 1.8cqw, 19px);
     background: var(--sun);
-    font-size: .85rem;
+    font-size: clamp(.9rem, 1.45cqw, 1rem);
 }
 
 .hint-button:disabled {
@@ -116,20 +129,22 @@
     box-shadow: 0 4px 0 #8b95b8;
 }
 
+/* DIALOGUE */
+
 .dialogue-box {
     position: absolute;
     left: 50%;
-    bottom: 44px;
+    bottom: clamp(40px, 5.5cqw, 52px);
     z-index: 3;
     display: none;
-    width: min(520px, 92%);
-    padding: 8px 14px;
+    width: min(600px, 92%);
+    padding: clamp(9px, 1.15cqw, 13px) clamp(14px, 1.8cqw, 19px);
     background: #fff;
     border: 3px solid var(--navy);
     border-radius: 10px;
-    box-shadow: 0 4px 0 var(--navy);
-    font-size: .95rem;
-    line-height: 1.3;
+    box-shadow: 0 5px 0 var(--navy);
+    font-size: clamp(.9rem, 1.3cqw, 1.05rem);
+    line-height: 1.4;
     transform: translateX(-50%);
 }
 
@@ -140,63 +155,70 @@
 
 .dialogue-box i {
     display: block;
-    margin-top: 3px;
+    margin-top: 4px;
     color: var(--brown);
-    font-size: .78rem;
+    font-size: clamp(.75rem, 1cqw, .88rem);
     font-style: normal;
 }
+
+/* GAME TOAST */
+
 .game-toast {
-  position: absolute;
-  z-index: 60 !important;
-  top: 58px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 28px);
-  padding: 11px 18px;
-  background: #fff3c0;
-  color: #16257a;
-  border: 4px solid #16257a;
-  display:none;
-  border-radius: 7px;
-  box-shadow: 0 5px 0 #7a3d1e;
-  font-size: clamp(11px, 2vw, 15px);
-  font-weight: 900;
-  text-align: center;
-  line-height: 1.4;
-  pointer-events: none;
+    position: absolute;
+    z-index: 60 !important;
+    top: clamp(48px, 7cqw, 65px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 28px);
+    padding: clamp(10px, 1.4cqw, 13px) clamp(16px, 2.2cqw, 20px);
+    background: #fff3c0;
+    color: #16257a;
+    border: 4px solid #16257a;
+    display: none;
+    border-radius: 7px;
+    box-shadow: 0 5px 0 #7a3d1e;
+    font-size: clamp(12px, 1.8cqw, 16px);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.4;
+    pointer-events: none;
 }
+
+/* TOUCH CONTROLS */
 
 .touch-controls {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 30px;
+    bottom: clamp(26px, 3.6cqw, 34px);
     z-index: 3;
     display: none;
     justify-content: space-between;
-    padding: 0 12px;
+    padding: 0 clamp(12px, 1.6cqw, 16px);
     pointer-events: none;
 }
 
 .touch-control-group {
     display: flex;
-    gap: 8px;
+    gap: clamp(7px, 1cqw, 10px);
     pointer-events: auto;
 }
 
 .touch-control-group button {
-    width: 52px;
-    height: 52px;
+    width: clamp(46px, 6.3cqw, 58px);
+    height: clamp(46px, 6.3cqw, 58px);
     padding: 0;
-    font-size: 1.2rem;
+    font-size: clamp(1.1rem, 2.3cqw, 1.4rem);
     opacity: .85;
 }
+
+/* GALLOWS */
 
 .gallows {
     display: block;
     width: 100%;
-    max-width: 200px;
+    max-width: clamp(155px, 25cqw, 235px);
     height: auto;
     overflow: visible;
     image-rendering: pixelated;
@@ -312,8 +334,15 @@
     }
 }
 
+/* HANGMAN DEATH */
+
 .gallows.dead .swing {
     animation: hankDead 1.2s ease-in forwards;
+}
+
+.gallows.dead .walker {
+    transform-origin: 41px 35px;
+    animation: hankDeadFall 1.2s ease-in forwards;
 }
 
 @keyframes hankDead {
@@ -330,6 +359,25 @@
     }
 }
 
+@keyframes hankDeadFall {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(8px) rotate(5deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(23px) rotate(12deg);
+        opacity: .65;
+    }
+}
+
+/* HANGMAN RESULT */
+
 .hangman-result-overlay {
     position: absolute;
     inset: 0;
@@ -337,13 +385,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: clamp(14px, 2cqw, 20px);
     background: rgba(15, 27, 61, 0.55);
 }
 
 .hangman-result {
-    width: min(380px, 95%);
-    padding: 24px;
+    width: min(420px, 95%);
+    padding: clamp(20px, 3cqw, 29px);
     text-align: center;
     background: #fff;
     border: 4px solid var(--navy);
@@ -352,13 +400,14 @@
 }
 
 .hangman-result h2 {
-    margin: 0 0 12px;
+    margin: 0 0 clamp(11px, 1.5cqw, 14px);
     color: var(--royal);
-    font-size: 1.7rem;
+    font-size: clamp(1.55rem, 3.2cqw, 1.95rem);
 }
 
 .hangman-result p {
-    margin-bottom: 20px;
+    margin-bottom: clamp(16px, 2.5cqw, 23px);
+    font-size: clamp(.9rem, 1.6cqw, 1.05rem);
     line-height: 1.5;
 }
 
@@ -366,15 +415,16 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: clamp(8px, 1.3cqw, 12px);
 }
 
 .hangman-result-actions button {
-    padding: 9px 16px;
+    padding: clamp(9px, 1.2cqw, 11px) clamp(15px, 2cqw, 19px);
     border: 3px solid var(--navy);
     border-radius: 7px;
     background: var(--sun);
     color: var(--navy);
+    font-size: clamp(.85rem, 1.4cqw, 1rem);
     font-weight: 700;
     cursor: pointer;
 }
@@ -382,57 +432,21 @@
 .hangman-result-actions button:last-child {
     background: #fff;
 }
-.gallows.dead .swing {
-  animation: hankDead 1.2s ease-in forwards;
-}
 
-.gallows.dead .walker {
-  transform-origin: 41px 35px;
-  animation: hankDeadFall 1.2s ease-in forwards;
-}
+/* QUEST CLUE */
 
-@keyframes hankDead {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  50% {
-    transform: rotate(8deg);
-  }
-
-  100% {
-    transform: rotate(18deg) translateY(8px);
-  }
-}
-
-@keyframes hankDeadFall {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  50% {
-    transform: translateY(8px) rotate(5deg);
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateY(23px) rotate(12deg);
-    opacity: .65;
-  }
-}
 .quest-clue {
     width: 100%;
-    max-width: 340px;
-    margin: 0 auto 16px;
+    max-width: min(380px, 42cqw);
+    margin: 0 auto clamp(14px, 2cqw, 18px);
     text-align: center;
 }
 
 .clue-label {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: clamp(5px, .8cqw, 7px);
     color: #9b6b28;
-    font-size: 10px;
+    font-size: clamp(10px, 1.25cqw, 11px);
     font-weight: 900;
     letter-spacing: 2px;
 }
@@ -440,7 +454,181 @@
 .quest-clue p {
     margin: 0;
     color: #58617c;
-    font-size: 13px;
+    font-size: clamp(12px, 1.65cqw, 15px);
     font-weight: 600;
     line-height: 1.5;
+}
+
+/* SMALLER SCREENS */
+
+@media (max-width: 520px) {
+    .bag-modal {
+        padding: 14px;
+    }
+
+    .bag-modal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .bag-modal-slot-name {
+        font-size: 8px;
+    }
+
+    .bag-modal-footer {
+        font-size: 8px;
+    }
+
+    .gallows {
+        max-width: clamp(120px, 28cqw, 165px);
+    }
+
+    .dialogue-box {
+        bottom: clamp(42px, 6cqw, 50px);
+        width: calc(100% - 20px);
+        padding: 9px 12px;
+        font-size: clamp(.8rem, 1.65cqw, .95rem);
+    }
+
+    .dialogue-box i {
+        font-size: clamp(.7rem, 1.3cqw, .82rem);
+    }
+
+    .game-toast {
+        top: 45px;
+        max-width: calc(100% - 20px);
+        padding: 9px 13px;
+        border-width: 3px;
+        font-size: 12px;
+    }
+
+    .touch-controls {
+        bottom: 13px;
+        padding: 0 8px;
+    }
+
+    .touch-control-group {
+        gap: 6px;
+    }
+
+    .touch-control-group button {
+        width: clamp(42px, 8cqw, 50px);
+        height: clamp(42px, 8cqw, 50px);
+    }
+
+    .hangman-result {
+        width: min(360px, 96%);
+        padding: 18px;
+        border-width: 3px;
+    }
+
+    .hangman-result h2 {
+        font-size: 1.45rem;
+    }
+
+    .hangman-result p {
+        margin-bottom: 15px;
+        font-size: .9rem;
+    }
+
+    .hangman-result-actions button {
+        padding: 9px 13px;
+        font-size: .9rem;
+    }
+
+    .quest-clue {
+        max-width: min(290px, 44cqw);
+        margin-bottom: 9px;
+    }
+
+    .clue-label {
+        font-size: 9px;
+    }
+
+    .quest-clue p {
+        font-size: 12px;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 380px) {
+    .gallows {
+        max-width: clamp(110px, 26cqw, 140px);
+    }
+
+    .dialogue-box {
+        bottom: 45px;
+        font-size: .78rem;
+    }
+
+    .touch-controls {
+        bottom: 9px;
+    }
+
+    .touch-control-group button {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* SHORT LANDSCAPE SCREENS */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .letter-slot {
+        height: clamp(32px, 8cqw, 43px);
+    }
+
+    .keyboard-key {
+        height: clamp(30px, 7.5cqw, 39px);
+    }
+
+    .gallows {
+        max-width: clamp(130px, 22cqw, 190px);
+    }
+
+    .dialogue-box {
+        bottom: 36px;
+    }
+
+    .touch-controls {
+        bottom: 7px;
+    }
+
+    .touch-control-group button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .hangman-result {
+        max-height: 88%;
+        padding: 14px 20px;
+        overflow-y: auto;
+    }
+
+    .hangman-result h2 {
+        font-size: 1.4rem;
+    }
+
+    .hangman-result p {
+        margin-bottom: 10px;
+        font-size: .85rem;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .gallows .part {
+        transition: none;
+    }
+
+    .gallows .swing,
+    .gallows.free .swing,
+    .gallows.free .walker,
+    .gallows.dead .swing,
+    .gallows.dead .walker {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+    }
 }

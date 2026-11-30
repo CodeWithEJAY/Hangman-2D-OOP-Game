@@ -1,3 +1,5 @@
+/* HUD */
+
 .hud-top,
 .hud-bottom {
     position: absolute;
@@ -8,11 +10,11 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    column-gap: 18px;
+    column-gap: clamp(10px, 1.8vw, 22px);
     row-gap: 7px;
-    padding: 10px 18px;
+    padding: clamp(8px, 1.3vw, 15px) clamp(12px, 2vw, 24px);
     color: #fff;
-    font-size: clamp(.75rem, 2.4vw, 1.15rem);
+    font-size: clamp(11px, 1.25vw, 17px);
     font-weight: 700;
     letter-spacing: 1px;
     line-height: 1.4;
@@ -38,7 +40,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-right: 10px;
+    margin-right: 5px;
     white-space: nowrap;
 }
 
@@ -61,8 +63,8 @@
 }
 
 #bar i {
-    width: clamp(11px, 2.6vw, 20px);
-    height: clamp(10px, 2.4vw, 16px);
+    width: clamp(11px, 1.65vw, 21px);
+    height: clamp(10px, 1.35vw, 17px);
     box-sizing: border-box;
     background: #3b2a4a;
     border: 2px solid var(--navy);
@@ -73,36 +75,18 @@
     background: #ff8a4a;
 }
 
-@media (max-width: 520px) {
-    .hud-top,
-    .hud-bottom {
-        padding: 8px 10px;
-        column-gap: 10px;
-        row-gap: 5px;
-    }
-
-    .hud-item {
-        gap: 5px;
-        margin-right: 4px;
-    }
-
-    #bar {
-        gap: 3px;
-        margin-left: 4px;
-    }
-}
-
+/* INVENTORY HUD */
 
 .inventory-hud {
     position: absolute;
-    left: 10px;
-    bottom: 54px;
+    left: clamp(8px, 1.5vw, 18px);
+    bottom: clamp(48px, 7vh, 72px);
     z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 5px;
-    width: 135px;
+    gap: 6px;
+    width: clamp(125px, 14vw, 160px);
     pointer-events: auto;
 }
 
@@ -113,17 +97,28 @@
 .inventory-toggle {
     display: flex;
     align-items: center;
-    gap: 7px;
-    width: 125px;
-    padding: 6px 8px;
-    background: rgba(15, 27, 61, 0.9);
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    background: rgba(15, 27, 61, 0.94);
     border: 2px solid #ffd166;
     border-radius: 4px;
     color: #fff;
     font-family: inherit;
-    font-size: 9px;
+    font-size: clamp(9px, 0.85vw, 11px);
     font-weight: 900;
     cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.inventory-toggle:hover {
+    background: #263b85;
+    transform: translateY(-2px);
+}
+
+.inventory-toggle:active {
+    transform: translateY(1px);
 }
 
 .inventory-toggle > span:first-child {
@@ -135,34 +130,14 @@
     color: #ffd166;
 }
 
-
 .inventory-item-name {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-@media (max-width: 520px) {
-    .inventory-hud {
-        left: 6px;
-        bottom: 44px;
-    }
-}
+/* INVENTORY MODAL */
 
-
-@media (max-width: 520px) {
-    .inventory-hud {
-        left: 7px;
-        bottom: 45px;
-        gap: 4px;
-    }
-
-    .inventory-item {
-        width: 130px;
-        padding: 6px 8px;
-        font-size: 10px;
-    }
-}
 .bag-modal-overlay {
     position: absolute;
     inset: 0;
@@ -170,7 +145,7 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    padding: 18px;
+    padding: clamp(12px, 2vw, 24px);
     overflow: hidden;
     background: rgba(5, 10, 26, 0.76);
     backdrop-filter: blur(4px);
@@ -178,19 +153,21 @@
 }
 
 .bag-modal {
-    width: min(410px, 100%);
+    width: min(510px, 100%);
     max-height: 90%;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
     box-sizing: border-box;
-    padding: 18px;
+    padding: clamp(14px, 2vw, 20px);
     border: 2px solid #ffd166;
     border-radius: 4px;
     background: #16257a;
     color: #fff;
-    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25), 0 18px 45px rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 8px 0 rgba(0, 0, 0, 0.25),
+        0 18px 45px rgba(0, 0, 0, 0.45);
     animation: bag-modal-pop 0.2s ease both;
 }
 
@@ -209,6 +186,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
 }
 
 .bag-modal-icon {
@@ -242,9 +220,9 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    width: 31px;
-    height: 31px;
-    min-width: 31px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
     padding: 0;
     box-sizing: border-box;
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -324,7 +302,7 @@
     display: grid;
     place-items: center;
     min-height: 40px;
-    font-size: clamp(22px, 5vw, 30px);
+    font-size: clamp(22px, 3vw, 30px);
     filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25));
 }
 
@@ -362,47 +340,6 @@
     letter-spacing: 1px;
 }
 
-@keyframes bag-modal-fade {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes bag-modal-pop {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.96);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-@media (max-width: 480px) {
-    .bag-modal {
-        padding: 14px;
-    }
-
-    .bag-modal-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
-    }
-
-    .bag-modal-slot-name {
-        font-size: 8px;
-    }
-
-    .bag-modal-footer {
-        font-size: 8px;
-    }
-}
-
 /* LOCATION REVEAL */
 
 .location-reveal-toast {
@@ -415,11 +352,14 @@
     align-items: center;
     gap: 10px;
     width: min(90%, 480px);
-    padding: 20px 28px;
+    max-height: 90%;
+    padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3vw, 30px);
     box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
     border: 3px solid #f9c95b;
     outline: 3px solid #7a3d1e;
-    background: rgba(22, 37, 122, 0.91);
+    background: rgba(22, 37, 122, 0.94);
     color: #fff3c0;
     text-align: center;
     pointer-events: none;
@@ -431,6 +371,11 @@
     box-shadow:
         0 8px 0 rgba(122, 61, 30, 0.65),
         0 15px 40px rgba(0, 0, 0, 0.35);
+    scrollbar-width: none;
+}
+
+.location-reveal-toast::-webkit-scrollbar {
+    display: none;
 }
 
 .location-reveal-toast.is-visible {
@@ -454,10 +399,11 @@
 .location-reveal-title {
     color: #fff3c0;
     font-family: "Pixelify Sans", monospace;
-    font-size: clamp(26px, 6vw, 42px);
+    font-size: clamp(26px, 4vw, 42px);
     font-weight: 700;
     letter-spacing: 3px;
     line-height: 1.2;
+    overflow-wrap: anywhere;
     text-shadow:
         3px 3px 0 #7a3d1e,
         0 0 15px rgba(249, 201, 91, 0.25);
@@ -472,33 +418,16 @@
     box-shadow: 0 2px 0 #7a3d1e;
 }
 
-@media (max-width: 480px) {
-    .location-reveal-toast {
-        padding: 16px 20px;
-    }
+/* ITEM REVEAL */
 
-    .location-reveal-eyebrow {
-        font-size: 8px;
-    }
-
-    .location-reveal-title {
-        font-size: 27px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .location-reveal-toast {
-        transition: none;
-    }
-}
 .item-reveal-toast {
     top: 50%;
     left: 50%;
     width: min(420px, calc(100vw - 32px));
     max-width: calc(100vw - 32px);
-    max-height: calc(100vh - 32px);
+    max-height: 90%;
     box-sizing: border-box;
-    padding: clamp(14px, 3vh, 22px) clamp(16px, 4vw, 26px);
+    padding: clamp(14px, 2.5vw, 22px) clamp(16px, 3vw, 26px);
     gap: 10px;
     overflow-x: hidden;
     overflow-y: auto;
@@ -514,19 +443,19 @@
 }
 
 .item-reveal-icon {
-    width: clamp(52px, 12vw, 70px);
-    height: clamp(52px, 12vw, 70px);
+    width: clamp(52px, 8vw, 70px);
+    height: clamp(52px, 8vw, 70px);
     flex: 0 0 auto;
     display: grid;
     place-items: center;
     box-sizing: border-box;
     border: 2px solid #f9c95b;
     outline: 2px solid #7a3d1e;
-    background: rgba(255, 243, 192, .12);
+    background: rgba(255, 243, 192, 0.12);
     color: #fff3c0;
-    font-size: clamp(32px, 8vw, 43px);
+    font-size: clamp(32px, 5vw, 43px);
     line-height: 1;
-    box-shadow: 0 5px 0 rgba(122, 61, 30, .55);
+    box-shadow: 0 5px 0 rgba(122, 61, 30, 0.55);
 }
 
 .item-reveal-toast .location-reveal-title {
@@ -546,4 +475,285 @@
     font-size: 11px;
     letter-spacing: 1.5px;
     text-align: center;
+}
+
+/* RESPONSIVE HUD */
+
+@media (max-width: 700px) {
+    .hud-top,
+    .hud-bottom {
+        padding: 8px 12px;
+        column-gap: 10px;
+        row-gap: 5px;
+        font-size: clamp(10px, 2vw, 13px);
+    }
+
+    .hud-item {
+        gap: 5px;
+        margin-right: 3px;
+    }
+
+    #bar {
+        gap: 3px;
+        margin-left: 4px;
+    }
+
+    #bar i {
+        width: clamp(10px, 2vw, 15px);
+        height: clamp(9px, 1.8vw, 13px);
+    }
+
+    .inventory-hud {
+        left: 7px;
+        bottom: 43px;
+        width: 125px;
+        gap: 4px;
+    }
+
+    .inventory-toggle {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .bag-modal {
+        max-height: 88%;
+    }
+
+    .bag-modal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .bag-modal-slot-name {
+        font-size: 8px;
+    }
+
+    .bag-modal-footer {
+        font-size: 8px;
+    }
+
+    .location-reveal-toast {
+        width: min(90%, 420px);
+        padding: 16px 20px;
+    }
+
+    .location-reveal-eyebrow {
+        font-size: 8px;
+    }
+
+    .location-reveal-title {
+        font-size: clamp(25px, 6vw, 32px);
+    }
+}
+
+@media (max-width: 420px) {
+    .hud-top,
+    .hud-bottom {
+        padding: 6px 8px;
+        column-gap: 7px;
+        row-gap: 4px;
+        font-size: 10px;
+    }
+
+    .hud-item {
+        gap: 4px;
+    }
+
+    .coin-icon {
+        width: 1.2em;
+        height: 1.2em;
+    }
+
+    #bar {
+        gap: 2px;
+        margin-left: 3px;
+    }
+
+    #bar i {
+        width: 10px;
+        height: 9px;
+        border-width: 1px;
+    }
+
+    .inventory-hud {
+        left: 6px;
+        bottom: 39px;
+        width: 115px;
+    }
+
+    .inventory-toggle {
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .inventory-toggle > span:first-child {
+        font-size: 14px;
+    }
+
+    .bag-modal {
+        padding: 12px;
+    }
+
+    .bag-modal-heading {
+        gap: 8px;
+    }
+
+    .bag-modal-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .bag-modal-heading h2 {
+        font-size: 14px;
+    }
+
+    .bag-modal-heading span:not(.bag-modal-icon) {
+        font-size: 8px;
+    }
+
+    .bag-modal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .bag-modal-slot-name {
+        font-size: 7px;
+    }
+
+    .bag-modal-footer {
+        font-size: 7px;
+    }
+
+    .location-reveal-toast {
+        width: calc(100% - 28px);
+        padding: 14px 16px;
+        gap: 8px;
+    }
+
+    .location-reveal-eyebrow {
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    .location-reveal-title {
+        font-size: clamp(22px, 7vw, 27px);
+        letter-spacing: 2px;
+    }
+
+    .location-reveal-line {
+        width: 75px;
+    }
+
+    .item-reveal-toast {
+        width: calc(100vw - 28px);
+        max-width: calc(100vw - 28px);
+        padding: 13px 15px;
+    }
+
+    .item-reveal-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 30px;
+    }
+
+    .item-reveal-toast .location-reveal-line {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* SHORT LANDSCAPE SCREENS */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .hud-top,
+    .hud-bottom {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .inventory-hud {
+        bottom: 36px;
+    }
+
+    .bag-modal {
+        max-height: 84%;
+        padding: 12px;
+    }
+
+    .bag-modal-divider {
+        margin: 10px 0;
+    }
+
+    .bag-modal-section-label {
+        margin-bottom: 7px;
+    }
+
+    .bag-modal-grid {
+        gap: 5px;
+    }
+
+    .bag-modal-slot-icon {
+        min-height: 28px;
+        font-size: 21px;
+    }
+
+    .bag-modal-slot-name {
+        margin-top: 2px;
+        font-size: 7px;
+    }
+
+    .bag-modal-footer {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+
+    .location-reveal-toast {
+        gap: 6px;
+        padding: 12px 20px;
+    }
+
+    .location-reveal-eyebrow {
+        font-size: 8px;
+    }
+
+    .location-reveal-title {
+        font-size: 25px;
+    }
+}
+
+/* ANIMATIONS */
+
+@keyframes bag-modal-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes bag-modal-pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .location-reveal-toast,
+    .bag-modal,
+    .bag-modal-overlay,
+    .inventory-toggle {
+        animation: none;
+        transition: none;
+    }
 }
