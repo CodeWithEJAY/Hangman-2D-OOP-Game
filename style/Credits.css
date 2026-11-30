@@ -20,10 +20,14 @@
     pointer-events: none;
     opacity: 0.55;
     background-image:
-        radial-gradient(circle, #ffffff 1px, transparent 1.5px),
-        radial-gradient(circle, #ffd166 1px, transparent 1.5px);
-    background-size: 73px 83px, 113px 127px;
-    background-position: 15px 20px, 50px 40px;
+        radial-gradient(circle, #ffffff max(1px, 0.11cqw), transparent max(1.5px, 0.17cqw)),
+        radial-gradient(circle, #ffd166 max(1px, 0.11cqw), transparent max(1.5px, 0.17cqw));
+    background-size:
+        max(73px, 8.11cqw) max(83px, 9.22cqw),
+        max(113px, 12.56cqw) max(127px, 14.11cqw);
+    background-position:
+        max(15px, 1.67cqw) max(20px, 2.22cqw),
+        max(50px, 5.56cqw) max(40px, 4.44cqw);
 }
 
 #credits .credits-scene::after {
@@ -56,7 +60,7 @@
     align-items: center;
     box-sizing: border-box;
     width: 100%;
-    padding: 0 30px 50px;
+    padding: 0 clamp(18px, 3.33cqw, 60px) clamp(30px, 5.56cqw, 100px);
     text-align: center;
     animation: credits-scroll 42s linear forwards;
 }
@@ -65,42 +69,42 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 110px;
+    margin-bottom: clamp(55px, 12.22cqw, 220px);
 }
 
 #credits .credits-eyebrow {
-    margin-bottom: 18px;
+    margin-bottom: clamp(9px, 2cqw, 36px);
     color: #91a4cb;
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-size: clamp(8px, 1.22cqw, 22px);
+    letter-spacing: clamp(2px, 0.44cqw, 8px);
 }
 
 #credits .credits-roll h1 {
-    margin: 0 0 12px;
+    margin: 0 0 clamp(6px, 1.33cqw, 24px);
     color: #ffd166;
-    font-size: 30px;
-    letter-spacing: 3px;
+    font-size: clamp(22px, 3.33cqw, 60px);
+    letter-spacing: clamp(2px, 0.33cqw, 6px);
 }
 
 #credits .credits-roll h2 {
-    margin: 0 0 16px;
+    margin: 0 0 clamp(10px, 1.78cqw, 32px);
     color: #ffd166;
-    font-size: 17px;
-    letter-spacing: 2px;
+    font-size: clamp(14px, 1.89cqw, 34px);
+    letter-spacing: clamp(1px, 0.22cqw, 4px);
 }
 
 #credits .credits-roll p {
-    margin: 5px 0;
+    margin: clamp(3px, 0.56cqw, 10px) 0;
     color: #dce5f2;
-    font-size: 13px;
+    font-size: clamp(11px, 1.44cqw, 26px);
     line-height: 1.7;
 }
 
 #credits .credits-subtitle {
-    margin-top: 5px !important;
+    margin-top: clamp(5px, 1cqw, 18px) !important;
     color: #91a4cb !important;
-    font-size: 11px !important;
-    letter-spacing: 3px;
+    font-size: clamp(8px, 1.22cqw, 22px) !important;
+    letter-spacing: clamp(2px, 0.33cqw, 6px);
 }
 
 #credits .credits-section {
@@ -108,35 +112,35 @@
     flex-direction: column;
     align-items: center;
     width: 100%;
-    margin-bottom: 75px;
+    margin-bottom: clamp(38px, 8.33cqw, 150px);
 }
 
 #credits .credits-section > span {
-    margin-bottom: 12px;
+    margin-bottom: clamp(6px, 1.33cqw, 24px);
     color: #91a4cb;
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: clamp(8px, 1.11cqw, 20px);
+    letter-spacing: clamp(2px, 0.33cqw, 6px);
 }
 
 #credits .credits-section h3 {
-    margin: 3px 0 18px;
+    margin: clamp(2px, 0.33cqw, 6px) 0 clamp(9px, 2cqw, 36px);
     color: #f7f3e8;
-    font-size: 15px;
+    font-size: clamp(12px, 1.67cqw, 30px);
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: clamp(1px, 0.17cqw, 3px);
 }
 
 #credits .credits-section .credits-role {
-    margin-top: 12px;
+    margin-top: clamp(6px, 1.33cqw, 24px);
     color: #91a4cb;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: clamp(8px, 1.11cqw, 20px);
+    letter-spacing: clamp(1px, 0.22cqw, 4px);
 }
 
 #credits .credits-divider {
-    width: 90px;
-    height: 2px;
-    margin: 45px 0 0;
+    width: clamp(45px, 10cqw, 180px);
+    height: max(2px, 0.22cqw);
+    margin: clamp(22px, 5cqw, 90px) 0 0;
     background: #ffd166;
     opacity: 0.7;
     flex-shrink: 0;
@@ -146,28 +150,28 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 10px;
-    margin-bottom: 30px;
+    margin-top: clamp(5px, 1.11cqw, 20px);
+    margin-bottom: clamp(15px, 3.33cqw, 60px);
 }
 
 #credits .credits-ending h1 {
-    margin: 0 0 12px;
+    margin: 0 0 clamp(6px, 1.33cqw, 24px);
     color: #ffd166;
-    font-size: 32px;
-    letter-spacing: 4px;
+    font-size: clamp(23px, 3.56cqw, 64px);
+    letter-spacing: clamp(2px, 0.44cqw, 8px);
 }
 
 #credits .credits-ending p {
     color: #dce5f2;
-    font-size: 12px;
-    letter-spacing: 2px;
+    font-size: clamp(9px, 1.33cqw, 24px);
+    letter-spacing: clamp(1px, 0.22cqw, 4px);
 }
 
 #credits .credits-ending span {
-    margin-top: 20px;
+    margin-top: clamp(10px, 2.22cqw, 40px);
     color: #91a4cb;
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: clamp(8px, 1.11cqw, 20px);
+    letter-spacing: clamp(2px, 0.33cqw, 6px);
 }
 
 @keyframes credits-scroll {
@@ -176,21 +180,21 @@
     }
 
     to {
-        transform: translateY(calc(-100% - 100vh));
+        transform: translateY(calc(-100% - 56.25cqw));
     }
 }
 
 #credits .credits-skip-button {
     position: absolute;
-    top: 14px;
-    right: 14px;
+    top: clamp(8px, 1.56cqw, 28px);
+    right: clamp(8px, 1.56cqw, 28px);
     z-index: 3;
-    padding: 9px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: clamp(6px, 1cqw, 18px) clamp(10px, 1.78cqw, 32px);
+    border: max(1px, 0.11cqw) solid rgba(255, 255, 255, 0.25);
     background: rgba(8, 14, 32, 0.8);
     color: #fff;
     font: inherit;
-    font-size: 11px;
+    font-size: clamp(8px, 1.22cqw, 22px);
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
 }
@@ -209,7 +213,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 25px;
+    padding: clamp(14px, 2.78cqw, 50px);
     text-align: center;
     background: rgba(8, 14, 32, 0.95);
 }
@@ -221,41 +225,41 @@
 }
 
 #credits .credits-final-label {
-    margin: 0 0 15px;
+    margin: 0 0 clamp(8px, 1.67cqw, 30px);
     color: #91a4cb;
-    font-size: 11px;
-    letter-spacing: 4px;
+    font-size: clamp(8px, 1.22cqw, 22px);
+    letter-spacing: clamp(2px, 0.44cqw, 8px);
 }
 
 #credits .credits-finale h1 {
     margin: 0;
     color: #ffd166;
-    font-size: 46px;
-    letter-spacing: 5px;
+    font-size: clamp(28px, 5.11cqw, 92px);
+    letter-spacing: clamp(3px, 0.56cqw, 10px);
 }
 
 #credits .credits-final-message {
-    max-width: 360px;
-    margin: 20px 0 35px;
+    max-width: min(40cqw, 720px);
+    margin: clamp(10px, 2.22cqw, 40px) 0 clamp(18px, 3.89cqw, 70px);
     color: #dce5f2;
-    font-size: 13px;
+    font-size: clamp(10px, 1.44cqw, 26px);
     line-height: 1.7;
 }
 
 #credits .credits-finale h2 {
-    margin: 0 0 25px;
+    margin: 0 0 clamp(12px, 2.78cqw, 50px);
     color: #fff;
-    font-size: 15px;
-    letter-spacing: 2px;
+    font-size: clamp(12px, 1.67cqw, 30px);
+    letter-spacing: clamp(1px, 0.22cqw, 4px);
 }
 
 #credits .credits-menu-button {
-    padding: 13px 22px;
+    padding: clamp(8px, 1.44cqw, 26px) clamp(13px, 2.44cqw, 44px);
     border: 0;
     background: #ffd166;
     color: #10182f;
     font: inherit;
-    font-size: 12px;
+    font-size: clamp(9px, 1.33cqw, 24px);
     font-weight: bold;
     cursor: pointer;
     transition: background 0.2s ease;
@@ -263,35 +267,4 @@
 
 #credits .credits-menu-button:hover {
     background: #ffe09a;
-}
-
-@media (max-width: 600px) {
-    #credits .credits-roll {
-        padding-right: 18px;
-        padding-left: 18px;
-    }
-
-    #credits .credits-roll h1 {
-        font-size: 25px;
-    }
-
-    #credits .credits-roll h2 {
-        font-size: 15px;
-    }
-
-    #credits .credits-roll p {
-        font-size: 12px;
-    }
-
-    #credits .credits-section h3 {
-        font-size: 13px;
-    }
-
-    #credits .credits-finale h1 {
-        font-size: 34px;
-    }
-
-    #credits .credits-finale h2 {
-        font-size: 12px;
-    }
 }

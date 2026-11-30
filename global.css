@@ -779,12 +779,12 @@ button:focus-visible {
     }
 }
 .boss-battle-layout {
-    width: min(100%, 430px);
+    width: min(100%, max(430px, 47.78cqw));
 }
 
 #gameArt.boss-mode-art {
     width: 100%;
-    min-width: 260px;
+    min-width: max(260px, 28.89cqw);
 }
 
 .boss-battle-scene {
@@ -792,18 +792,18 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
 }
 
 .boss-battle-header {
-    width: min(100%, 340px);
+    width: min(100%, max(340px, 37.78cqw));
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: max(5px, 0.56cqw);
     color: #fff;
-    font-size: 13px;
+    font-size: max(13px, 1.44cqw);
     text-align: center;
-    text-shadow: 2px 2px #171326;
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) #171326;
 }
 
 .boss-battle-header::before {
@@ -814,14 +814,14 @@ button:focus-visible {
 .boss-health-track {
     position: relative;
     width: 100%;
-    height: 16px;
+    height: max(16px, 1.78cqw);
     padding: 0;
     box-sizing: border-box;
     overflow: hidden;
     background: #30233b;
-    border: 3px solid #171326;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px #684050;
+    border: max(2px, 0.33cqw) solid #171326;
+    border-radius: max(3px, 0.33cqw);
+    box-shadow: 0 0 0 max(1px, 0.11cqw) #684050;
 }
 
 #bossHPFill {
@@ -834,8 +834,8 @@ button:focus-visible {
         #e8435f 65%,
         #ff8a70
     );
-    box-shadow: 0 0 8px rgba(255, 70, 105, .4);
-    transition: width .4s steps(6, end);
+    box-shadow: 0 0 max(8px, 0.89cqw) rgba(255, 70, 105, 0.4);
+    transition: width 0.4s steps(6, end);
 }
 
 #bossHPFill::after {
@@ -844,25 +844,25 @@ button:focus-visible {
     inset: 0;
     background: repeating-linear-gradient(
         90deg,
-        transparent 0 17px,
-        rgba(23, 19, 38, .35) 17px 19px
+        transparent 0 max(17px, 1.89cqw),
+        rgba(23, 19, 38, 0.35) max(17px, 1.89cqw) max(19px, 2.11cqw)
     );
 }
 
 .boss-combatants {
     position: relative;
-    min-height: 190px;
+    min-height: max(190px, 21.11cqw);
     width: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 12px;
+    gap: max(12px, 1.33cqw);
 }
 
 .boss-character {
     position: relative;
-    width: 150px;
-    height: 190px;
+    width: max(150px, 16.67cqw);
+    height: max(190px, 21.11cqw);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -874,39 +874,39 @@ button:focus-visible {
     height: 100%;
     overflow: visible;
     image-rendering: pixelated;
-    filter: drop-shadow(4px 5px 0 #171326);
+    filter: drop-shadow(max(4px, 0.44cqw) max(5px, 0.56cqw) 0 #171326);
     animation: bossIdle 1.8s ease-in-out infinite;
 }
 
 .boss-hank {
-    width: 95px;
-    height: 105px;
+    width: max(95px, 10.56cqw);
+    height: max(105px, 11.67cqw);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .boss-hank .gallows {
-    width: 100px;
-    height: 100px;
+    width: max(100px, 11.11cqw);
+    height: max(100px, 11.11cqw);
 }
 
 .boss-hit-label {
     position: absolute;
-    top: 10px;
+    top: max(10px, 1.11cqw);
     left: 50%;
     z-index: 6;
     color: #ffdf68;
-    font-size: 20px;
+    font-size: max(20px, 2.22cqw);
     font-weight: 900;
     opacity: 0;
     pointer-events: none;
-    text-shadow: 2px 2px #171326;
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) #171326;
     white-space: nowrap;
 }
 
 .boss-hit-label.show {
-    animation: bossHitLabel .8s ease-out forwards;
+    animation: bossHitLabel 0.8s ease-out forwards;
 }
 
 .boss-side-panel[hidden],
@@ -918,19 +918,19 @@ button:focus-visible {
     position: relative;
     display: grid !important;
     grid-template-columns:
-        minmax(85px, .9fr)
-        minmax(170px, 1.3fr)
-        minmax(110px, .9fr);
+        minmax(max(85px, 9.44cqw), 0.9fr)
+        minmax(max(170px, 18.89cqw), 1.3fr)
+        minmax(max(110px, 12.22cqw), 0.9fr);
     grid-template-rows: minmax(0, 1fr);
     align-items: center;
     justify-content: stretch;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
     box-sizing: border-box;
-    height: 195px;
-    max-height: 195px;
+    height: max(195px, 21.67cqw);
+    max-height: max(195px, 21.67cqw);
     min-height: 0;
     margin: 0;
-    padding: 30px 8px 5px;
+    padding: max(30px, 3.33cqw) max(8px, 0.89cqw) max(5px, 0.56cqw);
     overflow: visible;
     background: transparent;
     border: none;
@@ -971,8 +971,8 @@ button:focus-visible {
     left: 85.5%;
     right: auto;
     transform: translateX(-50%);
-    width: min(125px, 27%);
-    height: 17px;
+    width: min(max(125px, 13.89cqw), 27%);
+    height: max(17px, 1.89cqw);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -988,18 +988,18 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 90px;
-    min-height: 29px;
+    min-width: max(90px, 10cqw);
+    min-height: max(29px, 3.22cqw);
     margin: 0;
-    padding: 4px 10px;
-    border: 2px solid #b9873e;
-    border-radius: 3px;
+    padding: max(4px, 0.44cqw) max(10px, 1.11cqw);
+    border: max(2px, 0.22cqw) solid #b9873e;
+    border-radius: max(3px, 0.33cqw);
     background: transparent;
     color: #ffd166;
-    font-size: 12px;
+    font-size: max(12px, 1.33cqw);
     font-weight: 900;
-    letter-spacing: 1.5px;
-    text-shadow: 2px 2px #171326;
+    letter-spacing: max(1.5px, 0.17cqw);
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) #171326;
     box-shadow: none;
 }
 
@@ -1021,8 +1021,8 @@ button:focus-visible {
 }
 
 .boss-fight-layout #gameArt .gallows {
-    width: 145px;
-    height: 145px;
+    width: max(145px, 16.11cqw);
+    height: max(145px, 16.11cqw);
 }
 
 .boss-fight-layout .word-area {
@@ -1030,14 +1030,14 @@ button:focus-visible {
     grid-row: 1;
     width: 100%;
     min-width: 0;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
 }
 
 .boss-fight-layout .boss-side-art {
     grid-column: 3;
     grid-row: 1;
     position: relative;
-    height: 185px;
+    height: max(185px, 20.56cqw);
     width: 100%;
     display: flex;
     align-items: center;
@@ -1046,8 +1046,8 @@ button:focus-visible {
     isolation: isolate;
     background: radial-gradient(
         ellipse at 50% 55%,
-        rgba(255, 209, 102, .10),
-        rgba(83, 75, 125, .08) 43%,
+        rgba(255, 209, 102, 0.10),
+        rgba(83, 75, 125, 0.08) 43%,
         transparent 72%
     );
 }
@@ -1055,13 +1055,13 @@ button:focus-visible {
 .boss-fight-layout .boss-side-art .boss-sprite {
     position: relative;
     z-index: 1;
-    width: 158px;
-    height: 205px;
+    width: max(158px, 17.56cqw);
+    height: max(205px, 22.78cqw);
     max-width: none;
     image-rendering: pixelated;
     filter:
-        drop-shadow(5px 7px 0 #171326)
-        drop-shadow(0 0 5px rgba(255, 209, 102, .25));
+        drop-shadow(max(5px, 0.56cqw) max(7px, 0.78cqw) 0 #171326)
+        drop-shadow(0 0 max(5px, 0.56cqw) rgba(255, 209, 102, 0.25));
     animation: boss-king-hover 3.4s ease-in-out infinite;
 }
 
@@ -1082,21 +1082,21 @@ button:focus-visible {
     top: 46%;
     left: 50%;
     z-index: 0;
-    width: 148px;
-    height: 148px;
-    border: 1px solid rgba(255, 209, 102, .48);
+    width: max(148px, 16.44cqw);
+    height: max(148px, 16.44cqw);
+    border: max(1px, 0.11cqw) solid rgba(255, 209, 102, 0.48);
     border-radius: 50%;
     background: radial-gradient(
         circle,
         transparent 48%,
-        rgba(255, 209, 102, .04) 53%,
+        rgba(255, 209, 102, 0.04) 53%,
         transparent 58%
     );
     box-shadow:
-        0 0 0 5px rgba(255, 209, 102, .035),
-        inset 0 0 18px rgba(255, 209, 102, .08),
-        0 0 18px rgba(255, 209, 102, .1);
-    opacity: .9;
+        0 0 0 max(5px, 0.56cqw) rgba(255, 209, 102, 0.035),
+        inset 0 0 max(18px, 2cqw) rgba(255, 209, 102, 0.08),
+        0 0 max(18px, 2cqw) rgba(255, 209, 102, 0.1);
+    opacity: 0.9;
     transform: translate(-50%, -50%);
     pointer-events: none;
 }
@@ -1107,11 +1107,11 @@ button:focus-visible {
     top: 46%;
     left: 50%;
     z-index: 0;
-    width: 166px;
-    height: 166px;
-    border: 2px dashed rgba(255, 209, 102, .3);
+    width: max(166px, 18.44cqw);
+    height: max(166px, 18.44cqw);
+    border: max(1px, 0.22cqw) dashed rgba(255, 209, 102, 0.3);
     border-radius: 50%;
-    box-shadow: inset 0 0 12px rgba(255, 209, 102, .05);
+    box-shadow: inset 0 0 max(12px, 1.33cqw) rgba(255, 209, 102, 0.05);
     transform: translate(-50%, -50%);
     animation: boss-regal-ring 32s linear infinite;
     pointer-events: none;
@@ -1134,10 +1134,10 @@ button:focus-visible {
 .boss-impact::before {
     content: "";
     position: absolute;
-    top: -25px;
-    left: -25px;
-    width: 50px;
-    height: 50px;
+    top: max(-25px, -2.78cqw);
+    left: max(-25px, -2.78cqw);
+    width: max(50px, 5.56cqw);
+    height: max(50px, 5.56cqw);
     background: #fff5d6;
     clip-path: polygon(
         50% 0%,
@@ -1157,23 +1157,23 @@ button:focus-visible {
         10% 10%,
         40% 27%
     );
-    filter: drop-shadow(0 0 4px #ff694a);
+    filter: drop-shadow(0 0 max(4px, 0.44cqw) #ff694a);
     animation: boss-impact-flash 360ms steps(3, end) both;
 }
 
 .boss-impact::after {
     content: "";
     position: absolute;
-    top: -13px;
-    left: -13px;
-    width: 26px;
-    height: 26px;
+    top: max(-13px, -1.44cqw);
+    left: max(-13px, -1.44cqw);
+    width: max(26px, 2.89cqw);
+    height: max(26px, 2.89cqw);
     box-sizing: border-box;
-    border: 3px solid #ff694a;
+    border: max(2px, 0.33cqw) solid #ff694a;
     border-radius: 50%;
     box-shadow:
-        0 0 0 2px #fff5d6,
-        0 0 10px rgba(255, 53, 79, .7);
+        0 0 0 max(2px, 0.22cqw) #fff5d6,
+        0 0 max(10px, 1.11cqw) rgba(255, 53, 79, 0.7);
     animation: boss-impact-ring 420ms ease-out both;
 }
 
@@ -1182,8 +1182,8 @@ button:focus-visible {
     top: 0;
     left: 0;
     display: block;
-    width: 19px;
-    height: 7px;
+    width: max(19px, 2.11cqw);
+    height: max(7px, 0.78cqw);
     background: #fff5d6;
     clip-path: polygon(
         0 50%,
@@ -1191,7 +1191,7 @@ button:focus-visible {
         100% 50%,
         68% 100%
     );
-    filter: drop-shadow(0 0 3px #ff694a);
+    filter: drop-shadow(0 0 max(3px, 0.33cqw) #ff694a);
     animation: boss-impact-spark 420ms ease-out both;
 }
 
@@ -1241,7 +1241,7 @@ button:focus-visible {
     }
 
     50% {
-        transform: translateY(-5px);
+        transform: translateY(max(-5px, -0.56cqw));
     }
 }
 
@@ -1249,15 +1249,15 @@ button:focus-visible {
     0%, 100% {
         transform: translateY(0);
         filter:
-            drop-shadow(5px 7px 0 #171326)
-            drop-shadow(0 0 5px rgba(255, 209, 102, .2));
+            drop-shadow(max(5px, 0.56cqw) max(7px, 0.78cqw) 0 #171326)
+            drop-shadow(0 0 max(5px, 0.56cqw) rgba(255, 209, 102, 0.2));
     }
 
     50% {
-        transform: translateY(-7px);
+        transform: translateY(min(-7px, -0.78cqw));
         filter:
-            drop-shadow(5px 9px 0 #171326)
-            drop-shadow(0 0 8px rgba(255, 209, 102, .3));
+            drop-shadow(max(5px, 0.56cqw) max(9px, 1cqw) 0 #171326)
+            drop-shadow(0 0 max(8px, 0.89cqw) rgba(255, 209, 102, 0.3));
     }
 }
 
@@ -1274,39 +1274,39 @@ button:focus-visible {
 @keyframes boss-hit-reaction {
     0% {
         transform: translate(0, 0) rotate(0) scale(1);
-        filter: drop-shadow(4px 5px 0 #171326);
+        filter: drop-shadow(max(4px, 0.44cqw) max(5px, 0.56cqw) 0 #171326);
     }
 
     12% {
-        transform: translate(-7px, 2px) rotate(-5deg) scale(.96);
-        filter: brightness(2) drop-shadow(0 0 9px #fff5d6);
+        transform: translate(min(-7px, -0.78cqw), max(2px, 0.22cqw)) rotate(-5deg) scale(0.96);
+        filter: brightness(2) drop-shadow(0 0 max(9px, 1cqw) #fff5d6);
     }
 
     30% {
-        transform: translate(8px, -2px) rotate(5deg) scale(1.04);
-        filter: brightness(1.5) drop-shadow(0 0 9px #ff694a);
+        transform: translate(max(8px, 0.89cqw), min(-2px, -0.22cqw)) rotate(5deg) scale(1.04);
+        filter: brightness(1.5) drop-shadow(0 0 max(9px, 1cqw) #ff694a);
     }
 
     48% {
-        transform: translate(-6px, 1px) rotate(-3deg) scale(1.02);
-        filter: brightness(1.8) drop-shadow(0 0 7px #ff354f);
+        transform: translate(min(-6px, -0.67cqw), max(1px, 0.11cqw)) rotate(-3deg) scale(1.02);
+        filter: brightness(1.8) drop-shadow(0 0 max(7px, 0.78cqw) #ff354f);
     }
 
     68% {
-        transform: translate(4px, 0) rotate(2deg) scale(.99);
-        filter: brightness(1.2) drop-shadow(0 0 4px #ff694a);
+        transform: translate(max(4px, 0.44cqw), 0) rotate(2deg) scale(0.99);
+        filter: brightness(1.2) drop-shadow(0 0 max(4px, 0.44cqw) #ff694a);
     }
 
     100% {
         transform: translate(0, 0) rotate(0) scale(1);
-        filter: drop-shadow(4px 5px 0 #171326);
+        filter: drop-shadow(max(4px, 0.44cqw) max(5px, 0.56cqw) 0 #171326);
     }
 }
 
 @keyframes boss-aura-flash {
     0% {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(.3);
+        transform: translate(-50%, -50%) scale(0.3);
     }
 
     25% {
@@ -1315,8 +1315,8 @@ button:focus-visible {
     }
 
     60% {
-        opacity: .65;
-        transform: translate(-50%, -50%) scale(.9);
+        opacity: 0.65;
+        transform: translate(-50%, -50%) scale(0.9);
     }
 
     100% {
@@ -1328,7 +1328,7 @@ button:focus-visible {
 @keyframes boss-impact-flash {
     0% {
         opacity: 0;
-        transform: scale(.15) rotate(-20deg);
+        transform: scale(0.15) rotate(-20deg);
     }
 
     25% {
@@ -1337,8 +1337,8 @@ button:focus-visible {
     }
 
     60% {
-        opacity: .9;
-        transform: scale(.85) rotate(-5deg);
+        opacity: 0.9;
+        transform: scale(0.85) rotate(-5deg);
     }
 
     100% {
@@ -1350,7 +1350,7 @@ button:focus-visible {
 @keyframes boss-impact-ring {
     0% {
         opacity: 1;
-        transform: scale(.2);
+        transform: scale(0.2);
     }
 
     100% {
@@ -1362,7 +1362,7 @@ button:focus-visible {
 @keyframes boss-impact-spark {
     0% {
         opacity: 1;
-        transform: translate(-50%, -50%) rotate(var(--hit-angle)) scaleX(.3);
+        transform: translate(-50%, -50%) rotate(var(--hit-angle)) scaleX(0.3);
     }
 
     100% {
@@ -1377,24 +1377,24 @@ button:focus-visible {
 @keyframes bossHitLabel {
     0% {
         opacity: 0;
-        transform: translate(-50%, 10px) scale(.7);
+        transform: translate(-50%, max(10px, 1.11cqw)) scale(0.7);
     }
 
     25% {
         opacity: 1;
-        transform: translate(-50%, -5px) scale(1.2);
+        transform: translate(-50%, min(-5px, -0.56cqw)) scale(1.2);
     }
 
     100% {
         opacity: 0;
-        transform: translate(-50%, -35px) scale(1);
+        transform: translate(-50%, min(-35px, -3.89cqw)) scale(1);
     }
 }
 
 #quest.boss-mode-quest {
     justify-content: flex-start;
-    gap: 6px;
-    padding: 8px 12px;
+    gap: max(6px, 0.67cqw);
+    padding: max(8px, 0.89cqw) max(12px, 1.33cqw);
     overflow: hidden;
 }
 
@@ -1408,15 +1408,15 @@ button:focus-visible {
 
 .boss-mode-quest .keyboard {
     flex: 0 0 auto;
-    gap: 4px;
+    gap: max(4px, 0.44cqw);
 }
 
 .boss-mode-quest .keyboard-row {
-    gap: 3px;
+    gap: max(3px, 0.33cqw);
 }
 
 .boss-mode-quest .word-letters {
-    gap: 3px;
+    gap: max(3px, 0.33cqw);
 }
 
 .letter-slot.hint-revealed {
@@ -1425,16 +1425,16 @@ button:focus-visible {
     background: #ffd166 !important;
     color: #16257a !important;
     border-color: #fff3c0 !important;
-    animation: bossLetterReveal .75s ease-out;
+    animation: bossLetterReveal 0.75s ease-out;
     box-shadow:
-        0 0 0 3px #ffd166,
-        0 0 18px #ffd166;
+        0 0 0 max(3px, 0.33cqw) #ffd166,
+        0 0 max(18px, 2cqw) #ffd166;
 }
 
 @keyframes bossLetterReveal {
     0% {
-        transform: scale(.5) rotate(-12deg);
-        opacity: .2;
+        transform: scale(0.5) rotate(-12deg);
+        opacity: 0.2;
         filter: brightness(2);
     }
 
@@ -1445,7 +1445,7 @@ button:focus-visible {
     }
 
     65% {
-        transform: scale(.9) rotate(-4deg);
+        transform: scale(0.9) rotate(-4deg);
     }
 
     100% {
@@ -1454,35 +1454,35 @@ button:focus-visible {
     }
 }
 
-@media (max-width: 620px) {
+@container (max-width: 620px) {
     #quest.boss-mode-quest {
-        gap: 6px;
-        padding: 8px 10px;
+        gap: max(6px, 0.67cqw);
+        padding: max(8px, 0.89cqw) max(10px, 1.11cqw);
     }
 
     .boss-fight-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-rows: 110px auto;
+        grid-template-rows: max(110px, 12.22cqw) auto;
         height: auto;
-        max-height: 190px;
+        max-height: max(190px, 21.11cqw);
         min-height: 0;
-        gap: 5px;
-        padding: 30px 6px 4px;
+        gap: max(5px, 0.56cqw);
+        padding: max(30px, 3.33cqw) max(6px, 0.67cqw) max(4px, 0.44cqw);
     }
 
     .boss-side-info .boss-health-track {
         left: 75%;
         width: 34%;
-        max-width: 125px;
-        height: 14px;
+        max-width: max(125px, 13.89cqw);
+        height: max(14px, 1.56cqw);
     }
 
     #bossTimerText {
-        min-width: 72px;
-        min-height: 25px;
-        padding: 3px 6px;
-        font-size: 10px;
-        letter-spacing: 1px;
+        min-width: max(72px, 8cqw);
+        min-height: max(25px, 2.78cqw);
+        padding: max(3px, 0.33cqw) max(6px, 0.67cqw);
+        font-size: max(10px, 1.11cqw);
+        letter-spacing: max(1px, 0.11cqw);
     }
 
     .boss-fight-layout .character-art {
@@ -1493,18 +1493,18 @@ button:focus-visible {
     .boss-fight-layout .boss-side-art {
         grid-column: 2;
         grid-row: 1;
-        height: 125px;
+        height: max(125px, 13.89cqw);
     }
 
     .boss-fight-layout .boss-side-art .boss-sprite {
-        width: 125px;
-        height: 163px;
+        width: max(125px, 13.89cqw);
+        height: max(163px, 18.11cqw);
     }
 
     .boss-side-art::before,
     .boss-side-art::after {
-        width: 112px;
-        height: 112px;
+        width: max(112px, 12.44cqw);
+        height: max(112px, 12.44cqw);
     }
 
     .boss-fight-layout .word-area {
@@ -1513,55 +1513,55 @@ button:focus-visible {
     }
 
     .boss-fight-layout #gameArt .gallows {
-        width: 105px;
-        height: 105px;
+        width: max(105px, 11.67cqw);
+        height: max(105px, 11.67cqw);
     }
 
     .boss-mode-quest .keyboard {
-        gap: 3px;
+        gap: max(3px, 0.33cqw);
     }
 
     .boss-mode-quest .keyboard-row {
-        gap: 2px;
+        gap: max(2px, 0.22cqw);
     }
 }
 
-@media (max-width: 380px) {
+@container (max-width: 380px) {
     .boss-fight-layout {
-        grid-template-rows: 100px auto;
-        max-height: 175px;
-        padding-top: 27px;
+        grid-template-rows: max(100px, 11.11cqw) auto;
+        max-height: max(175px, 19.44cqw);
+        padding-top: max(27px, 3cqw);
     }
 
     .boss-side-info .boss-health-track {
         width: 32%;
-        height: 12px;
+        height: max(12px, 1.33cqw);
     }
 
     #bossTimerText {
-        min-width: 65px;
-        min-height: 23px;
-        font-size: 9px;
+        min-width: max(65px, 7.22cqw);
+        min-height: max(23px, 2.56cqw);
+        font-size: max(9px, 1cqw);
     }
 
     .boss-fight-layout .boss-side-art {
-        height: 112px;
+        height: max(112px, 12.44cqw);
     }
 
     .boss-fight-layout .boss-side-art .boss-sprite {
-        width: 112px;
-        height: 146px;
+        width: max(112px, 12.44cqw);
+        height: max(146px, 16.22cqw);
     }
 
     .boss-side-art::before,
     .boss-side-art::after {
-        width: 100px;
-        height: 100px;
+        width: max(100px, 11.11cqw);
+        height: max(100px, 11.11cqw);
     }
 
     .boss-fight-layout #gameArt .gallows {
-        width: 95px;
-        height: 95px;
+        width: max(95px, 10.56cqw);
+        height: max(95px, 10.56cqw);
     }
 }
 
@@ -1573,11 +1573,11 @@ button:focus-visible {
     }
 
     #bossCharacter.boss-hit {
-        animation-duration: .2s;
+        animation-duration: 0.2s;
     }
 
     .boss-impact,
     .boss-side-art.boss-hit-flash::before {
-        animation-duration: .2s;
+        animation-duration: 0.2s;
     }
-} 
+}

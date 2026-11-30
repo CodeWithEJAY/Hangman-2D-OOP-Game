@@ -130,136 +130,135 @@
     user-select: none;
 }
 /* Player registration */
-
 .name-card,
 .leaderboard-card {
-  width: min(380px, 92%);
-  padding: 25px;
-  background: #f7f2df;
-  border: 2px solid #16257a;
-  border-radius: 8px;
-  box-shadow: 0 5px 0 #7a3d1e;
-  color: #16257a;
-  text-align: center;
+    width: min(max(380px, 42.22cqw), 92%);
+    padding: max(25px, 2.78cqw);
+    box-sizing: border-box;
+    background: #f7f2df;
+    border: max(1px, 0.22cqw) solid #16257a;
+    border-radius: max(8px, 0.89cqw);
+    box-shadow: 0 max(5px, 0.56cqw) 0 #7a3d1e;
+    color: #16257a;
+    text-align: center;
 }
 
 .name-card h2,
 .leaderboard-card h2 {
-  margin: 0 0 8px;
-  font-size: clamp(20px, 3vw, 26px);
-  letter-spacing: 1px;
+    margin: 0 0 max(8px, 0.89cqw);
+    font-size: max(20px, 2.89cqw);
+    letter-spacing: max(1px, 0.11cqw);
 }
 
 .name-card p,
 .leaderboard-card p {
-  margin: 0 auto 22px;
-  max-width: 300px;
-  color: #58617c;
-  font-size: 12px;
-  line-height: 1.5;
+    margin: 0 auto max(22px, 2.44cqw);
+    max-width: max(300px, 33.33cqw);
+    color: #58617c;
+    font-size: max(12px, 1.33cqw);
+    line-height: 1.5;
 }
 
 .name-card label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-align: left;
+    display: block;
+    margin-bottom: max(7px, 0.78cqw);
+    font-size: max(11px, 1.22cqw);
+    font-weight: 900;
+    letter-spacing: max(1px, 0.11cqw);
+    text-align: left;
 }
 
 .name-card input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  background: #fff;
-  color: #16257a;
-  border: 2px solid #16257a;
-  border-radius: 5px;
-  outline: none;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
+    box-sizing: border-box;
+    width: 100%;
+    padding: max(12px, 1.33cqw);
+    background: #fff;
+    color: #16257a;
+    border: max(1px, 0.22cqw) solid #16257a;
+    border-radius: max(5px, 0.56cqw);
+    outline: none;
+    font-family: inherit;
+    font-size: max(14px, 1.56cqw);
+    font-weight: 700;
 }
 
 .name-card input:focus {
-  border-color: #9b48c6;
-  box-shadow: 0 0 0 3px #c83cff33;
+    border-color: #9b48c6;
+    box-shadow: 0 0 0 max(3px, 0.33cqw) #c83cff33;
 }
 
 #nameError {
-  display: block;
-  min-height: 18px;
-  margin-top: 5px;
-  color: #d93650;
-  font-size: 10px;
-  font-weight: 700;
-  text-align: left;
+    display: block;
+    min-height: max(18px, 2cqw);
+    margin-top: max(5px, 0.56cqw);
+    color: #d93650;
+    font-size: max(10px, 1.11cqw);
+    font-weight: 700;
+    text-align: left;
 }
 
 .name-actions,
 .leaderboard-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
+    display: flex;
+    gap: max(10px, 1.11cqw);
+    margin-top: max(12px, 1.33cqw);
 }
 
 .name-actions button,
 .leaderboard-actions button {
-  flex: 1;
-  min-width: 0;
-  padding: 11px 8px;
-  background: #ffd166;
-  color: #16257a;
-  border: 2px solid #16257a;
-  box-shadow: 0 3px 0 #7a3d1e;
-  border-radius: 5px;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 900;
-  cursor: pointer;
+    flex: 1;
+    min-width: 0;
+    padding: max(11px, 1.22cqw) max(8px, 0.89cqw);
+    background: #ffd166;
+    color: #16257a;
+    border: max(1px, 0.22cqw) solid #16257a;
+    box-shadow: 0 max(3px, 0.33cqw) 0 #7a3d1e;
+    border-radius: max(5px, 0.56cqw);
+    font-family: inherit;
+    font-size: max(11px, 1.22cqw);
+    font-weight: 900;
+    cursor: pointer;
 }
 
 .name-actions button:active,
 .leaderboard-actions button:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #7a3d1e;
+    transform: translateY(max(2px, 0.22cqw));
+    box-shadow: 0 max(1px, 0.11cqw) 0 #7a3d1e;
 }
 
 .name-footer {
-  margin-top: 17px;
-  color: #7d8297;
-  font-size: 9px;
-  letter-spacing: 1px;
+    margin-top: max(17px, 1.89cqw);
+    color: #7d8297;
+    font-size: max(9px, 1cqw);
+    letter-spacing: max(1px, 0.11cqw);
 }
 
 .leaderboard-card {
-    width: min(480px, 96%);
-    box-sizing: border-box;
-    height: min(560px, calc(100vh - 32px));
-    max-height: calc(100dvh - 32px);
+    width: min(max(480px, 53.33cqw), 96%);
+    height: min(max(560px, 62.22cqw), calc(100% - max(32px, 3.56cqw)));
+    max-height: calc(100% - max(32px, 3.56cqw));
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
 }
 
 .leaderboard-card::-webkit-scrollbar {
-    width: 5px;
+    display: none;
 }
 
 .leaderboard-card::-webkit-scrollbar-thumb {
     background: #b9b3a4;
-    border-radius: 10px;
+    border-radius: max(10px, 1.11cqw);
 }
 
 .leaderboard-podium {
     display: grid;
     grid-template-columns: 1fr 1.15fr 1fr;
     align-items: end;
-    gap: 10px;
+    gap: max(10px, 1.11cqw);
     width: 100%;
-    min-height: 175px;
-    margin: 18px 0 22px;
+    min-height: max(175px, 19.44cqw);
+    margin: max(18px, 2cqw) 0 max(22px, 2.44cqw);
 }
 
 .leaderboard-podium:not(:has(.podium-place)) {
@@ -274,7 +273,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: end;
-    gap: 5px;
+    gap: max(5px, 0.56cqw);
     min-width: 0;
 }
 
@@ -294,7 +293,7 @@
 }
 
 .podium-medal {
-    font-size: 23px;
+    font-size: max(23px, 2.56cqw);
     line-height: 1;
 }
 
@@ -302,7 +301,7 @@
     width: 100%;
     overflow: hidden;
     color: #16257a;
-    font-size: 11px;
+    font-size: max(11px, 1.22cqw);
     font-weight: 900;
     text-align: center;
     text-overflow: ellipsis;
@@ -311,7 +310,7 @@
 
 .podium-score {
     color: #493064;
-    font-size: 12px;
+    font-size: max(12px, 1.33cqw);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
 }
@@ -321,26 +320,26 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    border: 2px solid #16257a;
-    border-bottom: 4px solid #16257a;
+    border: max(1px, 0.22cqw) solid #16257a;
+    border-bottom: max(3px, 0.44cqw) solid #16257a;
     color: #16257a;
-    font-size: 20px;
+    font-size: max(20px, 2.22cqw);
     font-weight: 900;
-    box-shadow: 0 3px 0 #b9b3a4;
+    box-shadow: 0 max(3px, 0.33cqw) 0 #b9b3a4;
 }
 
 .rank-1 .podium-bar {
-    height: 90px;
+    height: max(90px, 10cqw);
     background: #ffd166;
 }
 
 .rank-2 .podium-bar {
-    height: 65px;
+    height: max(65px, 7.22cqw);
     background: #d5d8df;
 }
 
 .rank-3 .podium-bar {
-    height: 48px;
+    height: max(48px, 5.33cqw);
     background: #d99a69;
 }
 
@@ -350,21 +349,21 @@
     overflow: visible;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 12px;
+    gap: max(6px, 0.67cqw);
+    margin-top: max(12px, 1.33cqw);
     text-align: left;
 }
 
 .leaderboard-row {
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-columns: max(42px, 4.67cqw) minmax(0, 1fr) auto;
     align-items: center;
-    gap: 9px;
-    padding: 9px 11px;
+    gap: max(9px, 1cqw);
+    padding: max(9px, 1cqw) max(11px, 1.22cqw);
     background: #e9e2ce;
-    border: 2px solid #b9b3a4;
+    border: max(1px, 0.22cqw) solid #b9b3a4;
     color: #16257a;
-    font-size: 12px;
+    font-size: max(12px, 1.33cqw);
 }
 
 .leaderboard-rank {
@@ -386,37 +385,10 @@
     font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 420px) {
-    .leaderboard-podium {
-        gap: 6px;
-        min-height: 155px;
-    }
-
-    .podium-name {
-        font-size: 9px;
-    }
-
-    .podium-medal {
-        font-size: 19px;
-    }
-
-    .rank-1 .podium-bar {
-        height: 78px;
-    }
-
-    .rank-2 .podium-bar {
-        height: 57px;
-    }
-
-    .rank-3 .podium-bar {
-        height: 42px;
-    }
-}
-
-@media (max-width: 480px) {
+@container (max-width: 480px) {
     .name-card,
     .leaderboard-card {
-        padding: 13px;
+        padding: max(13px, 2.71cqw);
     }
 
     .name-actions,
@@ -424,8 +396,36 @@
         flex-direction: column;
     }
 }
+
+@container (max-width: 420px) {
+    .leaderboard-podium {
+        gap: max(6px, 1.43cqw);
+        min-height: max(155px, 36.9cqw);
+    }
+
+    .podium-name {
+        font-size: max(9px, 2.14cqw);
+    }
+
+    .podium-medal {
+        font-size: max(19px, 4.52cqw);
+    }
+
+    .rank-1 .podium-bar {
+        height: max(78px, 18.57cqw);
+    }
+
+    .rank-2 .podium-bar {
+        height: max(57px, 13.57cqw);
+    }
+
+    .rank-3 .podium-bar {
+        height: max(42px, 10cqw);
+    }
+}
+
 @keyframes pulse {
     50% {
-        transform: translateY(-3px);
+        transform: translateY(max(-3px, -0.33cqw));
     }
 }

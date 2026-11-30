@@ -1,5 +1,3 @@
-/* HUD */
-
 .hud-top,
 .hud-bottom {
     position: absolute;
@@ -10,21 +8,21 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    column-gap: clamp(10px, 1.8vw, 22px);
-    row-gap: 7px;
-    padding: clamp(8px, 1.3vw, 15px) clamp(12px, 2vw, 24px);
+    column-gap: max(10px, 1.8cqw);
+    row-gap: max(7px, 0.78cqw);
+    padding: max(8px, 1.3cqw) max(12px, 2cqw);
     color: #fff;
-    font-size: clamp(11px, 1.25vw, 17px);
+    font-size: max(11px, 1.25cqw);
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: max(1px, 0.11cqw);
     line-height: 1.4;
     text-shadow:
-        2px 0 var(--navy),
-        -2px 0 var(--navy),
-        0 2px var(--navy),
-        0 -2px var(--navy),
-        2px 2px var(--navy),
-        -2px -2px var(--navy);
+        max(2px, 0.22cqw) 0 var(--navy),
+        max(-2px, -0.22cqw) 0 var(--navy),
+        0 max(2px, 0.22cqw) var(--navy),
+        0 max(-2px, -0.22cqw) var(--navy),
+        max(2px, 0.22cqw) max(2px, 0.22cqw) var(--navy),
+        max(-2px, -0.22cqw) max(-2px, -0.22cqw) var(--navy);
     pointer-events: none;
 }
 
@@ -39,8 +37,8 @@
 .hud-item {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-right: 5px;
+    gap: max(8px, 0.89cqw);
+    margin-right: max(5px, 0.56cqw);
     white-space: nowrap;
 }
 
@@ -49,44 +47,43 @@
     width: 1.4em;
     height: 1.4em;
     background: #ffd23c;
-    border: 2.5px solid #b8741a;
+    border: max(2px, 0.28cqw) solid #b8741a;
     border-radius: 50%;
-    box-shadow: inset -3px -3px 0 #f0a920;
+    box-shadow:
+        inset max(-3px, -0.33cqw) max(-3px, -0.33cqw) 0 #f0a920;
 }
 
 #bar {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    margin-left: 8px;
+    gap: max(4px, 0.44cqw);
+    margin-left: max(8px, 0.89cqw);
     vertical-align: middle;
 }
 
 #bar i {
-    width: clamp(11px, 1.65vw, 21px);
-    height: clamp(10px, 1.35vw, 17px);
+    width: max(11px, 1.65cqw);
+    height: max(10px, 1.35cqw);
     box-sizing: border-box;
     background: #3b2a4a;
-    border: 2px solid var(--navy);
-    border-radius: 2px;
+    border: max(1px, 0.22cqw) solid var(--navy);
+    border-radius: max(2px, 0.22cqw);
 }
 
 #bar i.on {
     background: #ff8a4a;
 }
 
-/* INVENTORY HUD */
-
 .inventory-hud {
     position: absolute;
-    left: clamp(8px, 1.5vw, 18px);
-    bottom: clamp(48px, 7vh, 72px);
+    left: max(8px, 1.5cqw);
+    bottom: max(48px, 5.33cqw);
     z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
-    width: clamp(125px, 14vw, 160px);
+    gap: max(6px, 0.67cqw);
+    width: max(125px, 14cqw);
     pointer-events: auto;
 }
 
@@ -97,32 +94,32 @@
 .inventory-toggle {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: max(8px, 0.89cqw);
     width: 100%;
-    padding: 8px 10px;
+    padding: max(8px, 0.89cqw) max(10px, 1.11cqw);
     background: rgba(15, 27, 61, 0.94);
-    border: 2px solid #ffd166;
-    border-radius: 4px;
+    border: max(1px, 0.22cqw) solid #ffd166;
+    border-radius: max(4px, 0.44cqw);
     color: #fff;
     font-family: inherit;
-    font-size: clamp(9px, 0.85vw, 11px);
+    font-size: max(9px, 0.85cqw);
     font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: 0 max(3px, 0.33cqw) 0 rgba(0, 0, 0, 0.2);
     transition: background 150ms ease, transform 150ms ease;
 }
 
 .inventory-toggle:hover {
     background: #263b85;
-    transform: translateY(-2px);
+    transform: translateY(max(-2px, -0.22cqw));
 }
 
 .inventory-toggle:active {
-    transform: translateY(1px);
+    transform: translateY(max(1px, 0.11cqw));
 }
 
 .inventory-toggle > span:first-child {
-    font-size: 16px;
+    font-size: max(16px, 1.78cqw);
 }
 
 .inventory-count {
@@ -136,8 +133,6 @@
     white-space: nowrap;
 }
 
-/* INVENTORY MODAL */
-
 .bag-modal-overlay {
     position: absolute;
     inset: 0;
@@ -145,74 +140,76 @@
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    padding: clamp(12px, 2vw, 24px);
+    padding: max(12px, 2cqw);
     overflow: hidden;
     background: rgba(5, 10, 26, 0.76);
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(max(4px, 0.44cqw));
     animation: bag-modal-fade 0.2s ease both;
 }
 
 .bag-modal {
-    width: min(510px, 100%);
+    width: min(100%, max(510px, 56.67cqw));
     max-height: 90%;
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
     box-sizing: border-box;
-    padding: clamp(14px, 2vw, 20px);
-    border: 2px solid #ffd166;
-    border-radius: 4px;
+    padding: max(14px, 2cqw);
+    border: max(1px, 0.22cqw) solid #ffd166;
+    border-radius: max(4px, 0.44cqw);
     background: #16257a;
     color: #fff;
     box-shadow:
-        0 8px 0 rgba(0, 0, 0, 0.25),
-        0 18px 45px rgba(0, 0, 0, 0.45);
+        0 max(8px, 0.89cqw) 0 rgba(0, 0, 0, 0.25),
+        0 max(18px, 2cqw) max(45px, 5cqw) rgba(0, 0, 0, 0.45);
     animation: bag-modal-pop 0.2s ease both;
 }
 
 .bag-modal::-webkit-scrollbar {
     display: none;
+    width: 0;
+    height: 0;
 }
 
 .bag-modal-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: max(12px, 1.33cqw);
 }
 
 .bag-modal-heading {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: max(12px, 1.33cqw);
     min-width: 0;
 }
 
 .bag-modal-icon {
     display: grid;
     place-items: center;
-    width: 43px;
-    height: 43px;
-    border: 1px solid rgba(255, 209, 102, 0.5);
+    width: max(43px, 4.78cqw);
+    height: max(43px, 4.78cqw);
+    border: max(1px, 0.11cqw) solid rgba(255, 209, 102, 0.5);
     background: rgba(255, 209, 102, 0.12);
-    font-size: 23px;
+    font-size: max(23px, 2.56cqw);
     flex-shrink: 0;
 }
 
 .bag-modal-heading h2 {
     margin: 0;
     color: #ffd166;
-    font-size: 17px;
-    letter-spacing: 2px;
+    font-size: max(17px, 1.89cqw);
+    letter-spacing: max(2px, 0.22cqw);
 }
 
 .bag-modal-heading span:not(.bag-modal-icon) {
     display: block;
-    margin-top: 4px;
+    margin-top: max(4px, 0.44cqw);
     color: #aebbd3;
-    font-size: 9px;
-    letter-spacing: 1.5px;
+    font-size: max(9px, 1cqw);
+    letter-spacing: max(1.5px, 0.17cqw);
 }
 
 .bag-modal-close {
@@ -220,17 +217,17 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
+    width: max(32px, 3.56cqw);
+    height: max(32px, 3.56cqw);
+    min-width: max(32px, 3.56cqw);
     padding: 0;
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 3px;
+    border: max(1px, 0.11cqw) solid rgba(255, 255, 255, 0.25);
+    border-radius: max(3px, 0.33cqw);
     background: transparent;
     color: #fff;
     font-family: Arial, sans-serif;
-    font-size: 21px;
+    font-size: max(21px, 2.33cqw);
     font-weight: 400;
     line-height: 1;
     text-align: center;
@@ -245,32 +242,32 @@
 }
 
 .bag-modal-close:focus-visible {
-    outline: 2px solid #ffd166;
-    outline-offset: 3px;
+    outline: max(2px, 0.22cqw) solid #ffd166;
+    outline-offset: max(3px, 0.33cqw);
 }
 
 .bag-modal-divider {
-    height: 1px;
-    margin: 17px 0;
+    height: max(1px, 0.11cqw);
+    margin: max(17px, 1.89cqw) 0;
     background: rgba(255, 209, 102, 0.3);
 }
 
 .bag-modal-section-label {
-    margin-bottom: 11px;
+    margin-bottom: max(11px, 1.22cqw);
     color: #ffd166;
-    font-size: 10px;
+    font-size: max(10px, 1.11cqw);
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: max(2px, 0.22cqw);
 }
 
 .bag-modal-starter-gear + .bag-modal-section-label {
-    margin-top: 18px;
+    margin-top: max(18px, 2cqw);
 }
 
 .bag-modal-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 9px;
+    gap: max(9px, 1cqw);
 }
 
 .bag-modal-slot {
@@ -283,7 +280,7 @@
     min-width: 0;
     overflow: hidden;
     box-sizing: border-box;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: max(1px, 0.11cqw) solid rgba(255, 255, 255, 0.16);
     background: #202f82;
 }
 
@@ -301,17 +298,17 @@
 .bag-modal-slot-icon {
     display: grid;
     place-items: center;
-    min-height: 40px;
-    font-size: clamp(22px, 3vw, 30px);
-    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.25));
+    min-height: max(40px, 4.44cqw);
+    font-size: max(22px, 3cqw);
+    filter: drop-shadow(0 max(3px, 0.33cqw) max(2px, 0.22cqw) rgba(0, 0, 0, 0.25));
 }
 
 .bag-modal-slot-name {
     width: 90%;
-    margin-top: 5px;
+    margin-top: max(5px, 0.56cqw);
     overflow: hidden;
     color: #f5e8c5;
-    font-size: 9px;
+    font-size: max(9px, 1cqw);
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -325,22 +322,20 @@
 
 .bag-modal-empty-mark {
     color: rgba(255, 255, 255, 0.2);
-    font-size: 25px;
+    font-size: max(25px, 2.78cqw);
 }
 
 .bag-modal-footer {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
-    margin-top: 17px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    gap: max(10px, 1.11cqw);
+    margin-top: max(17px, 1.89cqw);
+    padding-top: max(12px, 1.33cqw);
+    border-top: max(1px, 0.11cqw) solid rgba(255, 255, 255, 0.15);
     color: #aebbd3;
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: max(9px, 1cqw);
+    letter-spacing: max(1px, 0.11cqw);
 }
-
-/* LOCATION REVEAL */
 
 .location-reveal-toast {
     position: fixed;
@@ -350,32 +345,34 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    width: min(90%, 480px);
+    gap: max(10px, 1.11cqw);
+    width: min(90%, max(480px, 53.33cqw));
     max-height: 90%;
-    padding: clamp(16px, 2.5vw, 24px) clamp(20px, 3vw, 30px);
+    padding: max(16px, 2.5cqw) max(20px, 3cqw);
     box-sizing: border-box;
     overflow-x: hidden;
     overflow-y: auto;
-    border: 3px solid #f9c95b;
-    outline: 3px solid #7a3d1e;
+    border: max(2px, 0.33cqw) solid #f9c95b;
+    outline: max(2px, 0.33cqw) solid #7a3d1e;
     background: rgba(22, 37, 122, 0.94);
     color: #fff3c0;
     text-align: center;
     pointer-events: none;
     opacity: 0;
-    transform: translate(-50%, calc(-50% + 18px)) scale(0.94);
+    transform: translate(-50%, calc(-50% + max(18px, 2cqw))) scale(0.94);
     transition:
         opacity 0.4s ease,
         transform 0.45s ease;
     box-shadow:
-        0 8px 0 rgba(122, 61, 30, 0.65),
-        0 15px 40px rgba(0, 0, 0, 0.35);
+        0 max(8px, 0.89cqw) 0 rgba(122, 61, 30, 0.65),
+        0 max(15px, 1.67cqw) max(40px, 4.44cqw) rgba(0, 0, 0, 0.35);
     scrollbar-width: none;
 }
 
 .location-reveal-toast::-webkit-scrollbar {
     display: none;
+    width: 0;
+    height: 0;
 }
 
 .location-reveal-toast.is-visible {
@@ -385,50 +382,48 @@
 
 .location-reveal-toast.is-leaving {
     opacity: 0;
-    transform: translate(-50%, calc(-50% - 12px)) scale(0.97);
+    transform: translate(-50%, calc(-50% - max(12px, 1.33cqw))) scale(0.97);
 }
 
 .location-reveal-eyebrow {
     color: #f9c95b;
     font-family: "Pixelify Sans", monospace;
-    font-size: 10px;
+    font-size: max(10px, 1.11cqw);
     font-weight: 700;
-    letter-spacing: 4px;
+    letter-spacing: max(4px, 0.44cqw);
 }
 
 .location-reveal-title {
     color: #fff3c0;
     font-family: "Pixelify Sans", monospace;
-    font-size: clamp(26px, 4vw, 42px);
+    font-size: max(26px, 4.67cqw);
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: max(3px, 0.33cqw);
     line-height: 1.2;
     overflow-wrap: anywhere;
     text-shadow:
-        3px 3px 0 #7a3d1e,
-        0 0 15px rgba(249, 201, 91, 0.25);
+        max(3px, 0.33cqw) max(3px, 0.33cqw) 0 #7a3d1e,
+        0 0 max(15px, 1.67cqw) rgba(249, 201, 91, 0.25);
 }
 
 .location-reveal-line {
     display: block;
-    width: 100px;
-    height: 3px;
-    margin-top: 2px;
+    width: max(100px, 11.11cqw);
+    height: max(3px, 0.33cqw);
+    margin-top: max(2px, 0.22cqw);
     background: #e8434f;
-    box-shadow: 0 2px 0 #7a3d1e;
+    box-shadow: 0 max(2px, 0.22cqw) 0 #7a3d1e;
 }
-
-/* ITEM REVEAL */
 
 .item-reveal-toast {
     top: 50%;
     left: 50%;
-    width: min(420px, calc(100vw - 32px));
-    max-width: calc(100vw - 32px);
+    width: min(max(420px, 46.67cqw), calc(100% - max(32px, 3.56cqw)));
+    max-width: calc(100% - max(32px, 3.56cqw));
     max-height: 90%;
     box-sizing: border-box;
-    padding: clamp(14px, 2.5vw, 22px) clamp(16px, 3vw, 26px);
-    gap: 10px;
+    padding: max(14px, 2.5cqw) max(16px, 3cqw);
+    gap: max(10px, 1.11cqw);
     overflow-x: hidden;
     overflow-y: auto;
     z-index: 10001;
@@ -443,19 +438,19 @@
 }
 
 .item-reveal-icon {
-    width: clamp(52px, 8vw, 70px);
-    height: clamp(52px, 8vw, 70px);
+    width: max(52px, 8cqw);
+    height: max(52px, 8cqw);
     flex: 0 0 auto;
     display: grid;
     place-items: center;
     box-sizing: border-box;
-    border: 2px solid #f9c95b;
-    outline: 2px solid #7a3d1e;
+    border: max(2px, 0.22cqw) solid #f9c95b;
+    outline: max(2px, 0.22cqw) solid #7a3d1e;
     background: rgba(255, 243, 192, 0.12);
     color: #fff3c0;
-    font-size: clamp(32px, 5vw, 43px);
+    font-size: max(32px, 5cqw);
     line-height: 1;
-    box-shadow: 0 5px 0 rgba(122, 61, 30, 0.55);
+    box-shadow: 0 max(5px, 0.56cqw) 0 rgba(122, 61, 30, 0.55);
 }
 
 .item-reveal-toast .location-reveal-title {
@@ -472,47 +467,45 @@
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
-    font-size: 11px;
-    letter-spacing: 1.5px;
+    font-size: max(11px, 1.22cqw);
+    letter-spacing: max(1.5px, 0.17cqw);
     text-align: center;
 }
 
-/* RESPONSIVE HUD */
-
-@media (max-width: 700px) {
+@container (max-width: 700px) {
     .hud-top,
     .hud-bottom {
-        padding: 8px 12px;
-        column-gap: 10px;
-        row-gap: 5px;
-        font-size: clamp(10px, 2vw, 13px);
+        padding: max(8px, 1.11cqw) max(12px, 1.67cqw);
+        column-gap: max(10px, 1.39cqw);
+        row-gap: max(5px, 0.69cqw);
+        font-size: max(10px, 1.44cqw);
     }
 
     .hud-item {
-        gap: 5px;
-        margin-right: 3px;
+        gap: max(5px, 0.69cqw);
+        margin-right: max(3px, 0.42cqw);
     }
 
     #bar {
-        gap: 3px;
-        margin-left: 4px;
+        gap: max(3px, 0.42cqw);
+        margin-left: max(4px, 0.56cqw);
     }
 
     #bar i {
-        width: clamp(10px, 2vw, 15px);
-        height: clamp(9px, 1.8vw, 13px);
+        width: max(10px, 2cqw);
+        height: max(9px, 1.8cqw);
     }
 
     .inventory-hud {
-        left: 7px;
-        bottom: 43px;
-        width: 125px;
-        gap: 4px;
+        left: max(7px, 0.97cqw);
+        bottom: max(43px, 5.97cqw);
+        width: max(125px, 17.36cqw);
+        gap: max(4px, 0.56cqw);
     }
 
     .inventory-toggle {
-        padding: 6px 8px;
-        font-size: 9px;
+        padding: max(6px, 0.83cqw) max(8px, 1.11cqw);
+        font-size: max(9px, 1.25cqw);
     }
 
     .bag-modal {
@@ -521,42 +514,42 @@
 
     .bag-modal-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 7px;
+        gap: max(7px, 0.97cqw);
     }
 
     .bag-modal-slot-name {
-        font-size: 8px;
+        font-size: max(8px, 1.11cqw);
     }
 
     .bag-modal-footer {
-        font-size: 8px;
+        font-size: max(8px, 1.11cqw);
     }
 
     .location-reveal-toast {
-        width: min(90%, 420px);
-        padding: 16px 20px;
+        width: min(90%, max(420px, 60cqw));
+        padding: max(16px, 2.22cqw) max(20px, 2.78cqw);
     }
 
     .location-reveal-eyebrow {
-        font-size: 8px;
+        font-size: max(8px, 1.11cqw);
     }
 
     .location-reveal-title {
-        font-size: clamp(25px, 6vw, 32px);
+        font-size: max(25px, 4.57cqw);
     }
 }
 
-@media (max-width: 420px) {
+@container (max-width: 420px) {
     .hud-top,
     .hud-bottom {
-        padding: 6px 8px;
-        column-gap: 7px;
-        row-gap: 4px;
-        font-size: 10px;
+        padding: max(6px, 1.43cqw) max(8px, 1.9cqw);
+        column-gap: max(7px, 1.67cqw);
+        row-gap: max(4px, 0.95cqw);
+        font-size: max(10px, 2.38cqw);
     }
 
     .hud-item {
-        gap: 4px;
+        gap: max(4px, 0.95cqw);
     }
 
     .coin-icon {
@@ -565,164 +558,160 @@
     }
 
     #bar {
-        gap: 2px;
-        margin-left: 3px;
+        gap: max(2px, 0.48cqw);
+        margin-left: max(3px, 0.71cqw);
     }
 
     #bar i {
-        width: 10px;
-        height: 9px;
-        border-width: 1px;
+        width: max(10px, 2.38cqw);
+        height: max(9px, 2.14cqw);
+        border-width: max(1px, 0.24cqw);
     }
 
     .inventory-hud {
-        left: 6px;
-        bottom: 39px;
-        width: 115px;
+        left: max(6px, 1.43cqw);
+        bottom: max(39px, 9.29cqw);
+        width: max(115px, 27.38cqw);
     }
 
     .inventory-toggle {
-        padding: 5px 7px;
-        font-size: 8px;
+        padding: max(5px, 1.19cqw) max(7px, 1.67cqw);
+        font-size: max(8px, 1.9cqw);
     }
 
     .inventory-toggle > span:first-child {
-        font-size: 14px;
+        font-size: max(14px, 3.33cqw);
     }
 
     .bag-modal {
-        padding: 12px;
+        padding: max(12px, 2.86cqw);
     }
 
     .bag-modal-heading {
-        gap: 8px;
+        gap: max(8px, 1.9cqw);
     }
 
     .bag-modal-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 20px;
+        width: max(36px, 8.57cqw);
+        height: max(36px, 8.57cqw);
+        font-size: max(20px, 4.76cqw);
     }
 
     .bag-modal-heading h2 {
-        font-size: 14px;
+        font-size: max(14px, 3.33cqw);
     }
 
     .bag-modal-heading span:not(.bag-modal-icon) {
-        font-size: 8px;
+        font-size: max(8px, 1.9cqw);
     }
 
     .bag-modal-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
+        gap: max(6px, 1.43cqw);
     }
 
     .bag-modal-slot-name {
-        font-size: 7px;
+        font-size: max(7px, 1.67cqw);
     }
 
     .bag-modal-footer {
-        font-size: 7px;
+        font-size: max(7px, 1.67cqw);
     }
 
     .location-reveal-toast {
-        width: calc(100% - 28px);
-        padding: 14px 16px;
-        gap: 8px;
+        width: calc(100% - max(28px, 6.67cqw));
+        padding: max(14px, 3.33cqw) max(16px, 3.81cqw);
+        gap: max(8px, 1.9cqw);
     }
 
     .location-reveal-eyebrow {
-        font-size: 7px;
-        letter-spacing: 3px;
+        font-size: max(7px, 1.67cqw);
+        letter-spacing: max(3px, 0.71cqw);
     }
 
     .location-reveal-title {
-        font-size: clamp(22px, 7vw, 27px);
-        letter-spacing: 2px;
+        font-size: max(22px, 5.24cqw);
+        letter-spacing: max(2px, 0.48cqw);
     }
 
     .location-reveal-line {
-        width: 75px;
+        width: max(75px, 17.86cqw);
     }
 
     .item-reveal-toast {
-        width: calc(100vw - 28px);
-        max-width: calc(100vw - 28px);
-        padding: 13px 15px;
+        width: calc(100% - max(28px, 6.67cqw));
+        max-width: calc(100% - max(28px, 6.67cqw));
+        padding: max(13px, 3.1cqw) max(15px, 3.57cqw);
     }
 
     .item-reveal-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 30px;
+        width: max(50px, 11.9cqw);
+        height: max(50px, 11.9cqw);
+        font-size: max(30px, 7.14cqw);
     }
 
     .item-reveal-toast .location-reveal-line {
-        font-size: 9px;
-        letter-spacing: 1px;
+        font-size: max(9px, 2.14cqw);
+        letter-spacing: max(1px, 0.24cqw);
     }
 }
-
-/* SHORT LANDSCAPE SCREENS */
 
 @media (max-height: 500px) and (orientation: landscape) {
     .hud-top,
     .hud-bottom {
-        padding-top: 5px;
-        padding-bottom: 5px;
+        padding-top: max(5px, 0.56cqw);
+        padding-bottom: max(5px, 0.56cqw);
     }
 
     .inventory-hud {
-        bottom: 36px;
+        bottom: max(36px, 4cqw);
     }
 
     .bag-modal {
         max-height: 84%;
-        padding: 12px;
+        padding: max(12px, 1.33cqw);
     }
 
     .bag-modal-divider {
-        margin: 10px 0;
+        margin: max(10px, 1.11cqw) 0;
     }
 
     .bag-modal-section-label {
-        margin-bottom: 7px;
+        margin-bottom: max(7px, 0.78cqw);
     }
 
     .bag-modal-grid {
-        gap: 5px;
+        gap: max(5px, 0.56cqw);
     }
 
     .bag-modal-slot-icon {
-        min-height: 28px;
-        font-size: 21px;
+        min-height: max(28px, 3.11cqw);
+        font-size: max(21px, 2.33cqw);
     }
 
     .bag-modal-slot-name {
-        margin-top: 2px;
-        font-size: 7px;
+        margin-top: max(2px, 0.22cqw);
+        font-size: max(7px, 0.78cqw);
     }
 
     .bag-modal-footer {
-        margin-top: 10px;
-        padding-top: 8px;
+        margin-top: max(10px, 1.11cqw);
+        padding-top: max(8px, 0.89cqw);
     }
 
     .location-reveal-toast {
-        gap: 6px;
-        padding: 12px 20px;
+        gap: max(6px, 0.67cqw);
+        padding: max(12px, 1.33cqw) max(20px, 2.22cqw);
     }
 
     .location-reveal-eyebrow {
-        font-size: 8px;
+        font-size: max(8px, 0.89cqw);
     }
 
     .location-reveal-title {
-        font-size: 25px;
+        font-size: max(25px, 2.78cqw);
     }
 }
-
-/* ANIMATIONS */
 
 @keyframes bag-modal-fade {
     from {
@@ -737,7 +726,7 @@
 @keyframes bag-modal-pop {
     from {
         opacity: 0;
-        transform: translateY(12px) scale(0.96);
+        transform: translateY(max(12px, 1.33cqw)) scale(0.96);
     }
 
     to {
@@ -745,8 +734,6 @@
         transform: translateY(0) scale(1);
     }
 }
-
-/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     .location-reveal-toast,
