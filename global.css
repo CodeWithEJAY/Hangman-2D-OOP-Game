@@ -778,6 +778,7 @@ button:focus-visible {
         animation: none;
     }
 }
+
 .boss-battle-layout {
     width: min(100%, max(430px, 47.78cqw));
 }
