@@ -218,6 +218,7 @@ canvas.opening-screen-shake {
         -2px 0 rgba(255, 111, 156, 0.8);
 }
 
+
 @keyframes npc-machine-distortion {
     0% {
         transform: translateX(0);

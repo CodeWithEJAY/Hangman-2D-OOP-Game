@@ -17,3 +17,4 @@ export const INITIAL_COINS = 0;
 export const INITIAL_SCORE = 0;
 
 export const GAME_FPS = 60;
+

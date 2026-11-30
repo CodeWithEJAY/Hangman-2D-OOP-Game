@@ -279,6 +279,21 @@
 
             <button
                 type="button"
+                class="pause-controls-toggle"
+                id="pauseControlsToggle"
+                aria-controls="pauseControlsModal"
+                aria-expanded="false"
+            >
+                <span class="pause-action-icon">⌨</span>
+                <span class="pause-action-copy">
+                    <strong>SEE CONTROLS</strong>
+                    <small>View your game controls</small>
+                </span>
+                <span class="pause-action-arrow">›</span>
+            </button>
+
+            <button
+                type="button"
                 class="pause-quit"
                 data-act="quit"
             >
@@ -295,6 +310,108 @@
             <span>PRESS</span>
             <kbd>ESC</kbd>
             <span>TO RESUME</span>
+        </div>
+    </div>
+
+    <div
+        class="pause-controls-modal"
+        id="pauseControlsModal"
+        hidden
+    >
+        <div
+            class="pause-controls-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pauseControlsTitle"
+        >
+            <div class="pause-controls-header">
+                <div>
+                    <span class="pause-controls-eyebrow">HANK'S LAST STAND</span>
+                    <h2 id="pauseControlsTitle">HOW TO PLAY</h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="pause-controls-close"
+                    id="pauseControlsClose"
+                    aria-label="Close controls"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="pause-controls-divider">
+                <span></span>
+                <span>KEYBOARD CONTROLS</span>
+                <span></span>
+            </div>
+
+            <div class="pause-control-list">
+                <div class="pause-control-row">
+                    <div class="pause-control-info">
+                        <strong>MOVE</strong>
+                        <small>Walk around the world</small>
+                    </div>
+
+                    <div class="pause-control-keys">
+                        <kbd>W</kbd>
+                        <kbd>A</kbd>
+                        <kbd>D</kbd>
+                        <kbd>←</kbd>
+                        <kbd>↑</kbd>
+                        <kbd>→</kbd>
+                    </div>
+                </div>
+
+                <div class="pause-control-row">
+                    <div class="pause-control-info">
+                        <strong>JUMP</strong>
+                        <small>Jump over obstacles</small>
+                    </div>
+
+                    <div class="pause-control-keys">
+                        <kbd>SPACE</kbd>
+                        <kbd>W</kbd>
+                    </div>
+                </div>
+
+                <div class="pause-control-row">
+                    <div class="pause-control-info">
+                        <strong>INTERACT</strong>
+                        <small>Talk and inspect objects</small>
+                    </div>
+
+                    <div class="pause-control-keys">
+                        <kbd>E</kbd>
+                    </div>
+                </div>
+
+                <div class="pause-control-row">
+                    <div class="pause-control-info">
+                        <strong>ITEM BAG</strong>
+                        <small>View collected items</small>
+                    </div>
+
+                    <div class="pause-control-keys">
+                        <kbd>B</kbd>
+                    </div>
+                </div>
+
+                <div class="pause-control-row">
+                    <div class="pause-control-info">
+                        <strong>PAUSE</strong>
+                        <small>Open or close the game menu</small>
+                    </div>
+
+                    <div class="pause-control-keys">
+                        <kbd>ESC</kbd>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pause-controls-footer">
+                <span>YOU'RE READY, ADVENTURER.</span>
+            </div>
         </div>
     </div>
 </section>
