@@ -136,6 +136,8 @@ cameraPanTarget: null
 }
 };
 
+
+
 let studioLaunchInProgress = false;
 const launchStudio = async () => {
   const studioOverlay = document.getElementById("studioIntroOverlay");
@@ -261,6 +263,24 @@ const showMenu = () => {
 
 const completedNPCNames = new Set();
 const npcIntroSeen = new Set();
+
+
+
+const postQuestRemarks = {
+  Luigi: "Well, that was strange... I couldn't even ask him what I wanted to.",
+  Zara: "Huh... That's a little odd.",
+  "Farmer Joe": "Never mind. Maybe I'm just overthinking it.",
+  Zed: "I really need to get better at starting conversations.",
+  Jasmine: "Why do I keep forgetting what I wanted to ask?",
+  Finn: "Something feels off around here...",
+  Erickson: "I don't know. This place gives me a weird feeling.",
+  Gino: "Well, I should probably keep moving."
+};
+let pendingQuestRewardReveal = null;
+let activeItemAcquiredToast = null;
+let itemAcquiredHideTimer = null;
+let itemAcquiredRemoveTimer = null;
+// let itemAcquiredToastRemoveTimer = null;
 
 const FIXED_NPC_NAMES = new Set(["Zed", "Finn"]);
 let originalNPCPositions = null;
@@ -1468,6 +1488,76 @@ const showToast = message => {
     toast.style.display = "none";
   }, 2200);
 };
+
+const clearItemAcquiredToast = () => {
+  clearTimeout(itemAcquiredHideTimer);
+  clearTimeout(itemAcquiredRemoveTimer);
+
+  itemAcquiredHideTimer = null;
+  itemAcquiredRemoveTimer = null;
+
+  if (activeItemAcquiredToast) {
+    activeItemAcquiredToast.remove();
+    activeItemAcquiredToast = null;
+  }
+
+  document.querySelectorAll(".item-reveal-toast").forEach(toast => {
+    toast.remove();
+  });
+};
+
+const showItemAcquiredToast = item => {
+  if (!item) return;
+
+  clearItemAcquiredToast();
+
+  const toast = document.createElement("div");
+  toast.className = "location-reveal-toast item-reveal-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+
+  const eyebrow = document.createElement("span");
+  eyebrow.className = "location-reveal-eyebrow";
+  eyebrow.textContent = "ITEM ACQUIRED";
+
+  const icon = document.createElement("div");
+  icon.className = "item-reveal-icon";
+  icon.textContent = item.icon || "✦";
+
+  const title = document.createElement("div");
+  title.className = "location-reveal-title";
+  title.textContent = item.name;
+
+  toast.append(eyebrow, icon, title);
+  document.body.appendChild(toast);
+
+  activeItemAcquiredToast = toast;
+
+  requestAnimationFrame(() => {
+    toast.classList.add("is-visible");
+  });
+
+  itemAcquiredHideTimer = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+    toast.classList.add("is-leaving");
+
+    itemAcquiredRemoveTimer = window.setTimeout(() => {
+      toast.remove();
+
+      if (activeItemAcquiredToast === toast) {
+        activeItemAcquiredToast = null;
+      }
+
+      itemAcquiredHideTimer = null;
+      itemAcquiredRemoveTimer = null;
+    }, 500);
+  }, 2400);
+};
+
+let itemAcquiredToastTimer = null;
+let itemAcquiredToastRemoveTimer = null;
+
+
 let machineGlitchTimer = null;
 
 const playMachineGlitch = (textElement, message) => {
@@ -1712,8 +1802,28 @@ const advanceNPCDialogue = () => {
     return;
   }
 
-  if (action === "showLocation") {
-    showLocationToast("UNKNOWN TOWN");
+  if (action === "postQuestRemark") {
+    const remark = postQuestRemarks[npc.name];
+
+    if (remark) {
+      openDialogue(
+        { name: "HANK" },
+        remark,
+        "hankPostQuestRemark"
+      );
+    }
+
+    return;
+  }
+
+  if (action === "hankPostQuestRemark") {
+    const rewardItem = pendingQuestRewardReveal;
+
+    pendingQuestRewardReveal = null;
+
+    if (rewardItem) {
+      showItemAcquiredToast(rewardItem);
+    }
   }
 };
 
@@ -1726,6 +1836,10 @@ const closeDialogue = (force = false) => {
       (dialogue.npc && dialogue.typing)
     )
   ) return;
+
+  if (dialogue.afterSequence === "hankPostQuestRemark") {
+    clearItemAcquiredToast();
+  }
 
   window.clearInterval(dialogue.typingTimer);
 
@@ -1745,6 +1859,7 @@ const closeDialogue = (force = false) => {
     element.hidden = true;
   }
 };
+
 const openBossIntro = () => {
   dialogue.bossIntroActive = true;
   dialogue.bossIntroIndex = 0;
@@ -1877,6 +1992,11 @@ const interact = () => {
   }
 
   if (dialogue.npc?.isWorldInteractable) {
+    advanceNPCDialogue();
+    return;
+  }
+
+  if (dialogue.npc?.name === "HANK") {
     advanceNPCDialogue();
     return;
   }
@@ -2271,8 +2391,12 @@ const completeQuest = () => {
   const requiredRounds = getRequiredRounds(npc);
 
   const npcQuestComplete = advanceNPCChallenge(npc);
+
   console.log(
-  `[QUEST PROGRESS] ${npc.name}: ${npc.roundsCompleted}/${requiredRounds}`,"Complete:",npcQuestComplete);
+    `[QUEST PROGRESS] ${npc.name}: ${npc.roundsCompleted}/${requiredRounds}`,
+    "Complete:",
+    npcQuestComplete
+  );
 
   game.score += points;
 
@@ -2311,6 +2435,8 @@ const completeQuest = () => {
 
   const rewardItem = grantQuestItem(npc.rewardItem);
 
+  pendingQuestRewardReveal = rewardItem;
+
   const allQuestsDone = areAllQuestsComplete();
 
   if (allQuestsDone) {
@@ -2328,14 +2454,6 @@ const completeQuest = () => {
     npc.by || GROUND_Y - 35,
     "#ff6f9c",
     24
-  );
-
-  const itemMessage = rewardItem
-    ? ` RECEIVED ${rewardItem.icon} ${rewardItem.name}!`
-    : "";
-
-  showToast(
-    `${npc.free} +${points} points +5 candies +1 key.${itemMessage}`
   );
 
   npc.round = null;
@@ -2358,7 +2476,11 @@ const completeQuest = () => {
 
   window.setTimeout(() => {
     if (game.mode === "play") {
-      openDialogue(npc, npc.done);
+      openDialogue(
+        npc,
+        npc.done || "Thank you for helping me!",
+        "postQuestRemark"
+      );
     }
   }, 300);
 
@@ -2372,6 +2494,7 @@ const completeQuest = () => {
     }, 2300);
   }
 };
+
 const clearQuestResult = () => {
   if (resultTimer !== null) {
     clearTimeout(resultTimer);
@@ -2890,6 +3013,8 @@ const startNewGame = () => {
 
   npcIntroSeen.clear();
   completedNPCNames.clear();
+  pendingQuestRewardReveal = null;
+clearItemAcquiredToast();
 
   game.mode = "play";
 

@@ -490,6 +490,8 @@ const drawBushes = (night = 0) => {
   });
 };
 
+
+
 const drawFlowers = (night = 0) => {
   const stem = blendColor("#3f9f3a", "#315441", night);
   const leaf = blendColor("#69c441", "#315b43", night);
