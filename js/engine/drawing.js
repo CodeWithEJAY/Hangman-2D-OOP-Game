@@ -1,4 +1,3 @@
-
 import { ctx, camera } from "./canvas.js";
 
 import {
@@ -8,7 +7,11 @@ import {
   TRUCK_X
 } from "../constants.js";
 
-import { PLATS } from "../data/world.js";
+import {
+  PLATS,
+  WORLD_INTERACTABLES
+} from "../data/world.js";
+
 import { BOSS } from "../data/npcs.js";
 
 const W = CANVAS_WIDTH;
@@ -326,7 +329,7 @@ const drawBuildings = (night = 0, sunset = 0, sunrise = 0) => {
 
 const TREE_PLACEMENTS = [
   { x: 20, scale: 0.92, type: 2 },
-  { x: 360, scale: 0.92, type: 0 },
+  { x: 450, scale: 0.92, type: 2 },
   { x: 820, scale: 1.05, type: 1 },
   { x: 1280, scale: 0.88, type: 2 },
   { x: 1800, scale: 1.08, type: 0 },
@@ -336,12 +339,11 @@ const TREE_PLACEMENTS = [
   { x: 3830, scale: 0.92, type: 1 },
   { x: 4480, scale: 1.05, type: 2 }
 ];
-
 const BUSH_PLACEMENTS = [
   { x: 50, scale: 0.78, type: 0 },
   { x: 10, scale: 0.78, type: 1 },
-  { x: 330, scale: 0.78, type: 0 },
-  { x: 425, scale: 1.05, type: 1 },
+  { x: 420, scale: 0.78, type: 1 },
+  { x: 480, scale: 0.90, type: 0 },
   { x: 790, scale: 0.90, type: 1 },
   { x: 870, scale: 0.72, type: 0 },
   { x: 1235, scale: 0.80, type: 0 },
@@ -356,8 +358,7 @@ const BUSH_PLACEMENTS = [
   { x: 3220, scale: 0.78, type: 1 },
   { x: 3790, scale: 0.75, type: 1 },
   { x: 3880, scale: 1.00, type: 0 },
-  { x: 4440, scale: 0.82, type: 0 },
-  { x: 4530, scale: 1.10, type: 1 }
+  { x: 4440, scale: 0.82, type: 0 }
 ];
 
 const FLOWER_PATCHES = [
@@ -373,77 +374,77 @@ const FLOWER_PATCHES = [
   { x: 4960, count: 2, color: 0 }
 ];
 
-const drawTrees = (night = 0) => {
-  const trunk = blendColor("#7a4a2b", "#57404a", night);
-  const trunkHighlight = blendColor("#a76a3c", "#765568", night);
+  const drawTrees = (night = 0) => {
+    const trunk = blendColor("#7a4a2b", "#57404a", night);
+    const trunkHighlight = blendColor("#a76a3c", "#765568", night);
 
-  const leafDark = blendColor("#287537", "#24483c", night);
-  const leafMid = blendColor("#3f9f3a", "#315b43", night);
-  const leafLight = blendColor("#58b847", "#42734a", night);
-  const leafHighlight = blendColor("#8be05a", "#72996a", night);
+    const leafDark = blendColor("#287537", "#24483c", night);
+    const leafMid = blendColor("#3f9f3a", "#315b43", night);
+    const leafLight = blendColor("#58b847", "#42734a", night);
+    const leafHighlight = blendColor("#8be05a", "#72996a", night);
 
-  const shadow = blendColor("#4c743d", "#293d3c", night);
+    const shadow = blendColor("#4c743d", "#293d3c", night);
 
-  TREE_PLACEMENTS.forEach(tree => {
-    const sx = px(tree.x);
+    TREE_PLACEMENTS.forEach(tree => {
+      const sx = px(tree.x);
 
-    if (sx < -120 || sx > W + 120) return;
+      if (sx < -120 || sx > W + 120) return;
 
-    ctx.save();
-    ctx.translate(sx, GY);
-    ctx.scale(tree.scale, tree.scale);
+      ctx.save();
+      ctx.translate(sx, GY);
+      ctx.scale(tree.scale, tree.scale);
 
-    rc(12, -3, 42, 4, shadow);
+      rc(12, -3, 42, 4, shadow);
 
-    rc(23, -66, 12, 66, trunk);
-    rc(26, -64, 3, 61, trunkHighlight);
+      rc(23, -66, 12, 66, trunk);
+      rc(26, -64, 3, 61, trunkHighlight);
 
-    rc(17, -64, 11, 9, trunk);
-    rc(32, -76, 14, 8, trunk);
+      rc(17, -64, 11, 9, trunk);
+      rc(32, -76, 14, 8, trunk);
 
-    if (tree.type === 0) {
-      rc(2, -94, 58, 34, leafDark);
-      rc(7, -108, 48, 34, leafMid);
-      rc(14, -121, 35, 27, leafLight);
+      if (tree.type === 0) {
+        rc(2, -94, 58, 34, leafDark);
+        rc(7, -108, 48, 34, leafMid);
+        rc(14, -121, 35, 27, leafLight);
 
-      rc(12, -113, 13, 6, leafHighlight);
-      rc(33, -116, 11, 5, leafHighlight);
+        rc(12, -113, 13, 6, leafHighlight);
+        rc(33, -116, 11, 5, leafHighlight);
 
-      rc(1, -86, 12, 8, leafMid);
-      rc(48, -91, 12, 9, leafDark);
-      rc(24, -100, 5, 4, leafDark);
-    }
+        rc(1, -86, 12, 8, leafMid);
+        rc(48, -91, 12, 9, leafDark);
+        rc(24, -100, 5, 4, leafDark);
+      }
 
-    if (tree.type === 1) {
-      rc(25, -132, 10, 21, leafDark);
+      if (tree.type === 1) {
+        rc(25, -132, 10, 21, leafDark);
 
-      rc(18, -117, 25, 22, leafMid);
-      rc(11, -100, 39, 23, leafDark);
-      rc(4, -81, 53, 21, leafMid);
+        rc(18, -117, 25, 22, leafMid);
+        rc(11, -100, 39, 23, leafDark);
+        rc(4, -81, 53, 21, leafMid);
 
-      rc(21, -126, 7, 7, leafHighlight);
-      rc(17, -110, 9, 5, leafHighlight);
-      rc(34, -96, 8, 5, leafHighlight);
-      rc(12, -78, 12, 5, leafLight);
-    }
+        rc(21, -126, 7, 7, leafHighlight);
+        rc(17, -110, 9, 5, leafHighlight);
+        rc(34, -96, 8, 5, leafHighlight);
+        rc(12, -78, 12, 5, leafLight);
+      }
 
-    if (tree.type === 2) {
-      rc(2, -96, 58, 36, leafDark);
-      rc(7, -112, 48, 32, leafMid);
-      rc(16, -127, 30, 26, leafLight);
+      if (tree.type === 2) {
+        rc(2, -96, 58, 36, leafDark);
+        rc(7, -112, 48, 32, leafMid);
+        rc(16, -127, 30, 26, leafLight);
 
-      rc(-2, -89, 15, 15, leafMid);
-      rc(47, -91, 15, 15, leafDark);
+        rc(-2, -89, 15, 15, leafMid);
+        rc(47, -91, 15, 15, leafDark);
 
-      rc(14, -119, 12, 6, leafHighlight);
-      rc(36, -111, 10, 5, leafHighlight);
-      rc(5, -96, 9, 5, leafHighlight);
-      rc(45, -99, 7, 5, leafMid);
-    }
+        rc(14, -119, 12, 6, leafHighlight);
+        rc(36, -111, 10, 5, leafHighlight);
+        rc(5, -96, 9, 5, leafHighlight);
+        rc(45, -99, 7, 5, leafMid);
+      }
 
-    ctx.restore();
-  });
-};
+      ctx.restore();
+    });
+  };
 
 const drawBushes = (night = 0) => {
   const dark = blendColor("#328638", "#24483c", night);
@@ -626,6 +627,8 @@ const drawStreetLights = (
   const frame = blendColor("#514b55", "#33334a", night);
 
   for (let i = firstLamp; i < firstLamp + 4; i++) {
+    if (i === 0) continue;
+
     const worldX = i * 620 + 300;
     const sx = px(worldX);
 
@@ -683,7 +686,6 @@ const drawStreetLights = (
     }
   }
 };
-
 const drawBreezeGrass = (time, night = 0) => {
   const dark = blendColor("#46983d", "#315441", night);
   const mid = blendColor("#62b94b", "#477b52", night);
@@ -1168,6 +1170,542 @@ const drawCoins = (coins, time) => {
     rc(sx - 8, y - 7, 16, 14, color);
     rc(sx - 4, y - 7, 3, 14, "#fff");
     rc(sx - 8, y - 7, 16, 3, "rgba(255,255,255,.45)");
+  });
+};
+
+const drawInteractionPrompt = (
+  screenX,
+  screenY,
+  label,
+  time,
+  night = 0
+) => {
+  const bob = Math.round(Math.sin(time * 4) * 1);
+  const promptText = `TO ${label}`;
+
+  ctx.save();
+
+  ctx.font = 'bold 10px "Pixelify Sans", monospace';
+
+  const textWidth = Math.ceil(
+    ctx.measureText(promptText).width
+  );
+
+  const keyWidth = 18;
+  const gap = 6;
+  const padding = 8;
+  const width = padding * 2 + keyWidth + gap + textWidth;
+  const height = 25;
+
+  const canvasWidth = ctx.canvas?.width || W;
+  const canvasHeight = ctx.canvas?.height || H;
+
+  const left = Math.max(
+    4,
+    Math.min(
+      Math.round(screenX - width / 2),
+      canvasWidth - width - 4
+    )
+  );
+
+  const top = Math.max(
+    4,
+    Math.min(
+      Math.round(screenY + bob),
+      canvasHeight - height - 4
+    )
+  );
+
+  const navy = blendColor("#24396f", "#353b5e", night);
+  const white = blendColor("#ffffff", "#e2dce4", night);
+
+  rc(left + 2, top + 3, width, height, "rgba(20, 27, 52, 0.3)");
+  rc(left, top, width, height, navy);
+  rc(left + 2, top + 2, width - 4, height - 4, white);
+
+  rc(left + 5, top + 4, keyWidth, 17, navy);
+
+  ctx.font = 'bold 10px "Pixelify Sans", monospace';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#ffffff";
+
+  ctx.fillText(
+    "E",
+    left + 5 + keyWidth / 2,
+    top + 12.5
+  );
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = navy;
+
+  ctx.fillText(
+    promptText,
+    left + 5 + keyWidth + gap,
+    top + 12.5
+  );
+
+  ctx.restore();
+};
+const drawSignpost = (worldX, time, night, showPrompt) => {
+  const sx = px(worldX);
+
+  if (sx < -120 || sx > W + 120) return;
+
+  const woodDark = blendColor("#68432e", "#51404b", night);
+  const wood = blendColor("#7a4a2b", "#57404a", night);
+  const woodMid = blendColor("#93603a", "#70516a", night);
+  const woodLight = blendColor("#a76a3c", "#765568", night);
+  const woodHighlight = blendColor("#c18a50", "#92718a", night);
+  const grain = blendColor("#815333", "#625067", night);
+  const textColor = blendColor("#60452e", "#51445c", night);
+
+  rc(sx - 13, GY - 3, 28, 4, woodDark);
+
+  rc(sx - 5, GY - 81, 12, 81, wood);
+  rc(sx - 3, GY - 79, 4, 76, woodLight);
+  rc(sx + 2, GY - 78, 2, 73, woodDark);
+
+  rc(sx - 8, GY - 82, 17, 4, woodDark);
+  rc(sx - 6, GY - 85, 13, 4, woodLight);
+  rc(sx - 3, GY - 86, 7, 2, woodHighlight);
+
+  rc(sx - 8, GY - 65, 17, 4, woodDark);
+  rc(sx - 6, GY - 64, 13, 2, woodLight);
+
+  const drawArrowBoard = (
+    boardX,
+    boardY,
+    boardWidth,
+    boardHeight,
+    direction,
+    label
+  ) => {
+    const tipWidth = 9;
+    const bodyWidth = boardWidth - tipWidth;
+
+    const bodyX = direction === "right"
+      ? boardX
+      : boardX + tipWidth;
+
+    const tipX = direction === "right"
+      ? boardX + bodyWidth
+      : boardX;
+
+    const shadowY = boardY + 2;
+
+    rc(bodyX + 2, shadowY, bodyWidth - 1, boardHeight, woodDark);
+
+    if (direction === "right") {
+      rc(tipX, shadowY + 4, 4, boardHeight - 8, woodDark);
+      rc(tipX + 3, shadowY + 7, 4, boardHeight - 14, woodDark);
+      rc(tipX + 6, shadowY + 9, 3, boardHeight - 18, woodDark);
+    } else {
+      rc(tipX + 5, shadowY + 4, 4, boardHeight - 8, woodDark);
+      rc(tipX + 2, shadowY + 7, 4, boardHeight - 14, woodDark);
+      rc(tipX, shadowY + 9, 3, boardHeight - 18, woodDark);
+    }
+
+    rc(bodyX, boardY + 1, bodyWidth, boardHeight - 2, wood);
+    rc(bodyX + 2, boardY + 2, bodyWidth - 5, boardHeight - 4, woodMid);
+
+    if (direction === "right") {
+      rc(tipX, boardY + 5, 4, boardHeight - 10, wood);
+      rc(tipX + 3, boardY + 8, 4, boardHeight - 16, woodMid);
+      rc(tipX + 6, boardY + 10, 3, boardHeight - 20, woodMid);
+    } else {
+      rc(tipX + 5, boardY + 5, 4, boardHeight - 10, wood);
+      rc(tipX + 2, boardY + 8, 4, boardHeight - 16, woodMid);
+      rc(tipX, boardY + 10, 3, boardHeight - 20, woodMid);
+    }
+
+    rc(bodyX + 4, boardY + 3, bodyWidth - 11, 2, woodLight);
+    rc(bodyX + 7, boardY + 5, bodyWidth - 18, 1, woodHighlight);
+
+    rc(bodyX + 9, boardY + boardHeight - 5, bodyWidth - 20, 1, grain);
+    rc(bodyX + 17, boardY + boardHeight - 8, 11, 1, woodDark);
+
+    rc(bodyX + 12, boardY + 10, 3, 1, woodLight);
+    rc(bodyX + bodyWidth - 17, boardY + 7, 5, 1, grain);
+
+    const textX = direction === "right"
+      ? bodyX + bodyWidth / 2 - 3
+      : bodyX + bodyWidth / 2 + 2;
+
+    ctx.save();
+
+    ctx.font = 'bold 8px "Pixelify Sans", monospace';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = textColor;
+
+    ctx.fillText(
+      label,
+      textX,
+      boardY + boardHeight / 2 + 2
+    );
+
+    ctx.restore();
+
+    rc(bodyX + 5, boardY + 5, 2, 2, woodHighlight);
+    rc(bodyX + bodyWidth - 8, boardY + 5, 2, 2, woodLight);
+  };
+
+  drawArrowBoard(
+    sx - 39,
+    GY - 100,
+    68,
+    24,
+    "right",
+    "VILLAGE"
+  );
+
+  drawArrowBoard(
+    sx - 29,
+    GY - 68,
+    58,
+    21,
+    "left",
+    "WOODS"
+  );
+
+  rc(sx - 4, GY - 95, 2, 2, woodHighlight);
+  rc(sx + 19, GY - 62, 2, 2, woodLight);
+
+  rc(sx - 7, GY - 49, 3, 13, woodDark);
+  rc(sx - 5, GY - 43, 2, 7, woodHighlight);
+  rc(sx + 3, GY - 35, 2, 11, grain);
+
+  rc(sx - 2, GY - 20, 3, 9, woodMid);
+  rc(sx + 1, GY - 14, 3, 5, woodLight);
+
+  if (showPrompt) {
+    drawInteractionPrompt(
+      sx,
+      GY - 119,
+      "READ",
+      time,
+      night
+    );
+  }
+};
+
+const drawCampfire = (
+  worldX,
+  time,
+  night,
+  campfireUsed,
+  showPrompt
+) => {
+  const sx = px(worldX);
+
+  if (sx < -120 || sx > W + 120) return;
+
+  const stone = blendColor("#8c919e", "#51516b", night);
+  const stoneLight = blendColor("#b5b7b9", "#79738b", night);
+  const wood = blendColor("#80523a", "#55475c", night);
+  const woodLight = blendColor("#b47a4b", "#79617a", night);
+
+  if (!campfireUsed) {
+    const glow = ctx.createRadialGradient(
+      sx,
+      GY - 17,
+      2,
+      sx,
+      GY - 17,
+      85
+    );
+
+    glow.addColorStop(
+      0,
+      `rgba(255, 176, 91, ${0.12 + night * 0.13})`
+    );
+
+    glow.addColorStop(
+      0.45,
+      `rgba(244, 135, 76, ${0.06 + night * 0.07})`
+    );
+
+    glow.addColorStop(1, "rgba(244, 135, 76, 0)");
+
+    ctx.save();
+    ctx.fillStyle = glow;
+    ctx.fillRect(sx - 85, GY - 100, 170, 100);
+    ctx.restore();
+  }
+
+  rc(sx - 32, GY - 4, 64, 4, stone);
+
+  rc(sx - 27, GY - 10, 10, 7, stoneLight);
+  rc(sx - 15, GY - 13, 11, 8, stone);
+  rc(sx - 3, GY - 14, 11, 8, stoneLight);
+  rc(sx + 11, GY - 11, 12, 7, stone);
+  rc(sx + 24, GY - 7, 9, 5, stoneLight);
+
+  rc(sx - 21, GY - 7, 42, 5, wood);
+  rc(sx - 18, GY - 10, 36, 4, woodLight);
+  rc(sx - 19, GY - 12, 38, 4, wood);
+  rc(sx - 15, GY - 13, 30, 2, woodLight);
+
+  if (!campfireUsed) {
+    const flicker = Math.round(Math.sin(time * 8) * 1);
+    const innerFlicker = Math.round(Math.sin(time * 11 + 1) * 1);
+
+    const orange = blendColor("#e76b38", "#a45d55", night);
+    const gold = blendColor("#ffad42", "#ca9366", night);
+    const yellow = blendColor("#ffe28a", "#d8b77e", night);
+
+    rc(sx - 10, GY - 14, 20, 10, orange);
+    rc(sx - 7, GY - 19 + flicker, 14, 9, gold);
+    rc(sx - 4, GY - 25 + flicker, 8, 9, yellow);
+    rc(sx - 2, GY - 18 + innerFlicker, 4, 9, "#fff0bc");
+
+    rc(sx - 9, GY - 15, 3, 4, "#ffd166");
+    rc(sx + 6, GY - 17 + flicker, 3, 4, "#ff9a50");
+  } else {
+    rc(sx - 11, GY - 13, 22, 5, "#69616a");
+    rc(sx - 6, GY - 16, 13, 4, "#918080");
+    rc(sx - 3, GY - 10, 7, 3, "#b17d5c");
+
+    const smokeAlpha = 0.22 + Math.sin(time * 1.5) * 0.04;
+
+    ctx.save();
+    ctx.globalAlpha = smokeAlpha;
+
+    rc(sx - 2, GY - 25, 4, 3, "#c5bac0");
+    rc(sx + 2, GY - 32, 5, 3, "#a9a3b2");
+    rc(sx - 4, GY - 38, 4, 3, "#b9b0ba");
+
+    ctx.restore();
+  }
+
+  if (showPrompt) {
+    drawInteractionPrompt(
+      sx,
+      GY - 55,
+      campfireUsed ? "CHECK" : "REST",
+      time,
+      night
+    );
+  }
+};
+
+const drawStoneMarker = (
+  worldX,
+  time,
+  night,
+  showPrompt
+) => {
+  const sx = px(worldX);
+
+  if (sx < -100 || sx > W + 100) return;
+
+  const stone = blendColor("#8994a8", "#51516e", night);
+  const stoneLight = blendColor("#b3c0d5", "#77708c", night);
+  const stoneDark = blendColor("#65748b", "#41435d", night);
+  const carving = blendColor("#59677d", "#41435d", night);
+
+  rc(sx - 30, GY - 4, 60, 4, stoneDark);
+  rc(sx - 24, GY - 8, 48, 5, stone);
+
+  rc(sx - 17, GY - 44, 34, 38, stoneDark);
+  rc(sx - 14, GY - 48, 28, 9, stone);
+  rc(sx - 11, GY - 51, 22, 6, stoneLight);
+
+  rc(sx - 13, GY - 39, 26, 29, stone);
+  rc(sx - 9, GY - 45, 3, 30, stoneLight);
+  rc(sx + 7, GY - 38, 3, 26, stoneDark);
+
+  rc(sx - 5, GY - 39, 2, 13, carving);
+  rc(sx + 2, GY - 37, 2, 11, carving);
+  rc(sx - 4, GY - 28, 10, 2, carving);
+  rc(sx - 2, GY - 22, 6, 2, carving);
+  rc(sx - 7, GY - 17, 12, 2, carving);
+
+  rc(sx - 15, GY - 34, 3, 2, stoneLight);
+  rc(sx + 12, GY - 30, 3, 2, stoneLight);
+
+  rc(sx - 23, GY - 5, 8, 3, stoneLight);
+  rc(sx + 16, GY - 5, 9, 3, stoneLight);
+
+  rc(sx - 27, GY - 3, 3, 3, blendColor("#4b9c42", "#315b47", night));
+  rc(sx + 25, GY - 3, 3, 3, blendColor("#4b9c42", "#315b47", night));
+
+  if (showPrompt) {
+    drawInteractionPrompt(
+      sx,
+      GY - 73,
+      "READ",
+      time,
+      night
+    );
+  }
+};
+const drawClockworkBird = (
+  worldX,
+  time,
+  night,
+  showPrompt,
+  variant = 0,
+  surfaceY = GY
+) => {
+  const sx = px(worldX);
+
+  if (sx < -100 || sx > W + 100) return;
+
+  const body = blendColor("#a87950", "#66546a", night);
+  const bodyLight = blendColor("#d6ad72", "#927b91", night);
+  const bodyDark = blendColor("#71503c", "#49445e", night);
+  const metal = blendColor("#b8c4d6", "#777b91", night);
+  const metalLight = blendColor("#e1e8e8", "#a1a0b2", night);
+
+  const accentColors = [
+    "#78b9b0",
+    "#d6a45f",
+    "#a992cf",
+    "#d28c83"
+  ];
+
+  const wingColor = blendColor(
+    accentColors[variant % accentColors.length],
+    "#77708c",
+    night
+  );
+
+  const shadow = blendColor("#4c743d", "#293d3c", night);
+
+  const wingMovement = Math.round(
+    Math.sin(time * 2.5 + variant) * 1
+  );
+
+  const blink = Math.sin(time * 1.4 + variant * 2) > 0.97;
+
+  rc(sx - 17, surfaceY - 3, 34, 3, shadow);
+
+  rc(sx - 10, surfaceY - 5, 3, 5, bodyDark);
+  rc(sx + 5, surfaceY - 5, 3, 5, bodyDark);
+
+  rc(sx - 11, surfaceY - 2, 5, 2, metal);
+  rc(sx + 4, surfaceY - 2, 5, 2, metal);
+
+  rc(sx - 11, surfaceY - 15, 22, 10, bodyDark);
+  rc(sx - 9, surfaceY - 16, 18, 9, body);
+  rc(sx - 7, surfaceY - 15, 13, 5, bodyLight);
+
+  rc(
+    sx - 6,
+    surfaceY - 16 - wingMovement,
+    12,
+    7,
+    wingColor
+  );
+
+  rc(sx - 4, surfaceY - 15 - wingMovement, 7, 2, bodyLight);
+  rc(sx - 2, surfaceY - 12 - wingMovement, 5, 2, bodyDark);
+
+  rc(sx - 14, surfaceY - 13, 5, 4, bodyDark);
+  rc(sx - 16, surfaceY - 15, 4, 3, metal);
+
+  rc(sx + 5, surfaceY - 19, 10, 9, bodyDark);
+  rc(sx + 7, surfaceY - 21, 7, 8, bodyLight);
+  rc(sx + 9, surfaceY - 20, 5, 6, body);
+
+  rc(sx + 14, surfaceY - 17, 6, 3, "#d99a55");
+  rc(sx + 17, surfaceY - 18, 3, 2, "#e9bc70");
+
+  rc(sx + 11, surfaceY - 18, 2, 2, "#25304e");
+
+  if (blink) {
+    rc(sx + 11, surfaceY - 18, 2, 1, "#e4c88e");
+  }
+
+  rc(sx - 3, surfaceY - 21, 6, 4, metal);
+  rc(sx - 2, surfaceY - 20, 4, 2, metalLight);
+
+  rc(sx - 1, surfaceY - 24, 3, 5, bodyDark);
+  rc(sx - 5, surfaceY - 23, 4, 3, metal);
+  rc(sx + 2, surfaceY - 23, 4, 3, metal);
+
+  rc(sx + 1, surfaceY - 23, 2, 2, "#ffd166");
+
+  if (showPrompt) {
+    drawInteractionPrompt(
+      sx,
+      surfaceY - 53,
+      "INSPECT",
+      time,
+      night
+    );
+  }
+};
+const drawWorldInteractables = (
+  time = 0,
+  night = 0,
+  playerX = null,
+  campfireUsed = false,
+  interactionsEnabled = true
+) => {
+  const canInteract = object => {
+    if (!interactionsEnabled || playerX === null) {
+      return false;
+    }
+
+    return Math.abs(playerX - object.x) <= object.range;
+  };
+
+  const sign = WORLD_INTERACTABLES.find(
+    object => object.id === "village-signpost"
+  );
+
+  const campfire = WORLD_INTERACTABLES.find(
+    object => object.id === "roadside-campfire"
+  );
+
+  const markers = WORLD_INTERACTABLES.filter(
+    object => object.id.startsWith("old-stone-marker")
+  );
+
+  const birds = WORLD_INTERACTABLES.filter(
+    object => object.id.startsWith("clockwork-bird")
+  );
+
+  if (sign) {
+    drawSignpost(
+      sign.x,
+      time,
+      night,
+      canInteract(sign)
+    );
+  }
+
+  if (campfire) {
+    drawCampfire(
+      campfire.x,
+      time,
+      night,
+      campfireUsed,
+      canInteract(campfire)
+    );
+  }
+
+  markers.forEach(marker => {
+    drawStoneMarker(
+      marker.x,
+      time,
+      night,
+      canInteract(marker)
+    );
+  });
+
+  birds.forEach((bird, index) => {
+    drawClockworkBird(
+      bird.x,
+      time,
+      night,
+      canInteract(bird),
+      index,
+      bird.surfaceY ?? GY
+    );
   });
 };
 
@@ -1867,12 +2405,14 @@ const drawNPCDecorations = (
 };
 
 
-
 export const drawEnvironment = ({
   coins = [],
   time = 0,
   night = 0,
-  bossAwakening = 0
+  bossAwakening = 0,
+  playerX = null,
+  campfireUsed = false,
+  interactionsEnabled = true
 } = {}) => {
   const cycle = getDayCycle(time);
 
@@ -1934,6 +2474,15 @@ export const drawEnvironment = ({
 
   drawPlatforms();
   drawPlatformDecorations(currentNight);
+
+  drawWorldInteractables(
+    time,
+    currentNight,
+    playerX,
+    campfireUsed,
+    interactionsEnabled
+  );
+
   drawTruck(currentNight);
   drawCoins(coins, time);
 
@@ -1974,4 +2523,4 @@ export const drawEnvironment = ({
   );
 
   ctx.textAlign = "left";
-}; 
+};

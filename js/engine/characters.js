@@ -482,6 +482,74 @@ const drawRobotGlitch = (sx, y, time, progress) => {
   ctx.restore();
 };
 
+const drawInteractionPrompt = (screenX, screenY, label) => {
+  const promptText = `TO ${label}`;
+
+  ctx.save();
+
+  ctx.font = 'bold 10px "Pixelify Sans", monospace';
+
+  const textWidth = Math.ceil(
+    ctx.measureText(promptText).width
+  );
+
+  const keyWidth = 18;
+  const gap = 6;
+  const padding = 8;
+  const width = padding * 2 + keyWidth + gap + textWidth;
+  const height = 25;
+
+  const canvasWidth = ctx.canvas?.width || 1024;
+  const canvasHeight = ctx.canvas?.height || 768;
+
+  const left = Math.max(
+    4,
+    Math.min(
+      Math.round(screenX - width / 2),
+      canvasWidth - width - 4
+    )
+  );
+
+  const top = Math.max(
+    4,
+    Math.min(
+      Math.round(screenY),
+      canvasHeight - height - 4
+    )
+  );
+
+  const navy = "#24396f";
+  const white = "#ffffff";
+
+  rc(left + 2, top + 3, width, height, "rgba(20, 27, 52, 0.3)");
+  rc(left, top, width, height, navy);
+  rc(left + 2, top + 2, width - 4, height - 4, white);
+
+  rc(left + 5, top + 4, keyWidth, 17, navy);
+
+  ctx.font = 'bold 10px "Pixelify Sans", monospace';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = white;
+
+  ctx.fillText(
+    "E",
+    left + 5 + keyWidth / 2,
+    top + 12.5
+  );
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = navy;
+
+  ctx.fillText(
+    promptText,
+    left + 5 + keyWidth + gap,
+    top + 12.5
+  );
+
+  ctx.restore();
+};
+
 export const drawNPC = (
   npc,
   playerX,
@@ -584,19 +652,15 @@ export const drawNPC = (
   ctx.fillText(npc.name, sx, y - 124);
 
   if (mode === "play" && distance < 80 && !dialogueOpen) {
-    rc(sx - 34, y - 158, 68, 22, "#fff");
-
-    ctx.strokeStyle = "#16257a";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(sx - 33, y - 157, 66, 20);
-
-    ctx.fillStyle = "#16257a";
-    ctx.fillText("E · Talk", sx, y - 142);
+    drawInteractionPrompt(
+      sx,
+      y - 158,
+      "TALK"
+    );
   }
 
   ctx.textAlign = "left";
 };
-
 export const drawNPCs = (
   player,
   mode = "play",
@@ -697,15 +761,11 @@ export const drawBoss = (
     distance < 115 &&
     !dialogueOpen
   ) {
-    rc(sx - 48, y - 270, 96, 24, "#ffffff");
-
-    ctx.strokeStyle = "#16257a";
-    ctx.lineWidth = 3;
-    ctx.strokeRect(sx - 47, y - 269, 94, 22);
-
-    ctx.font = '700 13px "Pixelify Sans", monospace';
-    ctx.fillStyle = "#16257a";
-    ctx.fillText("E · Challenge", sx, y - 254);
+    drawInteractionPrompt(
+      sx,
+      y - 270,
+      "CHALLENGE"
+    );
   }
 
   ctx.textAlign = "left";

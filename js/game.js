@@ -16,7 +16,10 @@ import {
 } from "./constants.js";
 
 import { NPCS, BOSS } from "./data/npcs.js";
-import { PLATS } from "./data/world.js";
+import {
+  PLATS,
+  WORLD_INTERACTABLES
+} from "./data/world.js";
 
 import { Round } from "./logic/round.js";
 import { calculateQuestScore } from "./logic/scoring.js";
@@ -340,6 +343,7 @@ const randomizeNPCPositions = () => {
 
 let inventoryExpanded = false;
 let inventoryModalKeyHandler = null;
+let campfireUsed = false;
 
 const hasQuestItem = npc => {
   const requirements = npc.requiresItems || [];
@@ -1645,39 +1649,7 @@ const say = (element, message) => {
 
   updateInstruction();
 };
-const PLAYER_DIALOGUE_LINES = [
-  "I should keep moving.",
-  "I wonder what happened here.",
-  "This place is stranger than I expected.",
-  "I hope I'm getting closer to finding a way out.",
-  "Better stay alert. I don't know what's waiting ahead.",
-  "I should check my belongings before moving on."
-];
 
-
-const openPlayerDialogue = () => {
-  if (
-    game.mode !== "play" ||
-    !game.player ||
-    dialogue.npc ||
-    dialogue.typing ||
-    dialogue.bossIntroActive ||
-    isIntroDialogueActive() ||
-    inventoryExpanded
-  ) return;
-
-  const line = PLAYER_DIALOGUE_LINES[
-    Math.floor(Math.random() * PLAYER_DIALOGUE_LINES.length)
-  ];
-
-  openDialogue(
-    {
-      name: "HANK",
-      x: game.player.x
-    },
-    [line]
-  );
-};
 const openDialogue = (npc, messages, afterSequence = "close") => {
   const element = getElement("dlg");
   if (!element) return;
@@ -1737,6 +1709,11 @@ const advanceNPCDialogue = () => {
 
   if (action === "startQuest") {
     startQuest(npc);
+    return;
+  }
+
+  if (action === "showLocation") {
+    showLocationToast("UNKNOWN TOWN");
   }
 };
 
@@ -1806,6 +1783,63 @@ const advanceBossIntro = () => {
   startBossQuest();
 };
 
+const getNearestWorldInteractable = () => {
+  if (!game.player) return null;
+
+  const playerCenter =
+    game.player.x + game.player.width / 2;
+
+  let nearest = null;
+  let nearestDistance = Infinity;
+
+  WORLD_INTERACTABLES.forEach(object => {
+    const distance = Math.abs(playerCenter - object.x);
+
+    if (
+      distance <= object.range &&
+      distance < nearestDistance
+    ) {
+      nearest = object;
+      nearestDistance = distance;
+    }
+  });
+
+  return nearest;
+};
+
+const openWorldInteractableDialogue = object => {
+  let messages = object.dialogue;
+
+  if (object.id === "roadside-campfire") {
+    if (campfireUsed) {
+      messages = object.usedDialogue;
+    } else if (game.hearts < INITIAL_HEARTS) {
+      game.hearts = Math.min(
+        INITIAL_HEARTS,
+        game.hearts + 1
+      );
+
+      campfireUsed = true;
+      messages = object.restDialogue;
+
+      showToast("CAMPFIRE REST · +1 HEART");
+      updateHUD();
+    } else {
+      messages = object.fullHealthDialogue;
+    }
+  }
+
+  openDialogue(
+    {
+      name: "HANK",
+      x: object.x,
+      isWorldInteractable: true
+    },
+    messages,
+    "close"
+  );
+};
+
 const getNearestNPC = () => {
   if (!game.player) return null;
 
@@ -1842,7 +1876,42 @@ const interact = () => {
     return;
   }
 
+  if (dialogue.npc?.isWorldInteractable) {
+    advanceNPCDialogue();
+    return;
+  }
+
   const npc = getNearestNPC();
+  const interactable = getNearestWorldInteractable();
+
+  const playerCenter = game.player
+    ? game.player.x + game.player.width / 2
+    : 0;
+
+  const npcDistance = npc
+    ? Math.abs(playerCenter - npc.x)
+    : Infinity;
+
+  const objectDistance = interactable
+    ? Math.abs(playerCenter - interactable.x)
+    : Infinity;
+
+  const useWorldObject =
+    interactable && objectDistance < npcDistance;
+
+  if (npc && dialogue.npc === npc && !useWorldObject) {
+    advanceNPCDialogue();
+    return;
+  }
+
+  if (dialogue.npc) {
+    closeDialogue(true);
+  }
+
+  if (useWorldObject) {
+    openWorldInteractableDialogue(interactable);
+    return;
+  }
 
   if (!npc) {
     closeDialogue();
@@ -1853,15 +1922,6 @@ const interact = () => {
   if (npc === BOSS) {
     openBossIntro();
     return;
-  }
-
-  if (dialogue.npc === npc) {
-    advanceNPCDialogue();
-    return;
-  }
-
-  if (dialogue.npc) {
-    closeDialogue(true);
   }
 
   const isCompleted =
@@ -2646,6 +2706,7 @@ const startTutorial = () => {
 
 let openingTransitionTimers = [];
 let openingTransitionOverlay = null;
+let openingLocationToast = null;
 
 const clearOpeningTransition = () => {
   openingTransitionTimers.forEach(timer => {
@@ -2659,6 +2720,11 @@ const clearOpeningTransition = () => {
     openingTransitionOverlay = null;
   }
 
+  if (openingLocationToast) {
+    openingLocationToast.remove();
+    openingLocationToast = null;
+  }
+
   const canvas = document.querySelector("canvas");
 
   if (canvas) {
@@ -2667,6 +2733,52 @@ const clearOpeningTransition = () => {
 
   delete document.body.dataset.introDialogue;
   delete document.body.dataset.introDialogueReady;
+};
+
+const showLocationToast = locationName => {
+  const toast = document.createElement("div");
+
+  toast.className = "location-reveal-toast";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+
+  const eyebrow = document.createElement("span");
+  eyebrow.className = "location-reveal-eyebrow";
+  eyebrow.textContent = "NEW LOCATION";
+
+  const title = document.createElement("strong");
+  title.className = "location-reveal-title";
+  title.textContent = locationName;
+
+  const line = document.createElement("span");
+  line.className = "location-reveal-line";
+
+  toast.append(eyebrow, title, line);
+  document.body.appendChild(toast);
+
+  openingLocationToast = toast;
+
+  window.requestAnimationFrame(() => {
+    if (openingLocationToast === toast) {
+      toast.classList.add("is-visible");
+    }
+  });
+
+  openingTransitionTimers.push(
+    window.setTimeout(() => {
+      toast.classList.remove("is-visible");
+      toast.classList.add("is-leaving");
+    }, 1450)
+  );
+
+  openingTransitionTimers.push(
+    window.setTimeout(() => {
+      if (openingLocationToast === toast) {
+        toast.remove();
+        openingLocationToast = null;
+      }
+    }, 1950)
+  );
 };
 
 const startOpeningSequence = () => {
@@ -2723,7 +2835,7 @@ const startOpeningSequence = () => {
           "Strange. I've heard stories about places that appear out of nowhere, but I never believed them.",
           "Well, I'm lost now. Guess I'd better find someone who can point me in the right direction."
         ],
-        "close"
+        "showLocation"
       );
 
       document.body.dataset.introDialogueReady = "true";
@@ -3218,6 +3330,8 @@ const finishIntroDialogue = () => {
   delete document.body.dataset.introDialogueReady;
 
   setVisible("pauseBtn", true);
+
+  showLocationToast("UNKNOWN TOWN");
 };
 
 const advanceIntroDialogue = () => {
@@ -3552,7 +3666,13 @@ const renderGame = time => {
   drawEnvironment({
     coins: game.coinPickups,
     time: time / 1000,
-    bossAwakening
+    bossAwakening,
+    playerX: game.player
+      ? game.player.x + game.player.width / 2
+      : null,
+    campfireUsed,
+    interactionsEnabled:
+      game.mode === "play" && !dialogue.npc
   });
 
   drawCaptives(time / 1000);
@@ -3567,12 +3687,12 @@ const renderGame = time => {
     dialogue.npc === BOSS && dialogue.typing
   );
 
-if (game.player) {
-  drawPlayer(
-    game.player,
-    dialogue.typing && dialogue.npc?.name === "HANK"
-  );
-}
+  if (game.player) {
+    drawPlayer(
+      game.player,
+      dialogue.typing && dialogue.npc?.name === "HANK"
+    );
+  }
 
   drawFX();
 };
@@ -3591,6 +3711,45 @@ const gameLoop = time => {
 };
 /* ---------- EVENT CONNECTION ---------- */
 const connectEvents = () => {
+  const closeControlsModal = () => {
+    const modal = getElement("pauseControlsModal");
+    const toggle = getElement("pauseControlsToggle");
+
+    if (!modal || modal.hidden) return;
+
+    modal.hidden = true;
+
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.focus();
+  };
+
+  const openControlsModal = () => {
+    const modal = getElement("pauseControlsModal");
+    const closeButton = getElement("pauseControlsClose");
+    const toggle = getElement("pauseControlsToggle");
+
+    if (!modal || !toggle) return;
+
+    modal.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+
+    closeButton?.focus();
+  };
+
+  window.addEventListener("keydown", event => {
+    const modal = getElement("pauseControlsModal");
+
+    if (
+      event.key === "Escape" &&
+      modal &&
+      !modal.hidden
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeControlsModal();
+    }
+  }, true);
+
   document.addEventListener("gameaction", event => {
     handleAction(event.detail.action);
   });
@@ -3614,41 +3773,6 @@ const connectEvents = () => {
       ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName)
     ) return;
 
-    const isHankSpeaking = dialogue.npc?.name === "HANK";
-
-    if (
-      isHankSpeaking &&
-      (
-        event.code === "KeyT" ||
-        event.code === "Escape"
-      )
-    ) {
-      if (event.repeat) return;
-
-      event.preventDefault();
-      event.stopImmediatePropagation();
-
-      closeDialogue();
-      return;
-    }
-
-    if (event.code === "KeyT" && !event.repeat) {
-      if (
-        game.mode !== "play" ||
-        dialogue.npc ||
-        dialogue.typing ||
-        dialogue.bossIntroActive ||
-        isIntroDialogueActive() ||
-        inventoryExpanded
-      ) return;
-
-      event.preventDefault();
-      event.stopImmediatePropagation();
-
-      openPlayerDialogue();
-      return;
-    }
-
     if (event.code === "KeyB" && !event.repeat) {
       if (
         game.mode !== "play" ||
@@ -3667,6 +3791,35 @@ const connectEvents = () => {
   }, true);
 
   document.addEventListener("click", event => {
+    const controlsButton = event.target.closest(
+      "#pauseControlsToggle"
+    );
+
+    if (controlsButton) {
+      event.preventDefault();
+      openControlsModal();
+      return;
+    }
+
+    const closeButton = event.target.closest(
+      "#pauseControlsClose"
+    );
+
+    if (closeButton) {
+      closeControlsModal();
+      return;
+    }
+
+    const controlsModal = getElement("pauseControlsModal");
+
+    if (
+      controlsModal &&
+      event.target === controlsModal
+    ) {
+      closeControlsModal();
+      return;
+    }
+
     const studioButton = event.target.closest(
       "#studioIntroOverlay .studio-intro-launch"
     );

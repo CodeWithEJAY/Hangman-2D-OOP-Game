@@ -21,3 +21,95 @@ export const PLATS = [
   { x: 4900, y: 250, w: 140 },
   { x: 5150, y: 250, w: 75 }
 ];
+
+export const WORLD_INTERACTABLES = [
+  {
+    id: "village-signpost",
+    x: 380,
+    range: 92,
+    dialogue: [
+      "A wooden sign. The paint is almost completely worn away.",
+      "VILLAGE TO THE RIGHT. WOODS TO THE LEFT.",
+      "Well, at least I know which way to go."
+    ]
+  },
+  {
+    id: "roadside-campfire",
+    x: 3300,
+    range: 100,
+    dialogue: [
+      "Someone made a camp here. The fire is still warm.",
+      "I wonder who stayed here before me."
+    ],
+    restDialogue: [
+      "Maybe I should take a moment to catch my breath.",
+      "That feels better. I should be ready to keep going."
+    ],
+    fullHealthDialogue: [
+      "The fire is warm, but I don't need to rest right now."
+    ],
+    usedDialogue: [
+      "The fire has burned down. I've already rested here."
+    ]
+  },
+  {
+    id: "old-stone-marker",
+    x: 2650,
+    range: 90,
+    dialogue: [
+      "There's an old stone marker here.",
+      "Some names have been carved into its surface. Others have almost disappeared.",
+      "I wonder how long this has been standing here."
+    ]
+  },
+  {
+    id: "old-stone-marker-2",
+    x: 4600,
+    range: 90,
+    dialogue: [
+      "Another stone marker. This one is cracked down the middle.",
+      "There's a date carved into it, but most of it has faded.",
+      "Someone wanted this place to be remembered."
+    ]
+  },
+  {
+    id: "clockwork-bird-1",
+    x: 1250,
+    range: 85,
+    dialogue: [
+      "A little metal bird resting in the grass.",
+      "Its paint looks almost identical to the birds flying around the village.",
+      "Someone even remembered the little details."
+    ]
+  },
+  {
+    id: "clockwork-bird-2",
+    x: 1950,
+    range: 85,
+    dialogue: [
+      "Another mechanical bird. This one has a tiny brass key on its back.",
+      "It looks carefully made, almost like a miniature copy of a real bird.",
+      "I wonder who made all of these."
+    ]
+  },
+  {
+    id: "clockwork-bird-3",
+    x: 3950,
+    range: 85,
+    dialogue: [
+      "Its wings are stuck in the middle of a flap.",
+      "Even though it's made of metal, it almost looks alive.",
+      "Strange how much effort someone put into making something so small."
+    ]
+  },
+  {
+    id: "clockwork-bird-4",
+    x: 5000,
+    range: 85,
+    dialogue: [
+      "This little bird looks almost exactly like the others.",
+      "Even the scratches and faded paint seem familiar.",
+      "Whoever built these must have been trying very hard to remember something."
+    ]
+  }
+];
