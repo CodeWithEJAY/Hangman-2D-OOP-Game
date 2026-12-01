@@ -103,11 +103,8 @@
                 </div>
             </div>
 
-            <!-- 
-                 MAIN MENU
-            -->
-
-           <section id="menu" class="screen-view active">
+            <!--  Main Menu -->
+ <section id="menu" class="screen-view active">
     <div class="menu-scenery" aria-hidden="true">
         <div class="studio-presentation-cloud-layer">
             <span class="studio-presentation-cloud cloud-one"></span>
@@ -123,7 +120,7 @@
 
             <h1 class="game-title">
                 <span>HANK'S</span>
-                <span class="menu-title-accent">LAST STAND</span>
+                <span class="menu-title-accent">ADVENTURES</span>
             </h1>
 
             <div class="menu-tagline">
@@ -179,10 +176,8 @@
     </div>
 </section>
 
-            <!-- ==============================
-                 SETTINGS
-            =============================== -->
-
+          
+            <!-- settings currently disabled coz i dont want to implement this, focusing on main feature-->
             <section id="set" class="screen-view">
                 <div class="content-panel" role="dialog" aria-labelledby="setH">
                     <h2 id="setH">SETTINGS</h2>
@@ -275,7 +270,7 @@
         aria-labelledby="pauseH"
     >
         <div class="pause-header">
-            <span class="pause-header-label">HANK'S LAST STAND</span>
+            <span class="pause-header-label">HANK'S ADVENTURE</span>
             <span class="pause-header-status">GAME MENU</span>
         </div>
 
@@ -342,7 +337,7 @@
 
         <div class="pause-footer">
             <span>PRESS</span>
-            <kbd>ESC</kbd>
+            <kbd>P</kbd>
             <span>TO RESUME</span>
         </div>
     </div>
@@ -361,7 +356,7 @@
     >
         <div class="pause-controls-header">
             <div>
-                <span class="pause-controls-eyebrow">HANK'S LAST STAND</span>
+                <span class="pause-controls-eyebrow">HANK'S ADVENTURES</span>
                 <h2 id="pauseControlsTitle">HOW TO PLAY</h2>
             </div>
 
@@ -439,7 +434,7 @@
                 </div>
 
                 <div class="pause-control-keys">
-                    <kbd>ESC</kbd>
+                    <kbd>P</kbd>
                 </div>
             </div>
         </div>
@@ -450,19 +445,15 @@
     </div>
 </div>
 
-            <!-- ==============================
-                 HOW TO PLAY
-            =============================== -->
-
+          
+           <!-- tutorial screen 1 and 2-->
             <section id="tut" class="screen-view">
 
-                <!-- PAGE 1: HOW TO PLAY -->
                 <div class="content-panel" role="dialog" aria-labelledby="tutH" data-tutorial-page="0">
                     <h2 id="tutH">HOW TO PLAY</h2>
 
                     <div class="tutorial-grid">
 
-                        <!-- Step 1 -->
                         <div class="tutorial-step">
                             <h3>
                                 <span class="tutorial-step-number">1</span>
@@ -482,7 +473,6 @@
                             </p>
                         </div>
 
-                        <!-- Step 2 -->
                         <div class="tutorial-step">
                             <h3>
                                 <span class="tutorial-step-number">2</span>
@@ -501,7 +491,6 @@
                             </p>
                         </div>
 
-                        <!-- Step 3 -->
                         <div class="tutorial-step">
                             <h3>
                                 <span class="tutorial-step-number">3</span>
@@ -517,12 +506,11 @@
 
                             <p>
                                 Guess the hidden word to free it.
-                                Every wrong letter costs Hank a limb!
+                                Every wrong letter costs a limb!
                             </p>
                         </div>
                     </div>
 
-                    <!-- Game Information -->
                     <div class="tutorial-info-grid">
                         <div class="tutorial-info-item">
                             <span class="icon heart">♥</span>
@@ -546,7 +534,6 @@
                         </div>
                     </div>
 
-                    <!-- Tutorial Actions -->
                     <div class="content-panel-buttons">
                         <button class="text-button" data-act="back">
                             ← Back
@@ -562,7 +549,6 @@
                     </p>
                 </div>
 
-                <!-- PAGE 2: GAME FEATURES -->
                 <div class="content-panel" role="dialog" aria-labelledby="tutDetailsH" data-tutorial-page="1" hidden>
                     <h2 id="tutDetailsH">YOUR ADVENTURE</h2>
 
@@ -584,7 +570,6 @@
                             </p>
                         </div>
 
-                        <!-- Quest Items -->
                         <div class="tutorial-step">
                             <h3>
                                 <span class="tutorial-step-number">2</span>
@@ -639,7 +624,6 @@
                         </div>
                     </div>
 
-                    <!-- Tutorial Actions -->
                     <div class="content-panel-buttons">
                         <button class="text-button" data-tutorial-nav="previous">
                             ← Previous
@@ -656,7 +640,8 @@
                 </div>
             </section>
 
-          <section id="quest" class="screen-view">
+     <!-- quest panel -->
+  <section id="quest" class="screen-view">
     <div class="quest-header">
         <span class="status-chip" id="qWho"></span>
 
@@ -690,19 +675,19 @@
             </div>
 
            <div class="quest-streak" id="streakHUD" hidden aria-live="polite">
-    <span class="quest-streak-bonus" id="streakBonus"></span>
+                <span class="quest-streak-bonus" id="streakBonus"></span>
 
-    <span class="quest-streak-impact" aria-hidden="true">
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-        <i></i>
-    </span>
-</div>
+                <span class="quest-streak-impact" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </span>
+            </div>
 
             <div class="word-letters" id="word"></div>
 
@@ -717,94 +702,92 @@
     <div class="keyboard" id="keys"></div>
 </section>
 
-            <!-- ==============================
-                 GAME END
-            =============================== -->
-
-            <section id="end" class="screen-view"></section>
-
-            <!-- ==============================
-               END CREDITS
-            =============================== -->
+           
 
 
-           <section id="credits" class="screen-view" hidden>
-    <div class="credits-scene">
-        <div class="credits-roll" id="creditsRoll">
+    <!-- game end screen-->
+    <section id="end" class="screen-view"></section>
 
-            <div class="credits-opening">
-                <span class="credits-eyebrow">THE JOURNEY HAS ENDED</span>
-                <h1>HANK'S LAST STAND</h1>
-                <p class="credits-subtitle">A TOWN QUEST ADVENTURE</p>
-            </div>
+           
+ 
+        <!-- this is for the end credits-->
+    <section id="credits" class="screen-view" hidden>
+        <div class="credits-scene">
+            <div class="credits-roll" id="creditsRoll">
 
-            <div class="credits-section">
-                <span>THE ADVENTURE</span>
-                <h2>ONE UNEXPECTED JOURNEY</h2>
-                <p>What began as merely a project for a subject</p>
-                <p>became a learning journey for us developers.</p>
-                <p>Eight villagers. But infinite problems with coding.</p>
-                <p>And a dozen of coffee.</p>
-                <div class="credits-divider"></div>
-            </div>
+                <div class="credits-opening">
+                    <span class="credits-eyebrow">THE JOURNEY HAS ENDED</span>
+                    <h1>HANK'S ADVENTURE</h1>
+                    <p class="credits-subtitle">A TOWN QUEST ADVENTURE</p>
+                </div>
 
-            <div class="credits-section">
-                <span>THE PEOPLE BEHIND THE GAME</span>
-                <h2>PROJECT DEVELOPMENT</h2>
+                <div class="credits-section">
+                    <span>THE ADVENTURE</span>
+                    <h2>ONE UNEXPECTED JOURNEY</h2>
+                    <p>What began as merely a project for a subject</p>
+                    <p>became a learning journey for us students of CS2A.</p>
+                    <p>Eight NPC and simple map. But infinite problems with coding.</p>
+                    <p>And a dozen of coffee.</p>
+                    <div class="credits-divider"></div>
+                </div>
 
-                <p class="credits-role">PROGRAMMER</p>
-                <h3>Cedrick A. Eusebio</h3>
+                <div class="credits-section">
+                    <span>THE PEOPLE BEHIND THE GAME</span>
+                    <h2>PROJECT DEVELOPMENT</h2>
 
-                <p class="credits-role">GAME DESIGNER</p>
-                <h3>Erickson Joseph Kristoffer P. Luna</h3>
+                    <p class="credits-role">PROGRAMMER</p>
+                    <h3>Cedrick A. Eusebio</h3>
 
-                <p class="credits-role">DOCUMENTATION</p>
-                <h3>Jasmine Quintina L. Roque</h3>
+                    <p class="credits-role">GAME DESIGNER</p>
+                    <h3>Erickson Joseph Kristoffer P. Luna</h3>
 
-                <div class="credits-divider"></div>
-            </div>
+                    <p class="credits-role">DOCUMENTATION</p>
+                    <h3>Jasmine Quintina L. Roque</h3>
 
-            <div class="credits-section">
-                <span>BRINGING THE GAME TO LIFE</span>
-                <h2>PROJECT PRESENTATION</h2>
+                    <div class="credits-divider"></div>
+                </div>
 
-                <p class="credits-role">CODE PRESENTATION</p>
-                <h3>Cedrick A. Eusebio</h3>
+                <div class="credits-section">
+                    <span>BRINGING THE GAME TO LIFE</span>
+                    <h2>PROJECT PRESENTATION</h2>
 
-                <p class="credits-role">GAME PRESENTATION</p>
-                <h3>Luigi Sebastian I. Bautista</h3>
+                    <p class="credits-role">CODE PRESENTATION</p>
+                    <h3>Cedrick A. Eusebio</h3>
 
-                <p class="credits-role">PROJECT FACILITATOR</p>
-                <h3>Gino Vargas</h3>
+                    <p class="credits-role">GAME PRESENTATION</p>
+                    <h3>Luigi Sebastian I. Bautista</h3>
 
-                <div class="credits-divider"></div>
-            </div>
+                    <p class="credits-role">PROJECT FACILITATOR</p>
+                    <h3>Gino Vargas</h3>
 
-            <div class="credits-section">
-                <span>WITH GRATITUDE</span>
-                <h2>SPECIAL THANKS</h2>
-                <p>To everyone who helped develop this game - my groupmates.</p>
-                <p>To those who design, tested, and played the game.</p>
-                <p>This game wouldn't be the same without you.</p>
-                <div class="credits-divider"></div>
-            </div>
+                    <div class="credits-divider"></div>
+                </div>
 
-            <div class="credits-section">
-                <span>OWNERSHIP & RIGHTS</span>
-                <h2>COPYRIGHT NOTICE</h2>
-                <p>HANK'S LAST STAND</p>
-                <p>© 2026 Hank's Last Stand Development Team.</p>
-                <p>All rights reserved.</p>
-                <p>Original project content belongs to its respective creators.</p>
-                <p>Third-party assets and resources remain the property of their respective owners.</p>
-                <div class="credits-divider"></div>
-            </div>
+                <div class="credits-section">
+                    <span>WITH GRATITUDE</span>
+                    <h2>SPECIAL THANKS</h2>
+                    <p>To everyone who helped develop this game - my groupmates.</p>
+                    <p>To those who design, tested, and played the game.</p>
+                    <p>This game wouldn't be the same without you.</p>
+                    <div class="credits-divider"></div>
+                </div>
 
-            <div class="credits-ending">
-                <h1>THANK YOU</h1>
-                <p>FOR BEING PART OF THIS ADVENTURE</p>
-                <span>HANK'S LAST STAND</span>
-            </div>
+                <div class="credits-section">
+                    <span>OWNERSHIP & RIGHTS</span>
+                    <h2>COPYRIGHT NOTICE</h2>
+                    <p>HANK'S LAST STAND</p>
+                    <p>© 2026 Hank's Last Stand Development Team.</p>
+                    <p>All rights reserved.</p>
+                    <p>Original project content belongs to its respective creators.</p>
+                    <p>Third-party assets and resources remain the property of their respective owners.</p>
+                    <div class="credits-divider"></div>
+                </div>
+
+                <div class="credits-ending">
+                    <h1>THANK YOU</h1>
+                    <p>FOR BEING PART OF THIS ADVENTURE</p>
+                    <span>HANK'S ADVENTURE</span>
+                </div>
 
         </div>
 
@@ -823,7 +806,7 @@
             But this one wouldn't have been possible without you.
         </p>
 
-        <h2>HANK'S LAST STAND · A TOWN QUEST ADVENTURE</h2>
+        <h2>HANK'S ADVENTURE · A TOWN QUEST ADVENTURE</h2>
 
         <button type="button" class="credits-menu-button" id="creditsMenu">
             RETURN TO MAIN MENU
@@ -909,7 +892,7 @@
 
     <div class="studio-presentation-title">
       <span>HANK'S</span>
-      <span class="studio-presentation-title-accent">LAST STAND</span>
+      <span class="studio-presentation-title-accent">ADVENTURES</span>
     </div>
 
     <span class="studio-presentation-divider"></span>

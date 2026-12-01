@@ -27,6 +27,7 @@ export const Run = {
 export const Round = {
   s: null,
   wordStreak: 0,
+  streakNPC: null,
 
   recordWordComplete() {
     this.wordStreak++;
@@ -37,7 +38,17 @@ export const Round = {
     this.wordStreak = 0;
   },
 
+  resetNPCStreak() {
+    this.wordStreak = 0;
+    this.streakNPC = null;
+  },
+
   make(n) {
+    if (this.streakNPC !== n) {
+      this.wordStreak = 0;
+      this.streakNPC = n;
+    }
+
     const bonus = n.cat === "Boss" ? 0 : Run.level - 1;
 
     const fits = word =>

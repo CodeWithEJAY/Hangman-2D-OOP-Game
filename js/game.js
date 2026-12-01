@@ -2619,11 +2619,31 @@ const completeQuest = () => {
           openDialogue(
             BOSS,
             [
-              "What...? My signal to the town has been interrupted.",
-              "Something's happening in my town..."
+              "Hmm...? Someone's been busy...",
+              "I can feel your presence, little adventurer."
             ],
             "postQuestRemark"
           );
+
+          const showPlayerReaction = () => {
+            if (!game.boss.unlocked || game.boss.defeated) return;
+
+            if (game.mode !== "play" || dialogue.npc) {
+              window.setTimeout(showPlayerReaction, 500);
+              return;
+            }
+
+            openDialogue(
+              { ...game.player, name: "Hank" },
+              [
+                "What was that...?",
+                "That sounded like it came from somewhere beyond the town..."
+              ],
+              "postQuestRemark"
+            );
+          };
+
+          window.setTimeout(showPlayerReaction, 500);
         };
 
         showBossDialogue();
@@ -2631,7 +2651,6 @@ const completeQuest = () => {
     }, 2300);
   }
 };
-
 const clearQuestResult = () => {
   if (resultTimer !== null) {
     clearTimeout(resultTimer);
@@ -3280,14 +3299,14 @@ const endGame = (victory, showResultAfterDialogue = false) => {
 
       openDialogue(
         BOSS,
-        [
-          "I see... Quite an unexpected encounter, wouldn't you say?",
-          "You may have stumbled upon this village by chance, but you've proven your strength.",
-          "I only challenged you because the world beyond these walls can be cruel. I've learned that the hard way.",
-          "Promise me something, little hero...",
-          "No matter what lies ahead, don't let anything take away the people and things you hold dear.",
-          "Take care out there. I wish you well."
-        ],
+      [
+  "You're a good kid, Hank. Don't ever lose that.",
+  "Keep helping others, even when it's not easy.",
+  "But don't forget about yourself along the way.",
+  "You don't always have to be the one saving everyone.",
+  "It's okay to rest, ask for help, and take care of yourself too.",
+  "After all, you matter just as much as the people you help."
+],
         "bossVictoryResult"
       );
     };
@@ -3819,19 +3838,20 @@ const handleAction = action => {
       }
       break;
 
-    case "escape":
-      if (dialogue.npc) {
-        closeDialogue();
-      } else if (game.mode === "quest") {
-        closeQuest();
-      } else if (game.mode === "pause") {
-        pauseGame();
-      } else if (game.mode === "play") {
-        pauseGame();
-      } else {
-        showMenu();
-      }
-      break;
+ case "escape":
+  if (dialogue.npc) {
+    closeDialogue();
+  } else if (game.mode === "quest") {
+    closeQuest();
+  } else if (
+    game.mode === "pause" ||
+    game.mode === "play"
+  ) {
+    return;
+  } else {
+    showMenu();
+  }
+  break;
 
     case "back":
     case "quit":
@@ -4122,6 +4142,32 @@ const connectEvents = () => {
       target?.isContentEditable ||
       ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName)
     ) return;
+
+    const controlsModal = getElement("pauseControlsModal");
+
+    if (controlsModal && !controlsModal.hidden) return;
+
+    if (event.code === "KeyP" && !event.repeat) {
+      if (
+        dialogue.npc ||
+        dialogue.bossIntroActive ||
+        isIntroDialogueActive()
+      ) return;
+
+      if (game.mode === "play") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        handleAction("pause");
+        return;
+      }
+
+      if (game.mode === "pause") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        handleAction("resume");
+        return;
+      }
+    }
 
     if (event.code === "KeyB" && !event.repeat) {
       if (
@@ -4447,6 +4493,7 @@ export function testCompleteAllQuests() {
   game.activeNPC = null;
   game.mode = "play";
   Round.s = null;
+  Round.resetNPCStreak();
 
   game.boss.unlocked = areAllQuestsComplete();
   game.boss.defeated = false;
@@ -4482,11 +4529,31 @@ export function testCompleteAllQuests() {
         openDialogue(
           BOSS,
           [
-            "What...? My signal to the town has been interrupted.",
-            "Something's happening in my town..."
+            "Hmm...? Someone's been busy...",
+            "I can feel your presence, little adventurer."
           ],
           "postQuestRemark"
         );
+
+        const showPlayerReaction = () => {
+          if (!game.boss.unlocked || game.boss.defeated) return;
+
+          if (game.mode !== "play" || dialogue.npc) {
+            window.setTimeout(showPlayerReaction, 500);
+            return;
+          }
+
+          openDialogue(
+            { ...game.player, name: "Hank" },
+            [
+              "What was that...?",
+              "That sounded like it came from somewhere beyond the town..."
+            ],
+            "postQuestRemark"
+          );
+        };
+
+        window.setTimeout(showPlayerReaction, 500);
       };
 
       showBossDialogue();
@@ -4497,7 +4564,6 @@ export function testCompleteAllQuests() {
 }
 
 window.testCompleteAllQuests = testCompleteAllQuests;
-
 
 export function testVictoryEnding() {
   clearInterval(game.boss.timer);
