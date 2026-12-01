@@ -58,6 +58,9 @@ import {
   hankSVG,
   bossSVG,
   poseHank,
+   drawPlayerPreview,
+  setPlayerAppearance,
+  getPlayerAppearance,
   MOOD
 } from "./engine/characters.js";
 
@@ -100,6 +103,8 @@ import {
   startQuestMusic,
   playQuestComplete
 } from "./systems/audio.js";
+
+
 
 import { QUEST_ITEMS } from "./data/items.js";
 
@@ -1277,8 +1282,135 @@ const setVisible = (id, visible) => {
   }
 };
 
+const PLAYER_APPEARANCE_STORAGE_KEY = "hangmanPlayerAppearance";
+
+const PLAYER_APPEARANCE_CONTROLS = {
+  s: "customizeSkin",
+  t: "customizeShirt",
+  p: "customizePants",
+  h: "customizeHead",
+  c: "customizeHeadColor",
+  a: "customizeAccessory"
+};
+
+const renderPlayerPreview = () => {
+  const canvas = getElement("customizePreview");
+
+  if (!canvas) return;
+
+  const previewContext = canvas.getContext("2d");
+
+  if (!previewContext) return;
+
+  previewContext.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  previewContext.imageSmoothingEnabled = false;
+
+  drawPlayerPreview(
+    previewContext,
+    canvas.width,
+    canvas.height
+  );
+};
+
+const syncPlayerAppearanceControls = appearance => {
+  Object.entries(PLAYER_APPEARANCE_CONTROLS).forEach(
+    ([key, id]) => {
+      const control = getElement(id);
+
+      if (control) {
+        control.value = appearance[key];
+      }
+    }
+  );
+};
+
+const loadPlayerAppearance = () => {
+  let savedAppearance = null;
+
+  try {
+    const saved = localStorage.getItem(
+      PLAYER_APPEARANCE_STORAGE_KEY
+    );
+
+    savedAppearance = saved ? JSON.parse(saved) : null;
+  } catch {
+    savedAppearance = null;
+  }
+
+  const appearance = setPlayerAppearance(savedAppearance);
+
+  syncPlayerAppearanceControls(appearance);
+  renderPlayerPreview();
+
+  return appearance;
+};
+
+const savePlayerAppearance = () => {
+  const selectedAppearance = {};
+
+  Object.entries(PLAYER_APPEARANCE_CONTROLS).forEach(
+    ([key, id]) => {
+      const control = getElement(id);
+
+      if (control) {
+        selectedAppearance[key] = control.value;
+      }
+    }
+  );
+
+  const appearance = setPlayerAppearance(selectedAppearance);
+
+  try {
+    localStorage.setItem(
+      PLAYER_APPEARANCE_STORAGE_KEY,
+      JSON.stringify(appearance)
+    );
+  } catch {
+    console.warn("Unable to save player appearance.");
+  }
+
+  syncPlayerAppearanceControls(appearance);
+  renderPlayerPreview();
+
+  return appearance;
+};
+
+const openCustomize = () => {
+  loadPlayerAppearance();
+
+  game.mode = "customize";
+  showScreen("customize");
+
+  getElement("customizeDoneButton")?.focus();
+};
+
+const closeCustomize = () => {
+  savePlayerAppearance();
+
+  game.mode = "menu";
+  showScreen("menu");
+
+  getElement("menuCustomizeButton")?.focus();
+};
 const showScreen = screenId => {
-  ["menu","name", "tut", "set", "pause", "quest", "leaderboard", "end", "credits"].forEach(id => {
+  [
+    "menu",
+    "name",
+    "tut",
+    "set",
+    "pause",
+    "quest",
+    "leaderboard",
+    "end",
+    "credits",
+    "customize"
+  ].forEach(id => {
     const element = getElement(id);
 
     if (!element) return;
@@ -4089,6 +4221,38 @@ const gameLoop = time => {
 
   renderGame(time);
 };
+
+
+const connectCustomizationEvents = () => {
+  document.addEventListener("click", event => {
+    const openButton = event.target.closest(
+      "#menuCustomizeButton"
+    );
+
+    if (openButton) {
+      event.preventDefault();
+      openCustomize();
+      return;
+    }
+
+    const doneButton = event.target.closest(
+      "#customizeDoneButton"
+    );
+
+    if (doneButton) {
+      event.preventDefault();
+      closeCustomize();
+    }
+  });
+
+  document.addEventListener("change", event => {
+    if (
+      event.target.matches("[data-player-appearance]")
+    ) {
+      savePlayerAppearance();
+    }
+  });
+};
 /* ---------- EVENT CONNECTION ---------- */
 const connectEvents = () => {
   let controlsReturnFocus = null;
@@ -4276,6 +4440,7 @@ const connectEvents = () => {
   if (hintButton && !hintButton.hasAttribute("data-act")) {
     hintButton.addEventListener("click", useHint);
   }
+  connectCustomizationEvents();
 };
 
 export const initializeGame = () => {
@@ -4287,6 +4452,7 @@ export const initializeGame = () => {
   initializeCanvas();
   initializeProgression();
   initializeInput();
+  loadPlayerAppearance();
 
   const menuArt = getElement("menuArt");
 
@@ -4399,6 +4565,8 @@ const bossDamageAnimation = () => {
     bossArt.classList.remove("boss-hit-flash");
     impact.remove();
   }, 550);
+
+  connectCustomizationEvents();
 };
 
 const showBossUnlockedToast = () => {

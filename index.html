@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./style/Credits.css"> <!-- credit scene css-->
     <link rel="stylesheet" href="./style/StudioOverlay.css">
     <link rel="stylesheet" href="./style/Streak.css">
+    <link rel="stylesheet" href="./style/Customization.css">
 </head>
 <body>
 
@@ -143,6 +144,8 @@
                         <span>START GAME</span>
                     </button>
 
+                  
+
                     <button
                         class="menu-leaderboard-button"
                         data-act="leaderboard"
@@ -153,14 +156,24 @@
                     </button>
 
                     <button
-                         class="menu-controls-button"
-    id="menuControlsButton"
-    type="button"
-    aria-controls="pauseControlsModal"
-    aria-expanded="false"
+                        class="menu-controls-button"
+                        id="menuControlsButton"
+                        type="button"
+                        aria-controls="pauseControlsModal"
+                        aria-expanded="false"
                     >
                         <span class="menu-button-cursor">▶</span>
                         <span>CONTROLS</span>
+                    </button>
+
+                      <button
+                        class="menu-customize-button"
+                        data-act="customize"
+                        id="menuCustomizeButton"
+                        type="button"
+                    >
+                        <span class="menu-button-cursor">▶</span>
+                        <span>CUSTOMIZE</span>
                     </button>
                 </div>
 
@@ -172,6 +185,120 @@
 
         <footer class="menu-credits">
             <span class="menu-credit-text">© 2026 BSCS Student</span>
+        </footer>
+    </div>
+</section>
+
+
+<section id="customize" class="screen-view" hidden>
+    <div class="customize-panel">
+        <header class="customize-header">
+            <div>
+                <span class="customize-eyebrow">HANK'S ADVENTURES</span>
+                <h2>CUSTOMIZE HANK</h2>
+                <p>Make your adventurer your own.</p>
+            </div>
+
+            <span class="customize-badge">PLAYER LOOKS</span>
+        </header>
+
+        <div class="customize-layout">
+            <div class="customize-preview-panel">
+                <span class="customize-section-label">CHARACTER PREVIEW</span>
+
+                <canvas
+                    id="customizePreview"
+                    width="180"
+                    height="180"
+                    aria-label="Preview of Hank's appearance"
+                ></canvas>
+
+                <strong>HANK</strong>
+                <span class="customize-preview-caption">YOUR ADVENTURER</span>
+            </div>
+
+            <div class="customize-options">
+                <label class="customize-option">
+                    <span>SKIN TONE</span>
+                    <select id="customizeSkin" data-player-appearance>
+                        <option value="#ffd3a1">Light</option>
+                        <option value="#e9b18c">Warm</option>
+                        <option value="#c98763">Tan</option>
+                        <option value="#8e5c46">Deep</option>
+                    </select>
+                </label>
+
+                <label class="customize-option">
+                    <span>SHIRT COLOR</span>
+                    <select id="customizeShirt" data-player-appearance>
+                        <option value="#2a45c9">Classic Blue</option>
+                        <option value="#e8435f">Coral Red</option>
+                        <option value="#4fae3a">Forest Green</option>
+                        <option value="#d99a2b">Golden Yellow</option>
+                        <option value="#8a63b5">Purple</option>
+                        <option value="#f0e1bd">Cream</option>
+                    </select>
+                </label>
+
+                <label class="customize-option">
+                    <span>PANTS COLOR</span>
+                    <select id="customizePants" data-player-appearance>
+                        <option value="#16257a">Classic Navy</option>
+                        <option value="#30394d">Charcoal</option>
+                        <option value="#593b32">Brown</option>
+                        <option value="#3f6848">Forest Green</option>
+                        <option value="#536078">Slate Blue</option>
+                    </select>
+                </label>
+
+                <label class="customize-option">
+                    <span>HEAD STYLE</span>
+                    <select id="customizeHead" data-player-appearance>
+                        <option value="cap">Cap</option>
+                        <option value="spiky">Spiky Hair</option>
+                        <option value="bun">Bun</option>
+                        <option value="ears">Cat Ears</option>
+                        <option value="fisher">Fisher Hat</option>
+                        <option value="wizard">Wizard Hat</option>
+                        <option value="straw">Straw Hat</option>
+                        <option value="robot">Antenna</option>
+                    </select>
+                </label>
+
+                <label class="customize-option">
+                    <span>HEADWEAR COLOR</span>
+                    <select id="customizeHeadColor" data-player-appearance>
+                        <option value="#ff6f7d">Coral</option>
+                        <option value="#16257a">Navy</option>
+                        <option value="#ffd166">Gold</option>
+                        <option value="#5fe0b0">Mint</option>
+                        <option value="#b78be0">Lavender</option>
+                        <option value="#d9a066">Brown</option>
+                    </select>
+                </label>
+
+                <label class="customize-option">
+                    <span>ACCESSORY</span>
+                    <select id="customizeAccessory" data-player-appearance>
+                        <option value="none">None</option>
+                        <option value="glasses">Glasses</option>
+                        <option value="beard">Beard</option>
+                        <option value="stache">Moustache</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+
+        <footer class="customize-footer">
+            <span class="customize-save-status">CHANGES AUTO-SAVED</span>
+
+            <button
+                class="customize-done-button"
+                id="customizeDoneButton"
+                type="button"
+            >
+                DONE
+            </button>
         </footer>
     </div>
 </section>

@@ -263,13 +263,187 @@ export function drawCharacter(
   ctx.restore();
 }
 
-export const PLAYER = {
+// export const PLAYER = {
+//   s: "#ffd3a1",
+//   t: "#2a45c9",
+//   p: "#16257a",
+//   h: "cap",
+//   c: "#ff6f7d"
+// };
+const DEFAULT_PLAYER_APPEARANCE = {
   s: "#ffd3a1",
   t: "#2a45c9",
   p: "#16257a",
   h: "cap",
-  c: "#ff6f7d"
+  c: "#ff6f7d",
+  a: "none"
 };
+
+const PLAYER_APPEARANCE_VALUES = {
+  s: ["#ffd3a1", "#e9b18c", "#c98763", "#8e5c46"],
+  t: ["#2a45c9", "#e8435f", "#4fae3a", "#d99a2b", "#8a63b5", "#f0e1bd"],
+  p: ["#16257a", "#30394d", "#593b32", "#3f6848", "#536078"],
+  h: ["cap", "spiky", "bun", "ears", "fisher", "wizard", "straw", "robot"],
+  c: ["#ff6f7d", "#16257a", "#ffd166", "#5fe0b0", "#b78be0", "#d9a066"],
+  a: ["none", "glasses", "beard", "stache"]
+};
+
+export const PLAYER = {
+  ...DEFAULT_PLAYER_APPEARANCE
+};
+
+export const getPlayerAppearance = () => ({
+  ...PLAYER
+});
+
+export const setPlayerAppearance = appearance => {
+  const source =
+    appearance &&
+    typeof appearance === "object" &&
+    !Array.isArray(appearance)
+      ? appearance
+      : {};
+
+  Object.keys(DEFAULT_PLAYER_APPEARANCE).forEach(key => {
+    const value = source[key];
+
+    PLAYER[key] = PLAYER_APPEARANCE_VALUES[key].includes(value)
+      ? value
+      : DEFAULT_PLAYER_APPEARANCE[key];
+  });
+
+  return getPlayerAppearance();
+};
+
+export const drawPlayerPreview = (
+  targetContext,
+  width = 180,
+  height = 180
+) => {
+  if (!targetContext) return;
+
+  const scale = 4;
+  const center = Math.round(width / 2);
+  const baseline = height - 17;
+
+  const u = (x, y, w, h, color) => {
+    targetContext.fillStyle = color;
+
+    targetContext.fillRect(
+      Math.round(center + x * scale),
+      Math.round(baseline + y * scale),
+      Math.round(w * scale),
+      Math.round(h * scale)
+    );
+  };
+
+  const ink = "#16257a";
+  const leatherDark = "#593b32";
+  const leather = "#8b5940";
+  const leatherMid = "#b77a4b";
+  const leatherLight = "#d5a46a";
+
+  targetContext.save();
+  targetContext.imageSmoothingEnabled = false;
+
+  targetContext.fillStyle = "rgba(22, 37, 122, 0.16)";
+  targetContext.fillRect(center - 24, baseline - 2, 48, 5);
+
+  u(-9, -15, 4, 9, leatherDark);
+  u(-10, -13, 2, 6, leather);
+  u(-8, -16, 3, 2, leatherLight);
+  u(-9, -7, 4, 1, leatherDark);
+
+  u(-10, -19, 2, 7, "#dec99b");
+  u(-10, -19, 2, 1, leatherDark);
+  u(-10, -13, 2, 1, leatherDark);
+
+  u(-3, -5, 3, 5, PLAYER.p);
+  u(1, -5, 3, 5, PLAYER.p);
+
+  u(-3, -1, 4, 1, ink);
+  u(1, -1, 4, 1, ink);
+
+  u(-4, -12, 8, 7, PLAYER.t);
+  u(-6, -12, 2, 6, PLAYER.t);
+  u(4, -12, 2, 6, PLAYER.t);
+
+  u(-6, -6, 2, 1, PLAYER.s);
+  u(4, -6, 2, 1, PLAYER.s);
+
+  u(-4, -19, 8, 7, PLAYER.s);
+
+  u(0, -16, 1, 2, ink);
+  u(2, -16, 1, 2, ink);
+
+  if (PLAYER.h === "cap") {
+    u(-4, -21, 8, 3, PLAYER.c);
+    u(2, -19, 5, 1, PLAYER.c);
+  }
+
+  if (PLAYER.h === "spiky") {
+    u(-4, -20, 8, 2, PLAYER.c);
+    u(-3, -22, 2, 2, PLAYER.c);
+    u(0, -23, 2, 3, PLAYER.c);
+    u(3, -22, 2, 2, PLAYER.c);
+  }
+
+  if (PLAYER.h === "bun") {
+    u(-4, -20, 8, 2, PLAYER.c);
+    u(-4, -18, 2, 5, PLAYER.c);
+    u(-2, -23, 4, 3, PLAYER.c);
+  }
+
+  if (PLAYER.h === "ears") {
+    u(-4, -20, 8, 1, PLAYER.c);
+    u(-5, -22, 3, 3, PLAYER.c);
+    u(2, -22, 3, 3, PLAYER.c);
+  }
+
+  if (PLAYER.h === "fisher") {
+    u(-5, -21, 10, 3, PLAYER.c);
+    u(-4, -24, 8, 3, PLAYER.c);
+    u(-5, -19, 11, 1, "#d9a21c");
+  }
+
+  if (PLAYER.h === "wizard") {
+    u(-6, -21, 12, 2, PLAYER.c);
+    u(-4, -25, 8, 4, PLAYER.c);
+    u(-2, -29, 5, 4, PLAYER.c);
+    u(0, -32, 3, 3, PLAYER.c);
+    u(-1, -24, 2, 2, "#ffd23c");
+  }
+
+  if (PLAYER.h === "straw") {
+    u(-7, -21, 14, 2, PLAYER.c);
+    u(-4, -24, 8, 3, PLAYER.c);
+    u(-4, -22, 8, 1, "#c9394a");
+  }
+
+  if (PLAYER.h === "robot") {
+    u(-4, -20, 8, 1, "#8493ad");
+    u(0, -25, 1, 5, "#8493ad");
+    u(-1, -27, 3, 2, PLAYER.c);
+  }
+
+  if (PLAYER.a === "glasses") {
+    u(-1, -17, 3, 3, "rgba(255,255,255,.8)");
+    u(2, -17, 3, 3, "rgba(255,255,255,.8)");
+    u(1, -16, 2, 1, ink);
+  }
+
+  if (PLAYER.a === "beard") {
+    u(-3, -14, 6, 4, "#e8e8ee");
+    u(-1, -10, 2, 2, "#e8e8ee");
+  }
+
+  if (PLAYER.a === "stache") {
+    u(0, -14, 5, 1, "#5a3418");
+  }
+
+  targetContext.restore();
+};
+
 export const drawPlayer = (player, talking = false) => {
   if (!player) {
     drawPlayer.lastX = null;

@@ -185,6 +185,7 @@
     align-items: stretch;
     gap: max(10px, 1.11cqw);
     width: 100%;
+    text-align: center;
 }
 
 #menu .menu-buttons button {
@@ -203,7 +204,7 @@
     font-size: max(13px, 1.44cqw);
     font-weight: 900;
     letter-spacing: max(1px, 0.17cqw);
-    text-align: left;
+    text-align: center;
     cursor: pointer;
     box-shadow: 0 max(4px, 0.44cqw) 0 #435d85;
     transition:
