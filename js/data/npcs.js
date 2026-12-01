@@ -17,8 +17,8 @@ export const NPCS = [
     requiresItems: [],
     rewardItem: "pocket-knife",
     cat: "Animal",
-    lo: 5,
-    hi: 6,
+    lo: 4,
+    hi: 9,
     pal: {
       s: "#f1c08a",
       t: "#5fe0b0",     
@@ -43,8 +43,8 @@ export const NPCS = [
     lockedDialogue: "I need a spare Brass Key to open it. Farmer Joe found an old one in his field. Could you ask him, sweetie?",
     readyDialogue: "You found the Brass Key! Wonderful! Let's get Polly out of there!",
     cat: "Place",
-    lo: 6,
-    hi: 7,
+    lo: 5,
+    hi: 10,
     pal: {
       s: "#ffd3a1",
       t: "#d98ad1",
@@ -70,8 +70,8 @@ export const NPCS = [
     lockedDialogue: "The pulley needs Machine Oil to loosen up. Zara might have some in her workshop. Could you get it for me?",
     readyDialogue: "Machine Oil! Perfect! Let's get that Mega Swirl down!",
     cat: "Food",
-    lo: 7,
-    hi: 9,
+    lo: 5,
+    hi: 10,
     pal: {
       s: "#e8b07a",
       t: "#ffffff",
@@ -97,8 +97,8 @@ export const NPCS = [
     lockedDialogue: "A Bee Smoker would calm the swarm long enough to retrieve my honey. Finn might have one. Could you ask him?",
     readyDialogue: "Grr! A Bee Smoker! Now those bees won't bother me. Let's get that honey!",
     cat: "Animal",
-    lo: 8,
-    hi: 9,
+    lo: 4,
+    hi: 10,
     pal: {
       s: "#8a5a35",
       t: "#a8703d",
@@ -123,7 +123,7 @@ export const NPCS = [
     lockedDialogue: "BEEP. Bit needs an Iron Gear for repairs. Erickson may have a spare from his honey extractor. Please retrieve one.",
     readyDialogue: "BEEP. Iron Gear detected! Repairs can begin. Let's get Bit running again!",
     cat: "Arcade",
-    lo: 8,
+    lo: 5,
     hi: 10,
     pal: {
       s: "#b8c4d6",
@@ -148,8 +148,8 @@ done: "BEEP. Bit is back online! Take this charged Power Cell. Its energy signat
     lockedDialogue: "I'll need a Bait Recipe from Granny Mae and an Old Compass from Zed to catch it. Could you collect both?",
     readyDialogue: "You've got both! Excellent! Let's prepare the bait and track down that Golden Fish!",
     cat: "Sea",
-    lo: 6,
-    hi: 8,
+    lo: 4,
+    hi: 9,
     pal: {
       s: "#e8b07a",
       t: "#2a9bd1",
@@ -175,7 +175,7 @@ done: "BEEP. Bit is back online! Take this charged Power Cell. Its energy signat
     lockedDialogue: "A Pocket Knife could clear the roots blocking my cauldron's air vent. Luigi might have one. Could you bring it here?",
     readyDialogue: "A Pocket Knife! Perfect! Let's clear this vent and get the cauldron burning again!",
     cat: "Magic",
-    lo: 6,
+    lo: 4,
     hi: 9,
     pal: {
       s: "#ffd3a1",
@@ -202,8 +202,8 @@ done: "BEEP. Bit is back online! Take this charged Power Cell. Its energy signat
     lockedDialogue: "I need a Pocket Knife to cut through these stubborn vines. Luigi might have one. Could you borrow it for me?",
     readyDialogue: "Howdy! Just what I needed! Let's cut through those vines and free my prize pumpkin!",
     cat: "Farm",
-    lo: 6,
-    hi: 9,
+    lo: 4,
+    hi: 10,
     pal: {
       s: "#e8b07a",
       t: "#c9394a",
@@ -223,7 +223,7 @@ done: "BEEP. Bit is back online! Take this charged Power Cell. Its energy signat
 
 
 export const BOSS = {
-  name: "The Hangman King",
+  name: "The Creator",
   x: 5250,
   fy: 290,
   cat: "Boss",
@@ -240,19 +240,26 @@ export const BOSS = {
   maxHP: 10,
   timeLimit: 20,
 introLines: [
-  "Wait... You're not one of my creations, are you?",
-  "An outsider... I never thought someone would find this place.",
-  "Years ago, a terrible storm swept through this land, taking everything and everyone I held dear.",
-  "Unable to accept their loss, I recreated them as machines, preserving their memories within this simulated world.",
-  "This village is all I have left of them. I've spent years making sure they never have to suffer again.",
-  "But beyond these walls lies a world just as cruel as the one that took them from me.",
-  "I won't watch another life disappear. Not again.",
-  "If you intend to leave, you'll have to prove you're strong enough to survive.",
-  "Face me in battle. Show me you can withstand what's waiting beyond this village.",
-  "I refuse to let you walk into danger unprepared.",
-  "Now then, little hero... show me what you're made of."
+  "Ah... So you finally made it.",
+  "I was beginning to wonder when you'd follow the light.",
+  "You saw it, didn't you? That strange light shining in the distance...",
+  "It was no accident, Hank. I was the one who led you here.",
+  "I've been watching you for quite some time, little adventurer.",
+  "Helping strangers, solving their problems, going out of your way for people you've never even met...",
+  "Tell me, why do you do all these things?",
+  "Is it because you genuinely care? Or is there something you hope to gain in return?",
+  "You see, Hank... there's something you should know about this village.",
+  "The villagers you've helped... none of them are actually human.",
+  "They're machines, created by me to look and act just like ordinary people.",
+  "This entire village was built for one purpose: to test someone like you.",
+  "I wanted to know if your kindness was genuine, even when there was nothing to gain.",
+  "And you've certainly given me something to think about...",
+  "But I'm not convinced just yet.",
+  "There's one final test, Hank.",
+  "Show me that your kindness is more than just words.",
+  "Come now, little adventurer... let's see what you're made of!"
 ],
   clue: "The final word",
-  free: "The Hangman King has fallen!",
+  free: "The Creator has fallen!",
   done: "You already defeated me..."
 };

@@ -58,6 +58,9 @@ import {
   hankSVG,
   bossSVG,
   poseHank,
+   drawPlayerPreview,
+  setPlayerAppearance,
+  getPlayerAppearance,
   MOOD
 } from "./engine/characters.js";
 
@@ -100,6 +103,8 @@ import {
   startQuestMusic,
   playQuestComplete
 } from "./systems/audio.js";
+
+
 
 import { QUEST_ITEMS } from "./data/items.js";
 
@@ -1277,8 +1282,135 @@ const setVisible = (id, visible) => {
   }
 };
 
+const PLAYER_APPEARANCE_STORAGE_KEY = "hangmanPlayerAppearance";
+
+const PLAYER_APPEARANCE_CONTROLS = {
+  s: "customizeSkin",
+  t: "customizeShirt",
+  p: "customizePants",
+  h: "customizeHead",
+  c: "customizeHeadColor",
+  a: "customizeAccessory"
+};
+
+const renderPlayerPreview = () => {
+  const canvas = getElement("customizePreview");
+
+  if (!canvas) return;
+
+  const previewContext = canvas.getContext("2d");
+
+  if (!previewContext) return;
+
+  previewContext.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  previewContext.imageSmoothingEnabled = false;
+
+  drawPlayerPreview(
+    previewContext,
+    canvas.width,
+    canvas.height
+  );
+};
+
+const syncPlayerAppearanceControls = appearance => {
+  Object.entries(PLAYER_APPEARANCE_CONTROLS).forEach(
+    ([key, id]) => {
+      const control = getElement(id);
+
+      if (control) {
+        control.value = appearance[key];
+      }
+    }
+  );
+};
+
+const loadPlayerAppearance = () => {
+  let savedAppearance = null;
+
+  try {
+    const saved = localStorage.getItem(
+      PLAYER_APPEARANCE_STORAGE_KEY
+    );
+
+    savedAppearance = saved ? JSON.parse(saved) : null;
+  } catch {
+    savedAppearance = null;
+  }
+
+  const appearance = setPlayerAppearance(savedAppearance);
+
+  syncPlayerAppearanceControls(appearance);
+  renderPlayerPreview();
+
+  return appearance;
+};
+
+const savePlayerAppearance = () => {
+  const selectedAppearance = {};
+
+  Object.entries(PLAYER_APPEARANCE_CONTROLS).forEach(
+    ([key, id]) => {
+      const control = getElement(id);
+
+      if (control) {
+        selectedAppearance[key] = control.value;
+      }
+    }
+  );
+
+  const appearance = setPlayerAppearance(selectedAppearance);
+
+  try {
+    localStorage.setItem(
+      PLAYER_APPEARANCE_STORAGE_KEY,
+      JSON.stringify(appearance)
+    );
+  } catch {
+    console.warn("Unable to save player appearance.");
+  }
+
+  syncPlayerAppearanceControls(appearance);
+  renderPlayerPreview();
+
+  return appearance;
+};
+
+const openCustomize = () => {
+  loadPlayerAppearance();
+
+  game.mode = "customize";
+  showScreen("customize");
+
+  getElement("customizeDoneButton")?.focus();
+};
+
+const closeCustomize = () => {
+  savePlayerAppearance();
+
+  game.mode = "menu";
+  showScreen("menu");
+
+  getElement("menuCustomizeButton")?.focus();
+};
 const showScreen = screenId => {
-  ["menu","name", "tut", "set", "pause", "quest", "leaderboard", "end", "credits"].forEach(id => {
+  [
+    "menu",
+    "name",
+    "tut",
+    "set",
+    "pause",
+    "quest",
+    "leaderboard",
+    "end",
+    "credits",
+    "customize"
+  ].forEach(id => {
     const element = getElement(id);
 
     if (!element) return;
@@ -1769,7 +1901,7 @@ const say = (element, message) => {
         dialogue.bossIntroIndex >= BOSS.introLines.length - 1;
 
       instruction.textContent = dialogue.typing
-        ? "THE KING IS SPEAKING..."
+        ? "THE CREATOR IS SPEAKING..."
         : lastLine
           ? "E · BEGIN THE BATTLE"
           : "E · CONTINUE";
@@ -1779,10 +1911,10 @@ const say = (element, message) => {
 
     instruction.textContent = dialogue.typing
       ? isVictoryDialogue
-        ? "THE KING IS SPEAKING..."
+        ? "THE CREATOR IS SPEAKING..."
         : "SPEAKING..."
       : isFinalVictoryLine
-        ? "THE KING HAS FINISHED SPEAKING..."
+        ? "THE CREATOR HAS FINISHED SPEAKING..."
         : dialogue.afterSequence === "startQuest"
           ? "E · TAKE THE QUEST"
           : isVictoryDialogue
@@ -2498,7 +2630,11 @@ const completeQuest = () => {
 
   if (!npc || !Round.s) return;
 
-  const points = calculateQuestScore(Round.triesLeft());
+  const points = calculateQuestScore(
+    Round.triesLeft(),
+    Round.wordStreak
+  );
+
   const requiredRounds = getRequiredRounds(npc);
 
   const npcQuestComplete = advanceNPCChallenge(npc);
@@ -2506,7 +2642,9 @@ const completeQuest = () => {
   console.log(
     `[QUEST PROGRESS] ${npc.name}: ${npc.roundsCompleted}/${requiredRounds}`,
     "Complete:",
-    npcQuestComplete
+    npcQuestComplete,
+    "Word streak:",
+    Round.wordStreak
   );
 
   game.score += points;
@@ -2605,7 +2743,7 @@ const completeQuest = () => {
         const showBossDialogue = () => {
           if (!game.boss.unlocked || game.boss.defeated) return;
 
-          if (dialogue.npc) {
+          if (game.mode !== "play" || dialogue.npc) {
             window.setTimeout(showBossDialogue, 500);
             return;
           }
@@ -2613,11 +2751,31 @@ const completeQuest = () => {
           openDialogue(
             BOSS,
             [
-              "What...? My signal to the town has been interrupted.",
-              "Something's happening in my town..."
+              "Hmm...? Someone's been busy...",
+              "I can feel your presence, little adventurer."
             ],
             "postQuestRemark"
           );
+
+          const showPlayerReaction = () => {
+            if (!game.boss.unlocked || game.boss.defeated) return;
+
+            if (game.mode !== "play" || dialogue.npc) {
+              window.setTimeout(showPlayerReaction, 500);
+              return;
+            }
+
+            openDialogue(
+              game.player,
+              [
+                "What was that...?",
+                "That sounded like it came from somewhere beyond the town..."
+              ],
+              "postQuestRemark"
+            );
+          };
+
+          window.setTimeout(showPlayerReaction, 500);
         };
 
         showBossDialogue();
@@ -2625,7 +2783,6 @@ const completeQuest = () => {
     }, 2300);
   }
 };
-
 const clearQuestResult = () => {
   if (resultTimer !== null) {
     clearTimeout(resultTimer);
@@ -2750,8 +2907,63 @@ const failQuest = () => {
 
   updateHUD();
 };
+
+
+let streakDisplayTimer = null;
+
+const renderStreakHUD = streak => {
+  const hud = getElement("streakHUD");
+  const bonusDisplay = getElement("streakBonus");
+
+  if (!hud || !bonusDisplay) return;
+
+  clearTimeout(streakDisplayTimer);
+
+  const bonus =
+    streak >= 8 ? 100 :
+    streak >= 5 ? 50 :
+    streak >= 3 ? 25 : 0;
+
+  if (bonus <= 0) {
+    hud.hidden = true;
+    hud.classList.remove(
+      "is-bonus",
+      "is-pop",
+      "is-milestone"
+    );
+    return;
+  }
+
+  bonusDisplay.textContent = `+${bonus} BONUS`;
+
+  hud.hidden = false;
+
+  hud.classList.remove(
+    "is-bonus",
+    "is-pop",
+    "is-milestone"
+  );
+
+  void hud.offsetWidth;
+
+  hud.classList.add("is-bonus", "is-pop");
+
+  if ([3, 5, 8].includes(streak)) {
+    hud.classList.add("is-milestone");
+  }
+
+  streakDisplayTimer = window.setTimeout(() => {
+    hud.hidden = true;
+    hud.classList.remove(
+      "is-pop",
+      "is-milestone"
+    );
+  }, 1800);
+};
+
 const handleGuess = letter => {
   unlockAudio();
+
   const isBoss = game.mode === "boss";
 
   if (
@@ -2775,6 +2987,11 @@ const handleGuess = letter => {
   if (Round.won()) {
     renderQuest();
 
+    if (!isBoss) {
+      const wordStreak = Round.recordWordComplete();
+      renderStreakHUD(wordStreak);
+    }
+
     clearTimeout(successTimer);
 
     const winningRound = Round.s;
@@ -2788,7 +3005,11 @@ const handleGuess = letter => {
         !Round.won()
       ) return;
 
-      if (isBoss && game.mode === "boss" && game.boss.active) {
+      if (
+        isBoss &&
+        game.mode === "boss" &&
+        game.boss.active
+      ) {
         bossRoundWon();
         return;
       }
@@ -2811,6 +3032,8 @@ const handleGuess = letter => {
     if (isBoss) {
       bossTimeout();
     } else {
+      Round.resetWordStreak();
+      renderStreakHUD(0);
       failQuest();
     }
 
@@ -2819,6 +3042,7 @@ const handleGuess = letter => {
 
   renderQuest();
 };
+
 const useHint = () => {
   const isBoss = game.mode === "boss";
 
@@ -3146,6 +3370,9 @@ const startNewGame = () => {
   completedNPCNames.clear();
   pendingQuestRewardReveal = null;
 clearItemAcquiredToast();
+Round.resetWordStreak();
+clearTimeout(streakDisplayTimer);
+renderStreakHUD(0);
 
   game.mode = "play";
 
@@ -3204,14 +3431,14 @@ const endGame = (victory, showResultAfterDialogue = false) => {
 
       openDialogue(
         BOSS,
-        [
-          "I see... Quite an unexpected encounter, wouldn't you say?",
-          "You may have stumbled upon this village by chance, but you've proven your strength.",
-          "I only challenged you because the world beyond these walls can be cruel. I've learned that the hard way.",
-          "Promise me something, little hero...",
-          "No matter what lies ahead, don't let anything take away the people and things you hold dear.",
-          "Take care out there. I wish you well."
-        ],
+      [
+  "You're a good kid, Hank. Don't ever lose that.",
+  "Keep helping others, even when it's not easy.",
+  "But don't forget about yourself along the way.",
+  "You don't always have to be the one saving everyone.",
+  "It's okay to rest, ask for help, and take care of yourself too.",
+  "After all, you matter just as much as the people you help."
+],
         "bossVictoryResult"
       );
     };
@@ -3682,6 +3909,32 @@ const handleAction = action => {
     return;
   }
 
+  if (action === "interact") {
+    const element = getElement("dlg");
+
+    if (
+      element &&
+      !element.hidden &&
+      Array.isArray(dialogue.messages) &&
+      dialogue.messages.length > 0
+    ) {
+      if (dialogue.typing) return;
+
+      if (dialogue.messageIndex < dialogue.messages.length - 1) {
+        dialogue.messageIndex++;
+
+        say(
+          element,
+          dialogue.messages[dialogue.messageIndex]
+        );
+      } else {
+        closeDialogue();
+      }
+
+      return;
+    }
+  }
+
   switch (action) {
     case "start":
       showNameEntry();
@@ -3748,10 +4001,11 @@ const handleAction = action => {
         closeDialogue();
       } else if (game.mode === "quest") {
         closeQuest();
-      } else if (game.mode === "pause") {
-        pauseGame();
-      } else if (game.mode === "play") {
-        pauseGame();
+      } else if (
+        game.mode === "pause" ||
+        game.mode === "play"
+      ) {
+        return;
       } else {
         showMenu();
       }
@@ -3967,6 +4221,38 @@ const gameLoop = time => {
 
   renderGame(time);
 };
+
+
+const connectCustomizationEvents = () => {
+  document.addEventListener("click", event => {
+    const openButton = event.target.closest(
+      "#menuCustomizeButton"
+    );
+
+    if (openButton) {
+      event.preventDefault();
+      openCustomize();
+      return;
+    }
+
+    const doneButton = event.target.closest(
+      "#customizeDoneButton"
+    );
+
+    if (doneButton) {
+      event.preventDefault();
+      closeCustomize();
+    }
+  });
+
+  document.addEventListener("change", event => {
+    if (
+      event.target.matches("[data-player-appearance]")
+    ) {
+      savePlayerAppearance();
+    }
+  });
+};
 /* ---------- EVENT CONNECTION ---------- */
 const connectEvents = () => {
   let controlsReturnFocus = null;
@@ -4046,6 +4332,32 @@ const connectEvents = () => {
       target?.isContentEditable ||
       ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName)
     ) return;
+
+    const controlsModal = getElement("pauseControlsModal");
+
+    if (controlsModal && !controlsModal.hidden) return;
+
+    if (event.code === "KeyP" && !event.repeat) {
+      if (
+        dialogue.npc ||
+        dialogue.bossIntroActive ||
+        isIntroDialogueActive()
+      ) return;
+
+      if (game.mode === "play") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        handleAction("pause");
+        return;
+      }
+
+      if (game.mode === "pause") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        handleAction("resume");
+        return;
+      }
+    }
 
     if (event.code === "KeyB" && !event.repeat) {
       if (
@@ -4128,6 +4440,7 @@ const connectEvents = () => {
   if (hintButton && !hintButton.hasAttribute("data-act")) {
     hintButton.addEventListener("click", useHint);
   }
+  connectCustomizationEvents();
 };
 
 export const initializeGame = () => {
@@ -4139,6 +4452,7 @@ export const initializeGame = () => {
   initializeCanvas();
   initializeProgression();
   initializeInput();
+  loadPlayerAppearance();
 
   const menuArt = getElement("menuArt");
 
@@ -4251,6 +4565,8 @@ const bossDamageAnimation = () => {
     bossArt.classList.remove("boss-hit-flash");
     impact.remove();
   }, 550);
+
+  connectCustomizationEvents();
 };
 
 const showBossUnlockedToast = () => {
@@ -4371,6 +4687,7 @@ export function testCompleteAllQuests() {
   game.activeNPC = null;
   game.mode = "play";
   Round.s = null;
+  Round.resetNPCStreak();
 
   game.boss.unlocked = areAllQuestsComplete();
   game.boss.defeated = false;
@@ -4406,11 +4723,31 @@ export function testCompleteAllQuests() {
         openDialogue(
           BOSS,
           [
-            "What...? My signal to the town has been interrupted.",
-            "Something's happening in my town..."
+            "Hmm...? Someone's been busy...",
+            "I can feel your presence, little adventurer."
           ],
           "postQuestRemark"
         );
+
+        const showPlayerReaction = () => {
+          if (!game.boss.unlocked || game.boss.defeated) return;
+
+          if (game.mode !== "play" || dialogue.npc) {
+            window.setTimeout(showPlayerReaction, 500);
+            return;
+          }
+
+          openDialogue(
+            { name: "HANK" },
+            [
+              "What was that...?",
+              "That sounded like it came from somewhere beyond the town..."
+            ],
+            "postQuestRemark"
+          );
+        };
+
+        window.setTimeout(showPlayerReaction, 500);
       };
 
       showBossDialogue();
@@ -4421,7 +4758,6 @@ export function testCompleteAllQuests() {
 }
 
 window.testCompleteAllQuests = testCompleteAllQuests;
-
 
 export function testVictoryEnding() {
   clearInterval(game.boss.timer);
