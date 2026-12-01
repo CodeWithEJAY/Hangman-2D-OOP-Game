@@ -1769,7 +1769,7 @@ const say = (element, message) => {
         dialogue.bossIntroIndex >= BOSS.introLines.length - 1;
 
       instruction.textContent = dialogue.typing
-        ? "THE KING IS SPEAKING..."
+        ? "THE CREATOR IS SPEAKING..."
         : lastLine
           ? "E · BEGIN THE BATTLE"
           : "E · CONTINUE";
@@ -1779,10 +1779,10 @@ const say = (element, message) => {
 
     instruction.textContent = dialogue.typing
       ? isVictoryDialogue
-        ? "THE KING IS SPEAKING..."
+        ? "THE CREATOR IS SPEAKING..."
         : "SPEAKING..."
       : isFinalVictoryLine
-        ? "THE KING HAS FINISHED SPEAKING..."
+        ? "THE CREATOR HAS FINISHED SPEAKING..."
         : dialogue.afterSequence === "startQuest"
           ? "E · TAKE THE QUEST"
           : isVictoryDialogue

@@ -223,7 +223,7 @@ done: "BEEP. Bit is back online! Take this charged Power Cell. Its energy signat
 
 
 export const BOSS = {
-  name: "The Hangman King",
+  name: "The Creator",
   x: 5250,
   fy: 290,
   cat: "Boss",
@@ -260,6 +260,6 @@ introLines: [
   "Come now, little adventurer... let's see what you're made of!"
 ],
   clue: "The final word",
-  free: "The Hangman King has fallen!",
+  free: "The Creator has fallen!",
   done: "You already defeated me..."
 };
