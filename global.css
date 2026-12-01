@@ -98,38 +98,6 @@ button:focus-visible {
 
 
 /* PAUSE BUTTON */
-
-.pause-button {
-    position: absolute;
-    top: 36px;
-    right: 12px;
-    z-index: 3;
-    display: none;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 3px solid var(--brown);
-    border-radius: 5px;
-    background: #f9c95b;
-    color: var(--brown);
-    font-size: 14px;
-    font-weight: 900;
-    box-shadow: 0 4px 0 #7a3d1e;
-    cursor: pointer;
-    transition: 0.15s ease;
-}
-
-.pause-button:hover {
-    background: #ffe27a;
-}
-
-.pause-button:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #7a3d1e;
-}
-
-/* PAUSE SCREEN */
-
 .pause-button {
     position: absolute;
     top: max(36px, 4cqw);
@@ -451,7 +419,120 @@ button:focus-visible {
     font-size: max(8px, 0.89cqw);
 }
 
-#pause .pause-control-list {
+#pauseControlsModal {
+    position: absolute;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(18px, 2cqw);
+    box-sizing: border-box;
+    background: rgba(8, 14, 32, 0.82);
+    animation: controls-overlay-enter 0.18s ease-out;
+}
+
+#pauseControlsModal[hidden] {
+    display: none !important;
+}
+
+#pauseControlsModal .pause-controls-card {
+    position: relative;
+    width: min(max(410px, 45.56cqw), 100%);
+    max-height: calc(100% - max(16px, 1.78cqw));
+    box-sizing: border-box;
+    padding: max(18px, 2cqw);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: max(3px, 0.44cqw) solid var(--brown);
+    border-radius: max(6px, 0.78cqw);
+    background: #f9c95b;
+    color: var(--brown);
+    box-shadow:
+        inset 0 0 0 max(3px, 0.33cqw) #fbd878,
+        0 max(7px, 0.78cqw) 0 #7a3d1e,
+        0 max(18px, 2cqw) max(50px, 5.56cqw) rgba(0, 0, 0, 0.35);
+    animation: controls-card-enter 0.22s steps(5, end);
+}
+
+#pauseControlsModal .pause-controls-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: max(12px, 1.33cqw);
+    padding-bottom: max(14px, 1.56cqw);
+}
+
+#pauseControlsModal .pause-controls-eyebrow {
+    display: block;
+    margin-bottom: max(5px, 0.56cqw);
+    color: #98683f;
+    font-size: max(8px, 0.89cqw);
+    font-weight: 900;
+    letter-spacing: max(2px, 0.22cqw);
+}
+
+#pauseControlsModal .pause-controls-header h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent !important;
+    color: var(--brown);
+    font-size: max(23px, 3.33cqw);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: max(2px, 0.22cqw);
+    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) 0 #fbe19a;
+}
+
+#pauseControlsModal .pause-controls-close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: max(34px, 3.78cqw);
+    height: max(34px, 3.78cqw);
+    padding: 0;
+    border: max(2px, 0.33cqw) solid var(--brown);
+    border-radius: max(4px, 0.44cqw);
+    background: #e8434f;
+    color: #fff3c0;
+    font-family: inherit;
+    font-size: max(24px, 2.67cqw);
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 max(3px, 0.33cqw) 0 #7a3d1e;
+}
+
+#pauseControlsModal .pause-controls-close:hover {
+    background: #f45b65;
+}
+
+#pauseControlsModal .pause-controls-close:active {
+    transform: translateY(max(2px, 0.22cqw));
+    box-shadow: 0 max(1px, 0.11cqw) 0 #7a3d1e;
+}
+
+#pauseControlsModal .pause-controls-divider {
+    display: flex;
+    align-items: center;
+    gap: max(9px, 1cqw);
+    margin: max(4px, 0.44cqw) 0 max(12px, 1.33cqw);
+    color: #98683f;
+    font-size: max(8px, 0.89cqw);
+    font-weight: 900;
+    letter-spacing: max(1.5px, 0.17cqw);
+}
+
+#pauseControlsModal .pause-controls-divider span:first-child,
+#pauseControlsModal .pause-controls-divider span:last-child {
+    height: max(2px, 0.22cqw);
+    flex: 1;
+    background: rgba(122, 61, 30, 0.2);
+}
+
+#pauseControlsModal .pause-control-list {
     display: flex;
     flex-direction: column;
     padding: max(5px, 0.56cqw) max(12px, 1.33cqw);
@@ -461,7 +542,7 @@ button:focus-visible {
     box-shadow: inset 0 0 0 max(2px, 0.22cqw) #f0dfbf;
 }
 
-#pause .pause-control-row {
+#pauseControlsModal .pause-control-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -470,11 +551,11 @@ button:focus-visible {
     border-bottom: 1px solid rgba(122, 61, 30, 0.16);
 }
 
-#pause .pause-control-row:last-child {
+#pauseControlsModal .pause-control-row:last-child {
     border-bottom: none;
 }
 
-#pause .pause-control-info {
+#pauseControlsModal .pause-control-info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -482,8 +563,8 @@ button:focus-visible {
     text-align: left;
 }
 
-#pause .pause-control-name,
-#pause .pause-control-info strong {
+#pauseControlsModal .pause-control-name,
+#pauseControlsModal .pause-control-info strong {
     color: var(--brown);
     font-size: max(10px, 1.11cqw);
     font-weight: 900;
@@ -491,13 +572,13 @@ button:focus-visible {
     letter-spacing: max(0.7px, 0.08cqw);
 }
 
-#pause .pause-control-info small {
+#pauseControlsModal .pause-control-info small {
     color: #936b4d;
     font-size: max(9px, 1cqw);
     font-weight: 600;
 }
 
-#pause .pause-control-keys {
+#pauseControlsModal .pause-control-keys {
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -505,7 +586,7 @@ button:focus-visible {
     gap: max(4px, 0.44cqw);
 }
 
-#pause .pause-control-keys kbd {
+#pauseControlsModal .pause-control-keys kbd {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -523,128 +604,7 @@ button:focus-visible {
     font-weight: 900;
 }
 
-#pause .pause-controls-note {
-    margin-top: max(9px, 1cqw);
-    padding-top: max(8px, 0.89cqw);
-    border-top: max(1px, 0.22cqw) solid rgba(122, 61, 30, 0.13);
-    color: #906944;
-    font-size: max(8px, 0.89cqw);
-    font-weight: 600;
-    text-align: center;
-}
-
-#pause .pause-controls-modal {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: max(18px, 2cqw);
-    box-sizing: border-box;
-    background: rgba(8, 14, 32, 0.82);
-    animation: controls-overlay-enter 0.18s ease-out;
-}
-
-#pause .pause-controls-modal[hidden] {
-    display: none !important;
-}
-
-#pause .pause-controls-card {
-    position: relative;
-    width: min(max(410px, 45.56cqw), 100%);
-    max-height: calc(100% - max(16px, 1.78cqw));
-    box-sizing: border-box;
-    padding: max(18px, 2cqw);
-    overflow-y: auto;
-    border: max(3px, 0.44cqw) solid var(--brown);
-    border-radius: max(6px, 0.78cqw);
-    background: #f9c95b;
-    color: var(--brown);
-    box-shadow:
-        inset 0 0 0 max(3px, 0.33cqw) #fbd878,
-        0 max(7px, 0.78cqw) 0 #7a3d1e,
-        0 max(18px, 2cqw) max(50px, 5.56cqw) rgba(0, 0, 0, 0.35);
-    animation: controls-card-enter 0.22s steps(5, end);
-}
-
-#pause .pause-controls-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: max(12px, 1.33cqw);
-    padding-bottom: max(14px, 1.56cqw);
-}
-
-#pause .pause-controls-eyebrow {
-    display: block;
-    margin-bottom: max(5px, 0.56cqw);
-    color: #98683f;
-    font-size: max(8px, 0.89cqw);
-    font-weight: 900;
-    letter-spacing: max(2px, 0.22cqw);
-}
-
-#pause .pause-controls-header h2 {
-    margin: 0;
-    padding: 0;
-    border: none;
-    background: transparent !important;
-    color: var(--brown);
-    font-size: max(23px, 3.33cqw);
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: max(2px, 0.22cqw);
-    text-shadow: max(2px, 0.22cqw) max(2px, 0.22cqw) 0 #fbe19a;
-}
-
-#pause .pause-controls-close {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: max(34px, 3.78cqw);
-    height: max(34px, 3.78cqw);
-    border: max(2px, 0.33cqw) solid var(--brown);
-    border-radius: max(4px, 0.44cqw);
-    background: #e8434f;
-    color: #fff3c0;
-    font-family: inherit;
-    font-size: max(24px, 2.67cqw);
-    font-weight: 900;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 max(3px, 0.33cqw) 0 #7a3d1e;
-}
-
-#pause .pause-controls-close:hover {
-    background: #f45b65;
-}
-
-#pause .pause-controls-close:active {
-    transform: translateY(max(2px, 0.22cqw));
-    box-shadow: 0 max(1px, 0.11cqw) 0 #7a3d1e;
-}
-
-#pause .pause-controls-divider {
-    display: flex;
-    align-items: center;
-    gap: max(9px, 1cqw);
-    margin: max(4px, 0.44cqw) 0 max(12px, 1.33cqw);
-    color: #98683f;
-    font-size: max(8px, 0.89cqw);
-    font-weight: 900;
-    letter-spacing: max(1.5px, 0.17cqw);
-}
-
-#pause .pause-controls-divider span:first-child,
-#pause .pause-controls-divider span:last-child {
-    height: max(2px, 0.22cqw);
-    flex: 1;
-    background: rgba(122, 61, 30, 0.2);
-}
-
-#pause .pause-controls-footer {
+#pauseControlsModal .pause-controls-footer {
     margin-top: max(13px, 1.44cqw);
     padding-top: max(11px, 1.22cqw);
     border-top: max(1px, 0.22cqw) solid rgba(122, 61, 30, 0.2);
@@ -656,7 +616,8 @@ button:focus-visible {
 }
 
 #pause button:focus-visible,
-.pause-button:focus-visible {
+.pause-button:focus-visible,
+#pauseControlsModal button:focus-visible {
     outline: max(3px, 0.33cqw) solid #fff;
     outline-offset: max(4px, 0.44cqw);
 }
@@ -664,20 +625,21 @@ button:focus-visible {
 #pause,
 #pause *,
 #pause .pause-panel,
-#pause .pause-controls-card,
-#pause .pause-controls-modal {
+#pauseControlsModal,
+#pauseControlsModal * {
     scrollbar-width: none !important;
     scrollbar-color: transparent transparent !important;
     -ms-overflow-style: none !important;
 }
 
 #pause::-webkit-scrollbar,
-#pause *::-webkit-scrollbar {
+#pause *::-webkit-scrollbar,
+#pauseControlsModal::-webkit-scrollbar,
+#pauseControlsModal *::-webkit-scrollbar {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
 }
-
 @keyframes pause-enter {
     from {
         opacity: 0;

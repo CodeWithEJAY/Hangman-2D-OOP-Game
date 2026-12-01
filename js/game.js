@@ -3947,11 +3947,9 @@ const gameLoop = time => {
 /* ---------- EVENT CONNECTION ---------- */
 const connectEvents = () => {
   let controlsReturnFocus = null;
-  let controlsOpenedFromMenu = false;
 
   const closeControlsModal = () => {
     const modal = getElement("pauseControlsModal");
-    const pauseScreen = getElement("pause");
 
     if (!modal || modal.hidden) return;
 
@@ -3967,17 +3965,8 @@ const connectEvents = () => {
       "false"
     );
 
-    if (controlsOpenedFromMenu) {
-      pauseScreen?.classList.remove(
-        "menu-controls-open",
-        "active"
-      );
-    }
-
     const returnFocus = controlsReturnFocus;
-
     controlsReturnFocus = null;
-    controlsOpenedFromMenu = false;
 
     if (returnFocus?.isConnected) {
       returnFocus.focus();
@@ -3986,26 +3975,16 @@ const connectEvents = () => {
 
   const openControlsModal = trigger => {
     const modal = getElement("pauseControlsModal");
-    const pauseScreen = getElement("pause");
-    const closeButton = getElement("pauseControlsClose");
 
-    if (!modal || !pauseScreen || !modal.hidden) return;
+    if (!modal || !modal.hidden) return;
 
     controlsReturnFocus = trigger || document.activeElement;
-    controlsOpenedFromMenu = trigger?.id === "menuControlsButton";
-
-    if (controlsOpenedFromMenu) {
-      pauseScreen.classList.add(
-        "menu-controls-open",
-        "active"
-      );
-    }
 
     modal.hidden = false;
 
     trigger?.setAttribute("aria-expanded", "true");
 
-    closeButton?.focus();
+    getElement("pauseControlsClose")?.focus();
   };
 
   window.addEventListener("keydown", event => {
@@ -4070,18 +4049,17 @@ const connectEvents = () => {
     if (menuControlsButton) {
       event.preventDefault();
       event.stopImmediatePropagation();
-
       openControlsModal(menuControlsButton);
       return;
     }
 
-    const controlsButton = event.target.closest(
+    const pauseControlsButton = event.target.closest(
       "#pauseControlsToggle"
     );
 
-    if (controlsButton) {
+    if (pauseControlsButton) {
       event.preventDefault();
-      openControlsModal(controlsButton);
+      openControlsModal(pauseControlsButton);
       return;
     }
 
