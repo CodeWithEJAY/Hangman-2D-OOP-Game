@@ -189,9 +189,10 @@
 }
 
 #menu .menu-buttons button {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: max(10px, 1.11cqw);
+    justify-content: center;
     box-sizing: border-box;
     width: 100%;
     min-height: max(45px, 5cqw);
@@ -214,8 +215,9 @@
 }
 
 .menu-button-cursor {
+    position: absolute;
+    left: max(13px, 1.44cqw);
     display: inline-block;
-    flex-shrink: 0;
     width: max(16px, 1.78cqw);
     color: #e8434f;
     opacity: 0;
@@ -272,6 +274,7 @@
     font-weight: 900;
     box-shadow: 0 max(2px, 0.22cqw) 0 var(--navy);
 }
+
 .menu-credits {
     display: flex;
     align-items: center;
