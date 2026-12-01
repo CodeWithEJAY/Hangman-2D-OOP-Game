@@ -13,7 +13,7 @@ import { GROUND_Y } from "../constants.js";
 export const NPCS = [
   {
     name: "Luigi",
-    x: 1040,
+    x: 600,
     requiresItems: [],
     rewardItem: "pocket-knife",
     cat: "Animal",
@@ -31,13 +31,13 @@ export const NPCS = [
     fail: "The knot tightened… −1 heart",
     bx: 70,
     by: GROUND_Y - 30,
-    intro: "Oh no! Biscuit's leash is caught in a nasty knot. Can you help me free this little troublemaker?",
+    intro:  "Hey there, traveler! Welcome to our little village! I'm Luigi. W-wait... [ERROR: 0x00—#@$!] ...Ahem! Could you help me with something? My dog, Biscuit, got his leash tangled in a nasty knot. Poor little guy can't get free!",
     done: "Biscuit is free! I found this Pocket Knife near the post. Take it, you might need it!"
   },
 
   {
     name: "Jasmine",
-    x: 600,
+    x: 1040,
     requiresItems: ["brass-key"],
     rewardItem: "bait-recipe",
     lockedDialogue: "I need a spare Brass Key to open it. Farmer Joe found an old one in his field. Could you ask him, sweetie?",
@@ -65,7 +65,6 @@ export const NPCS = [
   {
     name: "Zed",
     x: 1540,
-    fy: 344,
     requiresItems: ["machine-oil"],
     rewardItem: "old-compass",
     lockedDialogue: "The pulley needs Machine Oil to loosen up. Zara might have some in her workshop. Could you get it for me?",
@@ -139,8 +138,7 @@ export const NPCS = [
     bx: 70,
     by: GROUND_Y - 30,
     intro: "BEEP. My friend Bit has stopped working! His motor is damaged, and I cannot repair it without a replacement part.",
-    done: "BEEP. Bit is back online! Take this charged Power Cell. It might power the old town gate!"
-  },
+done: "BEEP. Bit is back online! Take this charged Power Cell. Its energy signature is quite unusual... It seems to be broadcasting a signal to something nearby. I wonder what might respond..."  },
 
   {
     name: "Finn",

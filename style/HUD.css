@@ -8,13 +8,14 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    column-gap: max(10px, 1.8cqw);
-    row-gap: max(7px, 0.78cqw);
-    padding: max(8px, 1.3cqw) max(12px, 2cqw);
+    column-gap: max(12px, 2cqw);
+    row-gap: max(9px, 1cqw);
+    padding: max(10px, 1.5cqw) max(14px, 2.2cqw);
+    box-sizing: border-box;
     color: #fff;
-    font-size: max(11px, 1.25cqw);
-    font-weight: 700;
-    letter-spacing: max(1px, 0.11cqw);
+    font-size: max(13px, 1.45cqw);
+    font-weight: 800;
+    letter-spacing: max(1px, 0.13cqw);
     line-height: 1.4;
     text-shadow:
         max(2px, 0.22cqw) 0 var(--navy),
@@ -30,6 +31,23 @@
     top: 0;
 }
 
+.hud-top > div:first-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: max(12px, 1.5cqw);
+    white-space: nowrap;
+}
+
+.hud-top > div:first-child .hud-item {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+.hud-top > div:last-child {
+    flex: 0 0 auto;
+}
+
 .hud-bottom {
     bottom: 0;
 }
@@ -37,15 +55,15 @@
 .hud-item {
     display: inline-flex;
     align-items: center;
-    gap: max(8px, 0.89cqw);
-    margin-right: max(5px, 0.56cqw);
+    gap: max(10px, 1.05cqw);
+    margin-right: max(6px, 0.67cqw);
     white-space: nowrap;
 }
 
 .coin-icon {
     flex-shrink: 0;
-    width: 1.4em;
-    height: 1.4em;
+    width: 1.5em;
+    height: 1.5em;
     background: #ffd23c;
     border: max(2px, 0.28cqw) solid #b8741a;
     border-radius: 50%;
@@ -53,17 +71,32 @@
         inset max(-3px, -0.33cqw) max(-3px, -0.33cqw) 0 #f0a920;
 }
 
+.hud-bottom div:has(> #bar),
+.hud-top div:has(> #bar) {
+    display: inline-flex;
+    align-items: center;
+    gap: max(12px, 1.3cqw);
+    flex-shrink: 0;
+    font-size: max(14px, 1.6cqw);
+    font-weight: 900;
+    letter-spacing: max(1px, 0.14cqw);
+    white-space: nowrap;
+    line-height: 1.2;
+}
+
 #bar {
     display: inline-flex;
     align-items: center;
-    gap: max(4px, 0.44cqw);
+    gap: max(7px, 0.78cqw);
     margin-left: max(8px, 0.89cqw);
     vertical-align: middle;
 }
 
 #bar i {
-    width: max(11px, 1.65cqw);
-    height: max(10px, 1.35cqw);
+    display: block;
+    flex-shrink: 0;
+    width: max(17px, 2.1cqw);
+    height: max(16px, 1.9cqw);
     box-sizing: border-box;
     background: #3b2a4a;
     border: max(1px, 0.22cqw) solid var(--navy);
@@ -72,18 +105,101 @@
 
 #bar i.on {
     background: #ff8a4a;
+    box-shadow: 0 0 max(3px, 0.33cqw) rgba(255, 138, 74, 0.45);
+}
+
+.hud-item:has(:is(
+    .heart,
+    .health-heart,
+    .heart-icon,
+    .life-heart,
+    [class*="heart"],
+    [id*="heart"]
+)) {
+    gap: max(9px, 1cqw);
+    font-size: max(15px, 1.65cqw);
+    font-weight: 900;
+}
+
+.hud-item :is(
+    .heart,
+    .health-heart,
+    .heart-icon,
+    .life-heart,
+    [class*="heart"],
+    [id*="heart"]
+) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: max(23px, 2.8cqw);
+    min-height: max(23px, 2.8cqw);
+    color: #ff526b;
+    fill: #ff526b;
+    font-size: max(23px, 2.9cqw);
+    line-height: 1;
+    filter:
+        drop-shadow(1px 2px 0 #781c3a)
+        drop-shadow(0 0 max(3px, 0.33cqw) rgba(255, 82, 107, 0.35));
+}
+
+.hud-item :is(
+    .heart,
+    .health-heart,
+    .heart-icon,
+    .life-heart,
+    [class*="heart"],
+    [id*="heart"]
+).off,
+.hud-item :is(
+    .heart,
+    .health-heart,
+    .heart-icon,
+    .life-heart,
+    [class*="heart"],
+    [id*="heart"]
+)[class*="empty"] {
+    color: #633d51;
+    fill: #633d51;
+    opacity: 0.65;
+    filter: drop-shadow(1px 2px 0 var(--navy));
+}
+
+.hud-top div:has(> #hH),
+.hud-bottom div:has(> #hH) {
+    display: inline-flex;
+    align-items: center;
+    gap: max(9px, 1cqw);
+    flex-shrink: 0;
+    font-size: max(15px, 1.65cqw);
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+#hH {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: max(22px, 2.4cqw);
+    min-height: max(22px, 2.4cqw);
+    font-size: max(19px, 2.1cqw);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
 }
 
 .inventory-hud {
     position: absolute;
-    left: max(8px, 1.5cqw);
-    bottom: max(48px, 5.33cqw);
+    left: max(9px, 1.6cqw);
+    bottom: max(52px, 5.8cqw);
     z-index: 4;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: max(6px, 0.67cqw);
-    width: max(125px, 14cqw);
+    width: max(130px, 14.5cqw);
     pointer-events: auto;
 }
 
@@ -96,13 +212,13 @@
     align-items: center;
     gap: max(8px, 0.89cqw);
     width: 100%;
-    padding: max(8px, 0.89cqw) max(10px, 1.11cqw);
+    padding: max(9px, 1cqw) max(11px, 1.22cqw);
     background: rgba(15, 27, 61, 0.94);
     border: max(1px, 0.22cqw) solid #ffd166;
     border-radius: max(4px, 0.44cqw);
     color: #fff;
     font-family: inherit;
-    font-size: max(9px, 0.85cqw);
+    font-size: max(11px, 1.1cqw);
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 max(3px, 0.33cqw) 0 rgba(0, 0, 0, 0.2);
@@ -119,12 +235,13 @@
 }
 
 .inventory-toggle > span:first-child {
-    font-size: max(16px, 1.78cqw);
+    font-size: max(17px, 1.85cqw);
 }
 
 .inventory-count {
     margin-left: auto;
     color: #ffd166;
+    font-size: max(10px, 0.95cqw);
 }
 
 .inventory-item-name {
