@@ -2634,7 +2634,7 @@ const completeQuest = () => {
             }
 
             openDialogue(
-              { ...game.player, name: "Hank" },
+              game.player,
               [
                 "What was that...?",
                 "That sounded like it came from somewhere beyond the town..."
@@ -3777,6 +3777,32 @@ const handleAction = action => {
     return;
   }
 
+  if (action === "interact") {
+    const element = getElement("dlg");
+
+    if (
+      element &&
+      !element.hidden &&
+      Array.isArray(dialogue.messages) &&
+      dialogue.messages.length > 0
+    ) {
+      if (dialogue.typing) return;
+
+      if (dialogue.messageIndex < dialogue.messages.length - 1) {
+        dialogue.messageIndex++;
+
+        say(
+          element,
+          dialogue.messages[dialogue.messageIndex]
+        );
+      } else {
+        closeDialogue();
+      }
+
+      return;
+    }
+  }
+
   switch (action) {
     case "start":
       showNameEntry();
@@ -3838,20 +3864,20 @@ const handleAction = action => {
       }
       break;
 
- case "escape":
-  if (dialogue.npc) {
-    closeDialogue();
-  } else if (game.mode === "quest") {
-    closeQuest();
-  } else if (
-    game.mode === "pause" ||
-    game.mode === "play"
-  ) {
-    return;
-  } else {
-    showMenu();
-  }
-  break;
+    case "escape":
+      if (dialogue.npc) {
+        closeDialogue();
+      } else if (game.mode === "quest") {
+        closeQuest();
+      } else if (
+        game.mode === "pause" ||
+        game.mode === "play"
+      ) {
+        return;
+      } else {
+        showMenu();
+      }
+      break;
 
     case "back":
     case "quit":
@@ -4544,7 +4570,7 @@ export function testCompleteAllQuests() {
           }
 
           openDialogue(
-            { ...game.player, name: "Hank" },
+            { name: "HANK" },
             [
               "What was that...?",
               "That sounded like it came from somewhere beyond the town..."
