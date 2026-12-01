@@ -913,7 +913,7 @@ export const drawBoss = (
     ctx.strokeStyle = "#16257a";
 
     ctx.strokeText(
-      "THE HANGMAN KING",
+      "THE CREATOR",
       sx,
       bossY - 220
     );
@@ -921,7 +921,7 @@ export const drawBoss = (
     ctx.fillStyle = "#ffffff";
 
     ctx.fillText(
-      "THE HANGMAN KING",
+      "THE CREATOR",
       sx,
       bossY - 220
     );

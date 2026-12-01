@@ -926,7 +926,7 @@ const startBossQuest = () => {
   if (display) {
     display.innerHTML = `
       <div class="boss-side-info">
-        <strong>THE HANGMAN KING</strong>
+        <strong>THE CREATOR</strong>
 
         <div class="boss-health-track">
           <div id="bossHPFill"></div>
@@ -1210,7 +1210,7 @@ const bossTimeout = () => {
   playBossAttackSound();
   bossAttackAnimation();
 
-  showToast("THE HANGMAN KING ATTACKS! -1 HEART");
+  showToast("THE CREATOR ATTACKS! -1 HEART");
 
   updateHUD();
 
@@ -1255,7 +1255,7 @@ const defeatBoss = () => {
   game.boss.round = null;
   Round.s = null;
 
-  showToast("THE HANGMAN KING HAS FALLEN!");
+  showToast("THE CREATOR HAS FALLEN!");
 
   endGame(true);
 };
@@ -1476,7 +1476,7 @@ const updateHUD = () => {
 
   if (game.boss.unlocked) {
     if (trackerTitle) {
-      trackerTitle.textContent = "DEFEAT THE HANGMAN KING";
+      trackerTitle.textContent = "DEFEAT THE CREATOR";
     }
 
     if (trackerObjective) {
@@ -1623,11 +1623,11 @@ const updateHUD = () => {
 
         const name = document.createElement("span");
         name.className = "quest-log-name";
-        name.textContent = "THE HANGMAN KING";
+        name.textContent = "THE CREATOR";
 
         const goal = document.createElement("span");
         goal.className = "quest-log-goal";
-        goal.textContent = "Defeat the Hangman King";
+        goal.textContent = "Defeat the Creator";
 
         const status = document.createElement("span");
         status.className = "quest-log-status";
@@ -2766,7 +2766,7 @@ const completeQuest = () => {
             }
 
             openDialogue(
-              game.player,
+            { name: "HANK" },
               [
                 "What was that...?",
                 "That sounded like it came from somewhere beyond the town..."
@@ -3065,7 +3065,7 @@ const useHint = () => {
       Round.s.revealedLetter = letter;
 
 
-  showToast("THE HANGMAN KING REVEALED A LETTER!");
+  showToast("THE CREATOR REVEALED A LETTER!");
 
     renderQuest();
 
