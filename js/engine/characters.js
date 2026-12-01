@@ -842,12 +842,15 @@ export const drawNPCs = (
   bossUnlocked = false,
   bossDefeated = false,
   bossEntryProgress = 1,
-  bossTalking = false
+  bossTalking = false,
+  dialogueSpeaker = null
 ) => {
   if (!player) return;
 
   NPCS.forEach(npc => {
-    drawNPC(npc, player.x, mode, dialogueOpen);
+    const isSpeaking = dialogueOpen && dialogueSpeaker === npc;
+
+    drawNPC(npc, player.x, mode, isSpeaking);
   });
 
   if (bossUnlocked && !bossDefeated) {

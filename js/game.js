@@ -4204,7 +4204,8 @@ const renderGame = time => {
     game.boss.unlocked,
     game.boss.defeated,
     bossEntryProgress,
-    dialogue.npc === BOSS && dialogue.typing
+    dialogue.npc === BOSS && dialogue.typing,
+    dialogue.npc
   );
 
   if (game.player) {
