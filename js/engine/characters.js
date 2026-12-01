@@ -842,12 +842,15 @@ export const drawNPCs = (
   bossUnlocked = false,
   bossDefeated = false,
   bossEntryProgress = 1,
-  bossTalking = false
+  bossTalking = false,
+  dialogueSpeaker = null
 ) => {
   if (!player) return;
 
   NPCS.forEach(npc => {
-    drawNPC(npc, player.x, mode, dialogueOpen);
+    const isSpeaking = dialogueOpen && dialogueSpeaker === npc;
+
+    drawNPC(npc, player.x, mode, isSpeaking);
   });
 
   if (bossUnlocked && !bossDefeated) {
@@ -913,7 +916,7 @@ export const drawBoss = (
     ctx.strokeStyle = "#16257a";
 
     ctx.strokeText(
-      "THE HANGMAN KING",
+      "THE CREATOR",
       sx,
       bossY - 220
     );
@@ -921,7 +924,7 @@ export const drawBoss = (
     ctx.fillStyle = "#ffffff";
 
     ctx.fillText(
-      "THE HANGMAN KING",
+      "THE CREATOR",
       sx,
       bossY - 220
     );
