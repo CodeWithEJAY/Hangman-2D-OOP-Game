@@ -2498,7 +2498,11 @@ const completeQuest = () => {
 
   if (!npc || !Round.s) return;
 
-  const points = calculateQuestScore(Round.triesLeft());
+  const points = calculateQuestScore(
+    Round.triesLeft(),
+    Round.wordStreak
+  );
+
   const requiredRounds = getRequiredRounds(npc);
 
   const npcQuestComplete = advanceNPCChallenge(npc);
@@ -2506,7 +2510,9 @@ const completeQuest = () => {
   console.log(
     `[QUEST PROGRESS] ${npc.name}: ${npc.roundsCompleted}/${requiredRounds}`,
     "Complete:",
-    npcQuestComplete
+    npcQuestComplete,
+    "Word streak:",
+    Round.wordStreak
   );
 
   game.score += points;
@@ -2605,7 +2611,7 @@ const completeQuest = () => {
         const showBossDialogue = () => {
           if (!game.boss.unlocked || game.boss.defeated) return;
 
-          if (dialogue.npc) {
+          if (game.mode !== "play" || dialogue.npc) {
             window.setTimeout(showBossDialogue, 500);
             return;
           }
@@ -2750,8 +2756,63 @@ const failQuest = () => {
 
   updateHUD();
 };
+
+
+let streakDisplayTimer = null;
+
+const renderStreakHUD = streak => {
+  const hud = getElement("streakHUD");
+  const bonusDisplay = getElement("streakBonus");
+
+  if (!hud || !bonusDisplay) return;
+
+  clearTimeout(streakDisplayTimer);
+
+  const bonus =
+    streak >= 8 ? 100 :
+    streak >= 5 ? 50 :
+    streak >= 3 ? 25 : 0;
+
+  if (bonus <= 0) {
+    hud.hidden = true;
+    hud.classList.remove(
+      "is-bonus",
+      "is-pop",
+      "is-milestone"
+    );
+    return;
+  }
+
+  bonusDisplay.textContent = `+${bonus} BONUS`;
+
+  hud.hidden = false;
+
+  hud.classList.remove(
+    "is-bonus",
+    "is-pop",
+    "is-milestone"
+  );
+
+  void hud.offsetWidth;
+
+  hud.classList.add("is-bonus", "is-pop");
+
+  if ([3, 5, 8].includes(streak)) {
+    hud.classList.add("is-milestone");
+  }
+
+  streakDisplayTimer = window.setTimeout(() => {
+    hud.hidden = true;
+    hud.classList.remove(
+      "is-pop",
+      "is-milestone"
+    );
+  }, 1800);
+};
+
 const handleGuess = letter => {
   unlockAudio();
+
   const isBoss = game.mode === "boss";
 
   if (
@@ -2775,6 +2836,11 @@ const handleGuess = letter => {
   if (Round.won()) {
     renderQuest();
 
+    if (!isBoss) {
+      const wordStreak = Round.recordWordComplete();
+      renderStreakHUD(wordStreak);
+    }
+
     clearTimeout(successTimer);
 
     const winningRound = Round.s;
@@ -2788,7 +2854,11 @@ const handleGuess = letter => {
         !Round.won()
       ) return;
 
-      if (isBoss && game.mode === "boss" && game.boss.active) {
+      if (
+        isBoss &&
+        game.mode === "boss" &&
+        game.boss.active
+      ) {
         bossRoundWon();
         return;
       }
@@ -2811,6 +2881,8 @@ const handleGuess = letter => {
     if (isBoss) {
       bossTimeout();
     } else {
+      Round.resetWordStreak();
+      renderStreakHUD(0);
       failQuest();
     }
 
@@ -2819,6 +2891,7 @@ const handleGuess = letter => {
 
   renderQuest();
 };
+
 const useHint = () => {
   const isBoss = game.mode === "boss";
 
@@ -3146,6 +3219,9 @@ const startNewGame = () => {
   completedNPCNames.clear();
   pendingQuestRewardReveal = null;
 clearItemAcquiredToast();
+Round.resetWordStreak();
+clearTimeout(streakDisplayTimer);
+renderStreakHUD(0);
 
   game.mode = "play";
 

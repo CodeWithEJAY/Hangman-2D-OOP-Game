@@ -26,6 +26,16 @@ export const Run = {
 
 export const Round = {
   s: null,
+  wordStreak: 0,
+
+  recordWordComplete() {
+    this.wordStreak++;
+    return this.wordStreak;
+  },
+
+  resetWordStreak() {
+    this.wordStreak = 0;
+  },
 
   make(n) {
     const bonus = n.cat === "Boss" ? 0 : Run.level - 1;
