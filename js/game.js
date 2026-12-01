@@ -620,7 +620,7 @@ const renderInventoryHUD = () => {
   icon.textContent = "🎒";
 
   const label = document.createElement("span");
-  label.textContent = "KEY ITEMS";
+  label.textContent = "MY BAG";
 
   const count = document.createElement("span");
   count.className = "inventory-count";
@@ -2493,7 +2493,6 @@ const renderQuest = () => {
     }, 1300);
   }
 };
-
 const completeQuest = () => {
   const npc = game.activeNPC;
 
@@ -2598,9 +2597,31 @@ const completeQuest = () => {
 
   if (allQuestsDone) {
     window.setTimeout(() => {
-      if (game.boss.unlocked && !game.boss.defeated) {
-        showBossUnlockedToast();
-      }
+      if (!game.boss.unlocked || game.boss.defeated) return;
+
+      showBossUnlockedToast();
+
+      window.setTimeout(() => {
+        const showBossDialogue = () => {
+          if (!game.boss.unlocked || game.boss.defeated) return;
+
+          if (dialogue.npc) {
+            window.setTimeout(showBossDialogue, 500);
+            return;
+          }
+
+          openDialogue(
+            BOSS,
+            [
+              "What...? My signal to the town has been interrupted.",
+              "Something's happening in my town..."
+            ],
+            "postQuestRemark"
+          );
+        };
+
+        showBossDialogue();
+      }, 6000);
     }, 2300);
   }
 };
@@ -3931,7 +3952,6 @@ const renderGame = time => {
 
   drawFX();
 };
-
 const gameLoop = time => {
   animationFrame = requestAnimationFrame(gameLoop);
 
@@ -3941,7 +3961,10 @@ const gameLoop = time => {
 
   previousTime = time;
 
-  updateGame(deltaTime);
+  if (game.mode !== "pause") {
+    updateGame(deltaTime);
+  }
+
   renderGame(time);
 };
 /* ---------- EVENT CONNECTION ---------- */
@@ -4318,7 +4341,6 @@ export function testStartBossFight() {
 window.testBossFight = testStartBossFight;
 
 
-
 export function testCompleteAllQuests() {
   if (!game.player) {
     console.warn("Start a new game before running this test.");
@@ -4371,10 +4393,33 @@ export function testCompleteAllQuests() {
 
   if (game.boss.unlocked) {
     showBossUnlockedToast();
+
+    window.setTimeout(() => {
+      const showBossDialogue = () => {
+        if (!game.boss.unlocked || game.boss.defeated) return;
+
+        if (game.mode !== "play" || dialogue.npc) {
+          window.setTimeout(showBossDialogue, 500);
+          return;
+        }
+
+        openDialogue(
+          BOSS,
+          [
+            "What...? My signal to the town has been interrupted.",
+            "Something's happening in my town..."
+          ],
+          "postQuestRemark"
+        );
+      };
+
+      showBossDialogue();
+    }, 6000);
   }
 
   console.log("Quest test completed:", getQuestProgress());
 }
+
 window.testCompleteAllQuests = testCompleteAllQuests;
 
 
