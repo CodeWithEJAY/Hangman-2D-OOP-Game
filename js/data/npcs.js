@@ -227,8 +227,8 @@ export const BOSS = {
   x: 5250,
   fy: 290,
   cat: "Boss",
-  lo: 5,
-  hi: 8,
+  lo: 3,
+  hi: 11,
   pal: {
     s: "#b8c9ff",
     t: "#30234b",
@@ -238,7 +238,7 @@ export const BOSS = {
   },
   hp: 10,
   maxHP: 10,
-  timeLimit: 20,
+  timeLimit: 35,
 introLines: [
   "Ah... So you finally made it.",
   "I was beginning to wonder when you'd follow the light.",
