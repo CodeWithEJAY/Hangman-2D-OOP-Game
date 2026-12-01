@@ -3918,19 +3918,29 @@ const handleAction = action => {
       Array.isArray(dialogue.messages) &&
       dialogue.messages.length > 0
     ) {
-      if (dialogue.typing) return;
-
-      if (dialogue.messageIndex < dialogue.messages.length - 1) {
-        dialogue.messageIndex++;
-
-        say(
-          element,
-          dialogue.messages[dialogue.messageIndex]
-        );
-      } else {
-        closeDialogue();
+      if (dialogue.bossIntroActive) {
+        advanceBossIntro();
+        return;
       }
 
+      if (dialogue.npc === BOSS) {
+        if (dialogue.typing) return;
+
+        if (dialogue.messageIndex < dialogue.messages.length - 1) {
+          dialogue.messageIndex++;
+
+          say(
+            element,
+            dialogue.messages[dialogue.messageIndex]
+          );
+        } else {
+          closeDialogue(true);
+        }
+
+        return;
+      }
+
+      advanceNPCDialogue();
       return;
     }
   }
