@@ -1682,7 +1682,51 @@ const clearItemAcquiredToast = () => {
   });
 };
 
-const showItemAcquiredToast = item => {
+const startCreatorDialogueSequence = () => {
+  if (!game.boss.unlocked || game.boss.defeated) return;
+
+  showBossUnlockedToast();
+
+  const showCreatorDialogue = () => {
+    if (!game.boss.unlocked || game.boss.defeated) return;
+
+    if (game.mode !== "play" || dialogue.npc) {
+      window.setTimeout(showCreatorDialogue, 500);
+      return;
+    }
+
+    openDialogue(
+      BOSS,
+      [
+        "Hmm...? Someone's been busy...",
+        "I can feel your presence, little adventurer."
+      ]
+    );
+
+    const showHankReaction = () => {
+      if (!game.boss.unlocked || game.boss.defeated) return;
+
+      if (game.mode !== "play" || dialogue.npc) {
+        window.setTimeout(showHankReaction, 500);
+        return;
+      }
+
+      openDialogue(
+        { name: "HANK" },
+        [
+          "What was that...?",
+          "That sounded like it came from somewhere beyond the town..."
+        ]
+      );
+    };
+
+    window.setTimeout(showHankReaction, 500);
+  };
+
+  window.setTimeout(showCreatorDialogue, 6000);
+};
+
+const showItemAcquiredToast = (item, onComplete) => {
   if (!item) return;
 
   clearItemAcquiredToast();
@@ -1726,10 +1770,13 @@ const showItemAcquiredToast = item => {
 
       itemAcquiredHideTimer = null;
       itemAcquiredRemoveTimer = null;
+
+      if (typeof onComplete === "function") {
+        onComplete();
+      }
     }, 500);
   }, 2400);
 };
-
 let itemAcquiredToastTimer = null;
 let itemAcquiredToastRemoveTimer = null;
 
@@ -2066,7 +2113,11 @@ const advanceNPCDialogue = () => {
     pendingQuestRewardReveal = null;
 
     if (rewardItem) {
-      showItemAcquiredToast(rewardItem);
+      showItemAcquiredToast(rewardItem, () => {
+        if (game.boss.unlocked && !game.boss.defeated) {
+          startCreatorDialogueSequence();
+        }
+      });
     }
   }
 };
@@ -2582,11 +2633,11 @@ const renderQuest = () => {
       panel.className = "hangman-result";
 
       const title = document.createElement("h2");
-      title.textContent = won ? "HANK IS FREE!" : "GAME OVER";
+      title.textContent = won ? "HE'S FREE!" : "GAME OVER";
 
       const message = document.createElement("p");
       message.textContent = won
-        ? (npc.free || "You successfully freed Hank!")
+        ? (npc.free || "You successfully freed Him!")
         : "Oh no! Hank ran out of luck. Better luck next time!";
 
       const actions = document.createElement("div");
@@ -2732,56 +2783,6 @@ const completeQuest = () => {
       );
     }
   }, 300);
-
-  if (allQuestsDone) {
-    window.setTimeout(() => {
-      if (!game.boss.unlocked || game.boss.defeated) return;
-
-      showBossUnlockedToast();
-
-      window.setTimeout(() => {
-        const showBossDialogue = () => {
-          if (!game.boss.unlocked || game.boss.defeated) return;
-
-          if (game.mode !== "play" || dialogue.npc) {
-            window.setTimeout(showBossDialogue, 500);
-            return;
-          }
-
-          openDialogue(
-            BOSS,
-            [
-              "Hmm...? Someone's been busy...",
-              "I can feel your presence, little adventurer."
-            ],
-            "postQuestRemark"
-          );
-
-          const showPlayerReaction = () => {
-            if (!game.boss.unlocked || game.boss.defeated) return;
-
-            if (game.mode !== "play" || dialogue.npc) {
-              window.setTimeout(showPlayerReaction, 500);
-              return;
-            }
-
-            openDialogue(
-            { name: "HANK" },
-              [
-                "What was that...?",
-                "That sounded like it came from somewhere beyond the town..."
-              ],
-              "postQuestRemark"
-            );
-          };
-
-          window.setTimeout(showPlayerReaction, 500);
-        };
-
-        showBossDialogue();
-      }, 6000);
-    }, 2300);
-  }
 };
 const clearQuestResult = () => {
   if (resultTimer !== null) {
@@ -4683,13 +4684,22 @@ export function testCompleteAllQuests() {
   clearInterval(game.boss.timer);
   game.boss.timer = null;
 
+  let finalRewardItem = null;
+
   NPCS.forEach(npc => {
     completeNPCQuest(npc);
     completedNPCNames.add(npc.name);
 
     if (npc.rewardItem) {
-      grantQuestItem(npc.rewardItem);
+      const rewardItem = grantQuestItem(npc.rewardItem);
+
+      if (rewardItem) {
+        finalRewardItem = rewardItem;
+      }
     }
+
+    npc.round = null;
+    npc.failed = false;
   });
 
   game.completed = NPCS.length;
@@ -4720,49 +4730,13 @@ export function testCompleteAllQuests() {
   updateHUD();
 
   if (game.boss.unlocked) {
-    showBossUnlockedToast();
-
-    window.setTimeout(() => {
-      const showBossDialogue = () => {
-        if (!game.boss.unlocked || game.boss.defeated) return;
-
-        if (game.mode !== "play" || dialogue.npc) {
-          window.setTimeout(showBossDialogue, 500);
-          return;
-        }
-
-        openDialogue(
-          BOSS,
-          [
-            "Hmm...? Someone's been busy...",
-            "I can feel your presence, little adventurer."
-          ],
-          "postQuestRemark"
-        );
-
-        const showPlayerReaction = () => {
-          if (!game.boss.unlocked || game.boss.defeated) return;
-
-          if (game.mode !== "play" || dialogue.npc) {
-            window.setTimeout(showPlayerReaction, 500);
-            return;
-          }
-
-          openDialogue(
-            { name: "HANK" },
-            [
-              "What was that...?",
-              "That sounded like it came from somewhere beyond the town..."
-            ],
-            "postQuestRemark"
-          );
-        };
-
-        window.setTimeout(showPlayerReaction, 500);
-      };
-
-      showBossDialogue();
-    }, 6000);
+    if (finalRewardItem) {
+      showItemAcquiredToast(finalRewardItem, () => {
+        startCreatorDialogueSequence();
+      });
+    } else {
+      startCreatorDialogueSequence();
+    }
   }
 
   console.log("Quest test completed:", getQuestProgress());

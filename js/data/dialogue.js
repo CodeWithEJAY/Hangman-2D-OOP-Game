@@ -6,7 +6,7 @@ export const LINES = {
   ],
 
   start: [
-    "Psst. It’s Hank again. Currently a hat. Let’s keep it that way.",
+    "Psst. It’s me again. Currently a hat. Let’s keep it that way.",
     "Hi! Third gallows today. Pick a letter, please."
   ],
 
