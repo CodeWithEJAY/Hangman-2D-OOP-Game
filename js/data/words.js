@@ -290,7 +290,7 @@ export const WORDS = [
 ["Farm", "manure", "Animal waste used to make soil richer."],
 ["Farm", "straw", "The dried stalks of rice or wheat left after harvest."],
 ["Farm", "grain", "The small hard seeds of crops like rice, corn, and wheat."],
-["Farm", "furrow", "A long narrow line dug in the soil where seeds are planted."],
+["Farm", "burrow", "A long narrow line dug in the soil where seeds are planted."],
 ["Farm", "bamboo", "A tall, strong grass with hollow stems used to build farm huts and fences."],
 ["Farm", "cacao", "A plant whose seeds are used to make chocolate."],
 
@@ -354,7 +354,7 @@ export const WORDS = [
 ["Boss", "string", "A data type used to store text."],
 ["Boss", "number", "A value used for mathematical calculations."],
 ["Boss", "boolean", "A data type that stores true or false."],
-["Boss", "decimal", "A number that contains a decimal point."],
+["Boss", "float", "A number that contains a decimal point."],
 ["Boss", "variable", "A named place used to store information."],
 ["Boss", "constant", "A value that cannot be changed during execution."],
 ["Boss", "function", "A reusable block of code that performs a task."],
