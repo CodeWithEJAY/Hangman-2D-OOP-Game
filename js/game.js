@@ -3521,7 +3521,7 @@ const endGame = (victory, showResultAfterDialogue = false) => {
 
  const timeBonus = Math.max(
   0,
-  Math.round((900 - game.elapsedTime * 0.5) / 5) * 5
+  Math.round((1200 - game.elapsedTime * 0.1) / 5) * 5
 );
 
   const stars = victory
