@@ -1242,11 +1242,17 @@ const bossTimeout = () => {
 };
 
 const defeatBoss = () => {
+  if (game.boss.defeated) return;
+
   clearInterval(game.boss.timer);
   game.boss.timer = null;
 
   game.boss.hp = 0;
   game.boss.active = false;
+  game.boss.defeated = true;
+
+  const victoryBonus = 1000;
+  game.score += victoryBonus;
 
   playBossDefeatSound();
   playQuestCompleteSound();
@@ -1255,8 +1261,9 @@ const defeatBoss = () => {
   game.boss.round = null;
   Round.s = null;
 
-  showToast("THE CREATOR HAS FALLEN!");
+  showToast(`THE CREATOR HAS FALLEN! +${victoryBonus} POINTS`);
 
+  updateHUD();
   endGame(true);
 };
 let animationFrame = null;
