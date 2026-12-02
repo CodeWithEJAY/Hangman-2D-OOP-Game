@@ -1423,7 +1423,7 @@ const showScreen = screenId => {
 const createCoins = () => {
   const coins = [];
 
-  for (let i = 0; i < 38; i++) {
+  for (let i = 0; i < 40; i++) {
     coins.push({
       x: 260 + i * 128 + (i % 3) * 14,
       y: GROUND_Y - 26 - (i % 5 === 0 ? 44 : 0),
@@ -3512,10 +3512,10 @@ const endGame = (victory, showResultAfterDialogue = false) => {
 
   const levelScore = game.score + game.candies * 10;
 
-  const timeBonus = Math.max(
-    0,
-    Math.round((900 - game.elapsedTime * 3) / 5) * 5
-  );
+ const timeBonus = Math.max(
+  0,
+  Math.round((900 - game.elapsedTime * 0.5) / 5) * 5
+);
 
   const stars = victory
     ? game.hearts >= 3 ? 3
