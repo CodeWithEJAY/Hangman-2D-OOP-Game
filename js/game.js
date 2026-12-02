@@ -1242,11 +1242,17 @@ const bossTimeout = () => {
 };
 
 const defeatBoss = () => {
+  if (game.boss.defeated) return;
+
   clearInterval(game.boss.timer);
   game.boss.timer = null;
 
   game.boss.hp = 0;
   game.boss.active = false;
+  game.boss.defeated = true;
+
+  const victoryBonus = 1000;
+  game.score += victoryBonus;
 
   playBossDefeatSound();
   playQuestCompleteSound();
@@ -1255,8 +1261,9 @@ const defeatBoss = () => {
   game.boss.round = null;
   Round.s = null;
 
-  showToast("THE CREATOR HAS FALLEN!");
+  showToast(`THE CREATOR HAS FALLEN! +${victoryBonus} POINTS`);
 
+  updateHUD();
   endGame(true);
 };
 let animationFrame = null;
@@ -1423,7 +1430,7 @@ const showScreen = screenId => {
 const createCoins = () => {
   const coins = [];
 
-  for (let i = 0; i < 38; i++) {
+  for (let i = 0; i < 40; i++) {
     coins.push({
       x: 260 + i * 128 + (i % 3) * 14,
       y: GROUND_Y - 26 - (i % 5 === 0 ? 44 : 0),
@@ -3512,10 +3519,10 @@ const endGame = (victory, showResultAfterDialogue = false) => {
 
   const levelScore = game.score + game.candies * 10;
 
-  const timeBonus = Math.max(
-    0,
-    Math.round((900 - game.elapsedTime * 3) / 5) * 5
-  );
+ const timeBonus = Math.max(
+  0,
+  Math.round((1200 - game.elapsedTime * 0.1) / 5) * 5
+);
 
   const stars = victory
     ? game.hearts >= 3 ? 3
